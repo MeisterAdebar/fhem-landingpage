@@ -21,6 +21,8 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
 - **DE/EN-Umschaltung** (`?lang=en`), Deutsch als Rückfall. Die Texte liegen in
   Übersetzungsdateien (`lang/de.json`, `lang/en.json`), die durchsuchbare Systemliste
   in `data/systems.json`; alles wird per `fetch` geladen.
+- **Zentrale Daten:** die aktuelle Version (Nummer, Datum, Download-Dateien, Install-Befehl)
+  wird an einer Stelle in `data/release.json` gepflegt.
 - Abschnitte: Einstieg, Möglichkeiten, Unter der Haube, Oberflächen,
   **Die wichtigsten Einbindungen** (MQTT, Zigbee2MQTT, Tasmota, ebusd, Homematic,
   Shelly, Z-Wave, FRITZ!Box), durchsuchbare Systemliste, Hardware, Download, Hilfe/FAQ.

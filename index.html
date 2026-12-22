@@ -74,11 +74,10 @@
 </div><p class="note" data-i18n="hwNote"></p></section>
 <section id="download"><div class="tag" data-i18n="dTag"></div><h2 data-i18n="dH2"></h2><p class="lead" data-i18n="dLead"></p>
 <div class="dl">
-<div class="dlmain"><span class="ver">Version 6.5 · 24.10.2026</span><h3 data-i18n="dH3"></h3>
-<div class="pkg"><a href="https://fhem.de/fhem-6.5.deb">fhem-6.5.deb</a><a href="https://fhem.de/fhem-6.5.tar.gz">fhem-6.5.tar.gz</a><a href="https://fhem.de/fhem-6.5.zip">fhem-6.5.zip</a></div>
+<div class="dlmain"><span class="ver" id="dlver"></span><h3 data-i18n="dH3"></h3>
+<div class="pkg" id="dlpkg"></div>
 <p data-i18n="dP1"></p>
-<code class="cmd">sudo dpkg -i fhem-6.5.deb
-sudo apt-get -f install</code>
+<code class="cmd" id="dlinstall"></code>
 <p data-i18n="dP2"></p>
 <p data-i18n="dP3"></p>
 <code class="cmd">update
@@ -131,7 +130,8 @@ document.querySelectorAll('.lang a').forEach(a=>a.setAttribute('aria-current',St
 function buildFilters(){filters.replaceChildren();cats.forEach(c=>{let b=document.createElement('button');b.className='filter';b.dataset.cat=c;b.textContent=catLabel(c);b.onclick=()=>{active=c;render()};filters.append(b)})}
 function render(){const q=search.value.toLowerCase().trim();const rows=SYS.filter(o=>(active==='all'||o.cat===active)&&(o.name+' '+catLabel(o.cat)+' '+(T['sys_'+o.name]||'')).toLowerCase().includes(q));list.replaceChildren();rows.forEach(o=>{let el=document.createElement('article');el.className='system';let h=document.createElement('h3');h.textContent=o.name;let p=document.createElement('p');p.textContent=T['sys_'+o.name]||'';let s=document.createElement('small');s.textContent=catLabel(o.cat);el.append(h,p,s);list.append(el)});document.querySelector('#count').textContent=rows.length+(T.countSuffix||'');filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===active)))}
 async function setLang(l){lang=l;history.replaceState(null,'',l==='en'?'?lang=en':location.pathname);await loadI18n(l);applyI18n();buildFilters();render()}
-search.addEventListener('input',render);Promise.all([loadI18n(lang),fetch('data/systems.json').then(r=>r.json())]).then(([_,sys])=>{SYS=sys;applyI18n();buildFilters();render()});
+function applyRelease(r){const v=r.version,base=r.base||'';const ver=document.querySelector('#dlver');if(ver)ver.textContent='Version '+v+(r.date?' · '+r.date:'');const pkg=document.querySelector('#dlpkg');if(pkg){pkg.replaceChildren();['deb','tar.gz','zip'].forEach(ext=>{const f='fhem-'+v+'.'+ext;const a=document.createElement('a');a.href=base+f;a.textContent=f;pkg.append(a)})}const inst=document.querySelector('#dlinstall');if(inst)inst.textContent='sudo dpkg -i fhem-'+v+'.deb\nsudo apt-get -f install'}
+search.addEventListener('input',render);Promise.all([loadI18n(lang),fetch('data/systems.json').then(r=>r.json()),fetch('data/release.json').then(r=>r.json())]).then(([_,sys,rel])=>{SYS=sys;applyRelease(rel);applyI18n();buildFilters();render()});
 document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setLang(a.dataset.lang)}));
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.onclick=()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}};
 </script></body></html>
