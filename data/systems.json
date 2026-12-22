@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Homematic / Homematic IP",
+    "cat": "radio"
+  },
+  {
+    "name": "Zigbee",
+    "cat": "radio"
+  },
+  {
+    "name": "Z-Wave",
+    "cat": "radio"
+  },
+  {
+    "name": "EnOcean",
+    "cat": "radio"
+  },
+  {
+    "name": "KNX",
+    "cat": "building"
+  },
+  {
+    "name": "1-Wire",
+    "cat": "building"
+  },
+  {
+    "name": "Philips Hue",
+    "cat": "devices"
+  },
+  {
+    "name": "FRITZ!DECT",
+    "cat": "devices"
+  },
+  {
+    "name": "MQTT",
+    "cat": "building"
+  },
+  {
+    "name": "HomeKit",
+    "cat": "devices"
+  },
+  {
+    "name": "Sonos",
+    "cat": "devices"
+  },
+  {
+    "name": "Home Connect",
+    "cat": "devices"
+  },
+  {
+    "name": "Wetterdienste",
+    "cat": "devices"
+  },
+  {
+    "name": "PV & Wechselrichter",
+    "cat": "energy"
+  },
+  {
+    "name": "Stromzähler",
+    "cat": "energy"
+  },
+  {
+    "name": "Wallboxen",
+    "cat": "energy"
+  },
+  {
+    "name": "Modbus",
+    "cat": "building"
+  },
+  {
+    "name": "Alexa",
+    "cat": "devices"
+  },
+  {
+    "name": "eQ-3 / FS20 / FHT",
+    "cat": "radio"
+  },
+  {
+    "name": "MAX!",
+    "cat": "radio"
+  },
+  {
+    "name": "Intertechno",
+    "cat": "radio"
+  },
+  {
+    "name": "HomeEasy",
+    "cat": "radio"
+  },
+  {
+    "name": "X10",
+    "cat": "radio"
+  },
+  {
+    "name": "RFXCOM / RFXTRX",
+    "cat": "radio"
+  },
+  {
+    "name": "JeeLink",
+    "cat": "radio"
+  },
+  {
+    "name": "Wireless M-Bus",
+    "cat": "radio"
+  },
+  {
+    "name": "CUL / culfw",
+    "cat": "radio"
+  },
+  {
+    "name": "Firmata",
+    "cat": "building"
+  },
+  {
+    "name": "panStamp",
+    "cat": "building"
+  },
+  {
+    "name": "LIRC",
+    "cat": "building"
+  },
+  {
+    "name": "Oregon Scientific",
+    "cat": "devices"
+  },
+  {
+    "name": "Davis VantagePro2",
+    "cat": "devices"
+  },
+  {
+    "name": "HomeBridge",
+    "cat": "devices"
+  },
+  {
+    "name": "TV (LG, Samsung, Sony, ...)",
+    "cat": "media"
+  },
+  {
+    "name": "AV-Receiver",
+    "cat": "media"
+  },
+  {
+    "name": "Bose / Squeezebox",
+    "cat": "media"
+  },
+  {
+    "name": "Kodi / Plex / Enigma2",
+    "cat": "media"
+  },
+  {
+    "name": "Apple TV / iTunes",
+    "cat": "media"
+  }
+]
