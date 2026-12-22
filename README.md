@@ -15,11 +15,12 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
 
 ## Was drin ist
 
-- **Eine einzige Datei** (`index.html`), Inline-CSS und Vanilla-JS, kein Framework,
+- **Statische Seite** (`index.html`), Inline-CSS und Vanilla-JS, kein Framework,
   kein CDN, keine Web-Fonts, keine Tracker.
 - **Inline-SVG-Icons** über ein `<symbol>`-Sprite (`currentColor`), auf jedem Gerät gleich.
-- **DE/EN-Umschaltung** direkt im selben Dokument (`?lang=en`), Deutsch als Rückfall.
-  Keine zweite Seite, die Texte stehen als Wörterbuch im Dokument.
+- **DE/EN-Umschaltung** (`?lang=en`), Deutsch als Rückfall. Die Texte liegen in
+  Übersetzungsdateien (`lang/de.json`, `lang/en.json`), die durchsuchbare Systemliste
+  in `data/systems.json`; alles wird per `fetch` geladen.
 - Abschnitte: Einstieg, Möglichkeiten, Unter der Haube, Oberflächen,
   **Die wichtigsten Einbindungen** (MQTT, Zigbee2MQTT, Tasmota, ebusd, Homematic,
   Shelly, Z-Wave, FRITZ!Box), durchsuchbare Systemliste, Hardware, Download, Hilfe/FAQ.
