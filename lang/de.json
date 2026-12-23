@@ -160,6 +160,7 @@
   "footContrib": "Mitwirkende",
   "footImp": "Impressum / Datenschutz",
   "pageTitle": "FHEM – Smart Home zum Mitgestalten",
+  "metaDescription": "FHEM ist ein kostenloser, quelloffener Server für die Hausautomation. Er verbindet Geräte vieler Hersteller lokal bei dir zu Hause, ganz nach deinen Regeln.",
   "searchPlaceholder": "z. B. Zigbee oder Homematic",
   "sys_Homematic / Homematic IP": "Heizung, Kontakte und Schalter; je nach Gerät etwa über eine CCU oder passende Schnittstelle.",
   "sys_Zigbee": "Lampen und Sensoren, etwa über einen unterstützten Zigbee-Koordinator und passende Software.",
