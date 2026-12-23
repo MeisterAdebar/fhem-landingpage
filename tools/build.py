@@ -86,6 +86,8 @@ def render(lang, tpl, de, en, systems, release, stats):
     h = h.replace('id="dlpkg">', 'id="dlpkg">' + pkg)
     inst = "sudo dpkg -i fhem-%s.deb\nsudo apt-get -f install" % v
     h = h.replace('id="dlinstall">', 'id="dlinstall">' + esc(inst))
+    # Versionsnummer in statischen Code-Bloecken (zentral aus release.json).
+    h = h.replace("{version}", v)
 
     # 5) Kopf: Sprache, Titel, Beschreibung, URLs, Locale.
     h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
