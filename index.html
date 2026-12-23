@@ -117,12 +117,13 @@ let active='all';
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'de';
 const filters=document.querySelector('#filters'),search=document.querySelector('#search'),list=document.querySelector('#systems');
 const i18nEls=[...document.querySelectorAll('[data-i18n]')];
-let T={},SYS=[];
+let T={},SYS=[],STATS=null;
 async function loadI18n(l){const de=await (await fetch('lang/de.json')).json();let d=de;if(l==='en'){try{const en=await (await fetch('lang/en.json')).json();d=Object.assign({},de,en);}catch(e){}}T=d;}
 function catLabel(c){return T['cat_'+c]||c}
+function withStats(s){return String(s).replace(/\{modules\}/g,(STATS&&STATS.modules!=null)?STATS.modules:'400+')}
 function applyI18n(){
 document.documentElement.lang=lang;
-i18nEls.forEach(el=>{const k=el.getAttribute('data-i18n');if(T[k]!=null)el.innerHTML=T[k]});
+i18nEls.forEach(el=>{const k=el.getAttribute('data-i18n');if(T[k]!=null)el.innerHTML=withStats(T[k])});
 if(T.pageTitle)document.title=T.pageTitle;
 if(T.searchPlaceholder)search.placeholder=T.searchPlaceholder;
 document.querySelectorAll('.lang a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.lang===lang)));
@@ -131,7 +132,7 @@ function buildFilters(){filters.replaceChildren();cats.forEach(c=>{let b=documen
 function render(){const q=search.value.toLowerCase().trim();const rows=SYS.filter(o=>(active==='all'||o.cat===active)&&(o.name+' '+catLabel(o.cat)+' '+(T['sys_'+o.name]||'')).toLowerCase().includes(q));list.replaceChildren();rows.forEach(o=>{let el=document.createElement('article');el.className='system';let h=document.createElement('h3');h.textContent=o.name;let p=document.createElement('p');p.textContent=T['sys_'+o.name]||'';let s=document.createElement('small');s.textContent=catLabel(o.cat);el.append(h,p,s);list.append(el)});document.querySelector('#count').textContent=rows.length+(T.countSuffix||'');filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===active)))}
 async function setLang(l){lang=l;history.replaceState(null,'',l==='en'?'?lang=en':location.pathname);await loadI18n(l);applyI18n();buildFilters();render()}
 function applyRelease(r){const v=r.version,base=r.base||'';const ver=document.querySelector('#dlver');if(ver)ver.textContent='Version '+v+(r.date?' · '+r.date:'');const pkg=document.querySelector('#dlpkg');if(pkg){pkg.replaceChildren();['deb','tar.gz','zip'].forEach(ext=>{const f='fhem-'+v+'.'+ext;const a=document.createElement('a');a.href=base+f;a.textContent=f;pkg.append(a)})}const inst=document.querySelector('#dlinstall');if(inst)inst.textContent='sudo dpkg -i fhem-'+v+'.deb\nsudo apt-get -f install'}
-search.addEventListener('input',render);Promise.all([loadI18n(lang),fetch('data/systems.json').then(r=>r.json()),fetch('data/release.json').then(r=>r.json())]).then(([_,sys,rel])=>{SYS=sys;applyRelease(rel);applyI18n();buildFilters();render()});
+search.addEventListener('input',render);Promise.all([loadI18n(lang),fetch('data/systems.json').then(r=>r.json()),fetch('data/release.json').then(r=>r.json()),fetch('data/stats.json').then(r=>r.json()).catch(()=>null)]).then(([_,sys,rel,st])=>{SYS=sys;STATS=st;applyRelease(rel);applyI18n();buildFilters();render()});
 document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setLang(a.dataset.lang)}));
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.onclick=()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))};nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}};
 </script></body></html>
