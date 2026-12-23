@@ -1,0 +1,30 @@
+<section id="statistik" class="tint"><div class="tag" data-i18n="statTag"></div><h2 data-i18n="statH2"></h2><p class="lead" data-i18n="statLead"></p>
+<div class="statwrap">
+<div class="stattiles">
+<div class="stat"><span class="statnum">{statMod}</span><span class="statlbl" data-i18n="stTmod"></span></div>
+<div class="stat"><span class="statnum">{statN12}</span><span class="statlbl" data-i18n="stT12"></span></div>
+<div class="stat"><span class="statnum">{statToday}</span><span class="statlbl" data-i18n="stTtoday"></span></div>
+<div class="stat"><span class="statnum">{statTotal}</span><span class="statlbl" data-i18n="stTtotal"></span></div>
+</div>
+<div class="statcols">
+<div class="statbox"><h3 data-i18n="stOsH"></h3><div id="statoscomp"></div></div>
+<div class="statbox"><h3 data-i18n="stAgeH"></h3><div class="bars">
+<div class="bar" title="{age0} ({age0pct})"><span class="barlbl" data-i18n="stAge0"></span><span class="bartrack"><i style="width:{age0p}%"></i></span><span class="barnum"><b class="barval">{age0}</b><span class="barpct">{age0pct}</span></span></div>
+<div class="bar" title="{age7} ({age7pct})"><span class="barlbl" data-i18n="stAge7"></span><span class="bartrack"><i style="width:{age7p}%"></i></span><span class="barnum"><b class="barval">{age7}</b><span class="barpct">{age7pct}</span></span></div>
+<div class="bar" title="{age30} ({age30pct})"><span class="barlbl" data-i18n="stAge30"></span><span class="bartrack"><i style="width:{age30p}%"></i></span><span class="barnum"><b class="barval">{age30}</b><span class="barpct">{age30pct}</span></span></div>
+<div class="bar" title="{age180} ({age180pct})"><span class="barlbl" data-i18n="stAge180"></span><span class="bartrack"><i style="width:{age180p}%"></i></span><span class="barnum"><b class="barval">{age180}</b><span class="barpct">{age180pct}</span></span></div>
+<div class="bar" title="{age365} ({age365pct})"><span class="barlbl" data-i18n="stAge365"></span><span class="bartrack"><i style="width:{age365p}%"></i></span><span class="barnum"><b class="barval">{age365}</b><span class="barpct">{age365pct}</span></span></div>
+<div class="bar" title="{age999} ({age999pct})"><span class="barlbl" data-i18n="stAge999"></span><span class="bartrack"><i style="width:{age999p}%"></i></span><span class="barnum"><b class="barval">{age999}</b><span class="barpct">{age999pct}</span></span></div>
+</div></div>
+<div class="statbox"><h3 data-i18n="stGeoH"></h3><div class="bars" id="statgeo"></div></div>
+<div class="statbox"><h3 data-i18n="stPerlH"></h3><div class="bars" id="statperl"></div></div>
+</div>
+<div class="statbox"><h3 data-i18n="stModH"></h3>
+<p class="note modnote" data-i18n="stModNote"></p>
+<input id="modsearch" type="search" placeholder="Modul suchen" aria-label="Modul suchen">
+<div id="modcount" class="note" aria-live="polite"></div>
+<div class="modscroll"><table class="stattable" id="modtable"><thead><tr><th data-sort="name" data-i18n="stColMod"></th><th data-sort="inst" aria-sort="descending" data-i18n="stColInst"></th><th data-sort="def" data-i18n="stColDef"></th></tr></thead><tbody id="statmods"></tbody></table></div>
+</div>
+<p class="note"><span data-i18n="stNoteA"></span> {statDate} UTC, <span data-i18n="stNoteB"></span> {statSince}. <span data-i18n="stNoteC"></span> <a href="https://fhem.de/stats/statistics.html" target="_blank" rel="noopener">fhem.de</a>.</p>
+</div>
+</section>

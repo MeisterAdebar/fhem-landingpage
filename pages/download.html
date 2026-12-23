@@ -1,0 +1,35 @@
+<section id="download"><div class="tag" data-i18n="dTag"></div><h2 data-i18n="dH2"></h2><p class="lead" data-i18n="dLead"></p>
+<div class="dlwrap">
+<div class="dlrelease"><span class="ver" id="dlver"></span><span class="pkg" id="dlpkg"></span></div>
+<p class="dlwarn" data-i18n="dWarn"></p>
+<div class="dlrec"><span class="dlrecbadge" data-i18n="dRecBadge"></span><h3 data-i18n="dEasyH"></h3><p data-i18n="dEasyP"></p>
+<ol class="dlsteps">
+<li><span data-i18n="dEasy1"></span><code class="cmd">wget -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code></li>
+<li><span data-i18n="dEasy2"></span><code class="cmd">Types: deb
+URIs: https://debian.fhem.de/nightly/
+Suites: /
+Components:
+Signed-By: /usr/share/keyrings/debianfhemde-archive-keyring.gpg</code><span class="dlfile">/etc/apt/sources.list.d/debianfhemde.sources</span></li>
+<li><span data-i18n="dEasy3"></span><code class="cmd">sudo apt update
+sudo apt install fhem</code></li>
+</ol></div>
+<details><summary data-i18n="dManSum"></summary>
+<p data-i18n="dManP"></p>
+<p data-i18n="dManReq"></p><code class="cmd">sudo apt -y install perl-base libdevice-serialport-perl libwww-perl libio-socket-ssl-perl libcgi-pm-perl libjson-perl sqlite3 libdbd-sqlite3-perl libtext-diff-perl libtimedate-perl libmail-imapclient-perl libgd-graph-perl libtext-csv-perl libxml-simple-perl liblist-moreutils-perl fonts-liberation libimage-librsvg-perl libgd-text-perl libsocket6-perl libio-socket-inet6-perl libmime-base64-perl libimage-info-perl libusb-1.0-0-dev libnet-server-perl libreadonly-perl</code>
+<p data-i18n="dManOpt"></p><code class="cmd">sudo apt -y install libdbd-mariadb-perl librpc-xml-perl libdate-manip-perl libhtml-treebuilder-xpath-perl libcrypt-rijndael-perl libmojolicious-perl libxml-bare-perl libauthen-oath-perl libconvert-base32-perl libmodule-pluggable-perl libnet-bonjour-perl libcrypt-urandom-perl libnet-dbus-perl</code>
+<p data-i18n="dManNode"></p><code class="cmd">sudo apt -y install nodejs npm</code>
+<p data-i18n="dManDl"></p><code class="cmd">wget https://fhem.de/fhem-{version}.deb
+sudo dpkg -i fhem-{version}.deb</code>
+<p data-i18n="dManNote"></p></details>
+<details><summary data-i18n="dPostSum"></summary>
+<p data-i18n="dP3"></p><code class="cmd">update
+shutdown restart</code>
+<p data-i18n="dP4"></p><code class="cmd">perl fhem.pl fhem.cfg.demo</code></details>
+<details><summary data-i18n="dTroubleSum"></summary>
+<p data-i18n="dHttps1"></p><code class="cmd">wget --no-check-certificate -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code>
+<p data-i18n="dHttps2"></p><code class="cmd">sudo apt install apt-transport-https</code>
+<p data-i18n="dHttps3"></p><code class="cmd">echo 'Acquire::https::debian.fhem.de::Verify-Peer "false";' | sudo tee /etc/apt/apt.conf.d/30nohttps</code>
+<p data-i18n="dGpgP"></p><code class="cmd">wget -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code></details>
+<details><summary data-i18n="dContSum"></summary>
+<p data-i18n="dCont"></p></details>
+</div></section>

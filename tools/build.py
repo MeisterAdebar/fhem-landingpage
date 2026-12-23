@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-# Baut aus der Vorlage index.html plus den Sprach- und Datendateien zwei fertig
-# gerenderte, crawlbare Seiten: / (deutsch) und /en/ (englisch). Der Inhalt wird
-# eingebacken (kein leerer Body fuer JS-lose Crawler/Scraper), das JavaScript
-# bleibt als Progressive Enhancement fuer Suche/Filter erhalten. Zusaetzlich
-# entstehen robots.txt und sitemap.xml mit hreflang-Alternates.
+# Baut aus der Vorlage index.html plus den Sprach- und Datendateien fertig
+# gerenderte, crawlbare Seiten: die Startseite (/ deutsch, /en/ englisch) und
+# die Statistikseite (/statistik.html, /en/statistik.html). Beide teilen sich
+# denselben Shell (Kopf, Navbar, Fuss, Styles, Script) aus index.html; nur der
+# <main>-Inhalt unterscheidet sich (Statistik aus pages/statistik.html). Der
+# Inhalt wird eingebacken (kein leerer Body fuer JS-lose Crawler/Scraper), das
+# JavaScript bleibt Progressive Enhancement. Dazu robots.txt und sitemap.xml.
 #
 # Quelle bleibt eine: Texte in lang/de.json + lang/en.json, Systemliste in
-# data/systems.json, Version in data/release.json, Modulzahl in data/stats.json.
+# data/systems.json, Version in data/release.json, Modulzahl in data/stats.json,
+# Statistik-Momentaufnahme in data/statistics.json (tools/update-statistics.sh).
 #
 # Aufruf aus beliebigem Verzeichnis:  python3 tools/build.py
-# Ergebnis liegt in  dist/  und wird so deployt wie html/ (siehe tools/deploy-Hinweis).
 #
 # HOST ist die Zieladresse. Bei einer echten Uebernahme nur diese eine Zeile auf
 # die finale Domain aendern, dann neu bauen.
 import html as _html
 import json
 import os
+import re
 import shutil
 from datetime import date
 
@@ -41,14 +44,15 @@ def with_stats(s, modules):
     return str(s).replace("{modules}", str(modules) if modules is not None else "400+")
 
 
-def render(lang, tpl, de, en, systems, release, stats):
-    """lang: 'de' oder 'en'. Gibt das fertige HTML zurueck."""
+def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg):
+    """Setzt eine vollstaendige Seite aus Shell (pre+post) und <main>-Inhalt
+    (inner) zusammen und wendet alle Transformationen an. cfg steuert die
+    seitenabhaengigen Teile (Titel, Pfad, Navigation)."""
     T = dict(de)
     if lang == "en":
         T.update(en)
     modules = (stats or {}).get("modules")
-    path = "" if lang == "de" else "en/"
-    h = tpl
+    h = pre + inner + post
 
     # 1) Alle data-i18n-Elemente fuellen (sie sind in der Vorlage leer).
     for k, v in T.items():
@@ -56,7 +60,7 @@ def render(lang, tpl, de, en, systems, release, stats):
         if anchor in h:
             h = h.replace(anchor, anchor + with_stats(v, modules))
 
-    # 2) Filterknoepfe vorrendern.
+    # 2) Filterknoepfe vorrendern (nur falls vorhanden).
     fils = "".join(
         '<button class="filter" data-cat="%s" aria-pressed="%s">%s</button>'
         % (c, "true" if c == "all" else "false", esc(T.get("cat_" + c, c)))
@@ -66,80 +70,179 @@ def render(lang, tpl, de, en, systems, release, stats):
 
     # 3) Systemliste + Zaehler vorrendern (alle sichtbar, Filter 'all').
     def sysitem(o):
-        inner = '<h3>%s</h3><p>%s</p><small>%s</small>' % (
+        inner_ = '<h3>%s</h3><p>%s</p><small>%s</small>' % (
             esc(o["name"]), esc(T.get("sys_" + o["name"], "")), esc(T.get("cat_" + o["cat"], o["cat"])))
         if o.get("wiki"):
-            return '<a class="system" href="%s" rel="noopener">%s</a>' % (esc(o["wiki"]), inner)
-        return '<article class="system">%s</article>' % inner
+            return '<a class="system" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(o["wiki"]), inner_)
+        return '<article class="system">%s</article>' % inner_
     sysitems = "".join(sysitem(o) for o in systems)
     h = h.replace('id="systems">', 'id="systems">' + sysitems)
     count = "%d%s" % (len(systems), T.get("countSuffix", ""))
     h = h.replace('aria-live="polite">', 'aria-live="polite">' + esc(count))
 
-    # 4) Download-Block aus release.json.
+    # 4) Download-Block aus release.json (nur falls vorhanden).
     v = release["version"]
     base = release.get("base", "")
     ver = "Version %s%s" % (v, (" \u00b7 " + release["date"]) if release.get("date") else "")
     h = h.replace('id="dlver">', 'id="dlver">' + esc(ver))
     pkg = "".join(
-        '<a href="%s">%s</a>' % (esc(base + "fhem-%s.%s" % (v, ext)), esc("fhem-%s.%s" % (v, ext)))
+        '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(base + "fhem-%s.%s" % (v, ext)), esc("fhem-%s.%s" % (v, ext)))
         for ext in ("deb", "tar.gz", "zip")
     )
     h = h.replace('id="dlpkg">', 'id="dlpkg">' + pkg)
     inst = "sudo dpkg -i fhem-%s.deb\nsudo apt-get -f install" % v
     h = h.replace('id="dlinstall">', 'id="dlinstall">' + esc(inst))
-    # Versionsnummer in statischen Code-Bloecken (zentral aus release.json).
     h = h.replace("{version}", v)
 
-    # 5) Kopf: Sprache, Titel, Beschreibung, URLs, Locale.
-    h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
-    if lang == "en":
-        h = h.replace(de["pageTitle"], en["pageTitle"])
-        h = h.replace(de["metaDescription"], en["metaDescription"])
-    # canonical + og:url auf die jeweilige Seite (nur diese enden auf ts.net/").
+    # 4b) Statistik-Momentaufnahme aus data/statistics.json (sprachabhaengig
+    #     formatierte Zahlen; Balken/Tabellen sprachneutral eingebacken).
+    st = statistics or {}
+
+    def fmt(n):
+        s = "{:,}".format(int(n))
+        return s.replace(",", ".") if lang == "de" else s
+
+    def fmt_pct(x):
+        s = "%.1f" % x
+        if lang == "de":
+            s = s.replace(".", ",")
+        return s + "\u00a0%"
+
+    n12 = int(st.get("nodes12", 0)) or 1
+
+    h = h.replace("{statMod}", fmt(modules) if modules is not None else "400+")
+    h = h.replace("{statN12}", fmt(st.get("nodes12", 0)))
+    h = h.replace("{statToday}", fmt(st.get("nodesToday", 0)))
+    h = h.replace("{statTotal}", fmt(st.get("nodesTotal", 0)))
+    h = h.replace("{statDate}", esc(st.get("updated", "")))
+    h = h.replace("{statSince}", esc(st.get("started", "")))
+
+    age = st.get("age", {})
+    agesum = sum(int(x) for x in age.values()) or 1
+    for key in ("0", "7", "30", "180", "365", "999"):
+        c = int(age.get(key, 0))
+        h = h.replace("{age%s}" % key, fmt(c))
+        h = h.replace("{age%sp}" % key, str(max(2, round(c * 100 / agesum))))
+        h = h.replace("{age%spct}" % key, fmt_pct(c * 100 / agesum))
+
+    def barrows(pairs, denom):
+        return "".join(
+            '<div class="bar" title="%s: %s (%s)"><span class="barlbl">%s</span>'
+            '<span class="bartrack"><i style="width:%s%%"></i></span>'
+            '<span class="barnum"><b class="barval">%s</b><span class="barpct">%s</span></span></div>'
+            % (esc(name), fmt(c), fmt_pct(int(c) * 100 / denom), esc(name),
+               max(2, round(int(c) * 100 / denom)), fmt(c), fmt_pct(int(c) * 100 / denom))
+            for name, c in pairs
+        )
+
+    # Betriebssysteme als ein 100%-Kompositionsbalken + Legende (Kategorienfarben
+    # --c1..--c4, Zweitkodierung ueber die beschriftete Legende).
+    os_pairs = st.get("os", [])
+    os_total = sum(int(c) for _, c in os_pairs) or 1
+    segs, leg = "", ""
+    for idx, (name, c) in enumerate(os_pairs):
+        p = int(c) * 100 / os_total
+        cvar = "--c%d" % min(idx + 1, 4)
+        segs += ('<span class="seg" title="%s: %s (%s)" style="width:%s%%;background:var(%s)"></span>'
+                 % (esc(name), fmt(c), fmt_pct(p), p, cvar))
+        leg += ('<li><span class="chip" style="background:var(%s)"></span>'
+                '<span class="legname">%s</span><b class="barval">%s</b>'
+                '<span class="barpct">%s</span></li>' % (cvar, esc(name), fmt(c), fmt_pct(p)))
+    oscomp = '<div class="compbar" aria-hidden="true">%s</div><ul class="complegend">%s</ul>' % (segs, leg)
+    h = h.replace('id="statoscomp">', 'id="statoscomp">' + oscomp)
+
+    h = h.replace('id="statgeo">', 'id="statgeo">' + barrows(st.get("countries", []), n12))
+    h = h.replace('id="statperl">', 'id="statperl">' + barrows(st.get("perl", []), n12))
+    modrows = "".join(
+        '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(n), fmt(i), fmt(df))
+        for n, i, df in st.get("modules", [])
+    )
+    h = h.replace('id="statmods">', 'id="statmods">' + modrows)
+
+    # 5) Kopf: Sprache + Titelschluessel fuer das Script, Titel/Beschreibung.
+    titlekey = cfg["titlekey"]
+    h = h.replace('<html lang="de">', '<html lang="%s" data-titlekey="%s">' % (lang, titlekey))
+    h = h.replace(de["pageTitle"], T[titlekey])
+    h = h.replace(de["metaDescription"], T[cfg["desckey"]])
+
+    # canonical + og:url auf den jeweiligen Pfad (enden auf host/...").
     netpath = HOST.split("//", 1)[1] + "/"
-    h = h.replace(netpath + '"', netpath + path + '"')
+    h = h.replace(netpath + '"', netpath + cfg["path"] + '"')
     if lang == "en":
         h = h.replace('property="og:locale" content="de_DE"', 'property="og:locale" content="en_US"')
         h = h.replace('property="og:locale:alternate" content="en_US"', 'property="og:locale:alternate" content="de_DE"')
 
-    # 6) hreflang-Alternates (gleich fuer beide Seiten) nach dem robots-Meta.
+    # 6) hreflang-Alternates (seitenabhaengig) nach dem robots-Meta.
     hreflang = (
-        '\n<link rel="alternate" hreflang="de" href="%s/">' % HOST
-        + '\n<link rel="alternate" hreflang="en" href="%s/en/">' % HOST
-        + '\n<link rel="alternate" hreflang="x-default" href="%s/">' % HOST
+        '\n<link rel="alternate" hreflang="de" href="%s">' % cfg["alt_de"]
+        + '\n<link rel="alternate" hreflang="en" href="%s">' % cfg["alt_en"]
+        + '\n<link rel="alternate" hreflang="x-default" href="%s">' % cfg["alt_de"]
     )
     h = h.replace(
         '<meta name="robots" content="index, follow">',
         '<meta name="robots" content="index, follow">' + hreflang,
     )
 
-    # 7) FAQPage-Strukturdaten statisch einbacken (id=faq-ld; das Script
-    #    ueberschreibt sie zur Laufzeit identisch, also keine Dublette).
+    # 7) Navigation: auf der Statistikseite zeigen die Seiten-Anker nach Hause,
+    #    und der Sprachumschalter bleibt auf der Statistikseite.
+    if cfg["nav_home"]:
+        prefix = "/" if lang == "de" else "/en/"
+        h = re.sub(r'(<a\b[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
+    h = h.replace('<a data-lang="de" href="/"', '<a data-lang="de" href="%s"' % cfg["lang_de"])
+    h = h.replace('<a data-lang="en" href="/en/"', '<a data-lang="en" href="%s"' % cfg["lang_en"])
+
+    # 8) FAQPage-Strukturdaten statisch einbacken (nur falls FAQ vorhanden).
     faq = [
         {"@type": "Question", "name": T["faq%ds" % n],
          "acceptedAnswer": {"@type": "Answer", "text": T["faq%dp" % n]}}
         for n in range(1, 6)
         if T.get("faq%ds" % n) and T.get("faq%dp" % n)
     ]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}, ensure_ascii=False)
-    h = h.replace(
-        "</head>",
-        '<script type="application/ld+json" id="faq-ld">' + ld + "</script>\n</head>",
-    )
+    if ('id="faqlist"' in h) or ('data-i18n="faqH3"' in h):
+        ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}, ensure_ascii=False)
+        h = h.replace(
+            "</head>",
+            '<script type="application/ld+json" id="faq-ld">' + ld + "</script>\n</head>",
+        )
     return h
 
 
-def sitemap():
+def cfg_for(kind, lang):
+    if kind == "home":
+        return {
+            "path": "" if lang == "de" else "en/",
+            "titlekey": "pageTitle", "desckey": "metaDescription",
+            "nav_home": False,
+            "alt_de": HOST + "/", "alt_en": HOST + "/en/",
+            "lang_de": "/", "lang_en": "/en/",
+        }
+    # Unterseiten mit demselben Shell: Navbar-Anker zeigen nach Hause, der
+    # Sprachumschalter bleibt auf der jeweiligen Unterseite.
+    subpages = {
+        "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
+        "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
+    }
+    file_de, titlekey, desckey = subpages[kind]
+    file_en = "en/" + file_de
+    return {
+        "path": file_de if lang == "de" else file_en,
+        "titlekey": titlekey, "desckey": desckey,
+        "nav_home": True,
+        "alt_de": HOST + "/" + file_de, "alt_en": HOST + "/" + file_en,
+        "lang_de": "/" + file_de, "lang_en": "/" + file_en,
+    }
+
+
+def sitemap(pages):
     today = date.today().isoformat()
     urls = ""
-    for loc in (HOST + "/", HOST + "/en/"):
+    for loc, alt_de, alt_en in pages:
         urls += (
             "  <url>\n"
             "    <loc>%s</loc>\n" % loc
-            + '    <xhtml:link rel="alternate" hreflang="de" href="%s/"/>\n' % HOST
-            + '    <xhtml:link rel="alternate" hreflang="en" href="%s/en/"/>\n' % HOST
-            + '    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>\n' % HOST
+            + '    <xhtml:link rel="alternate" hreflang="de" href="%s"/>\n' % alt_de
+            + '    <xhtml:link rel="alternate" hreflang="en" href="%s"/>\n' % alt_en
+            + '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>\n' % alt_de
             + "    <lastmod>%s</lastmod>\n" % today
             + "  </url>\n"
         )
@@ -152,6 +255,17 @@ def sitemap():
 
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    # Shell an <main> aufteilen: pre endet mit dem oeffnenden <main>-Tag,
+    # post beginnt mit </main>.
+    A = "<main id=\"start\">"
+    i = tpl.index(A)
+    j = tpl.index("</main>")
+    pre = tpl[:i + len(A)]
+    home_inner = tpl[i + len(A):j]
+    post = tpl[j:]
+    stats_inner = open(os.path.join(ROOT, "pages", "statistik.html"), encoding="utf-8").read()
+    dl_inner = open(os.path.join(ROOT, "pages", "download.html"), encoding="utf-8").read()
+
     de, en = load("lang/de.json"), load("lang/en.json")
     systems = sorted(load("data/systems.json"), key=lambda o: o["name"].casefold())
     release = load("data/release.json")
@@ -159,15 +273,26 @@ def main():
         stats = load("data/stats.json")
     except FileNotFoundError:
         stats = None
+    try:
+        statistics = load("data/statistics.json")
+    except FileNotFoundError:
+        statistics = None
 
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "en"))
 
-    open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(
-        render("de", tpl, de, en, systems, release, stats))
-    open(os.path.join(DIST, "en", "index.html"), "w", encoding="utf-8").write(
-        render("en", tpl, de, en, systems, release, stats))
+    jobs = [
+        ("index.html", "home", "de", home_inner),
+        (os.path.join("en", "index.html"), "home", "en", home_inner),
+        ("statistik.html", "stats", "de", stats_inner),
+        (os.path.join("en", "statistik.html"), "stats", "en", stats_inner),
+        ("download.html", "download", "de", dl_inner),
+        (os.path.join("en", "download.html"), "download", "en", dl_inner),
+    ]
+    for outfile, kind, lang, inner in jobs:
+        page = render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg_for(kind, lang))
+        open(os.path.join(DIST, outfile), "w", encoding="utf-8").write(page)
 
     for a in ASSETS:
         src = os.path.join(ROOT, a)
@@ -178,9 +303,16 @@ def main():
 
     open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % HOST)
-    open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(sitemap())
+    open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(sitemap([
+        (HOST + "/", HOST + "/", HOST + "/en/"),
+        (HOST + "/en/", HOST + "/", HOST + "/en/"),
+        (HOST + "/statistik.html", HOST + "/statistik.html", HOST + "/en/statistik.html"),
+        (HOST + "/en/statistik.html", HOST + "/statistik.html", HOST + "/en/statistik.html"),
+        (HOST + "/download.html", HOST + "/download.html", HOST + "/en/download.html"),
+        (HOST + "/en/download.html", HOST + "/download.html", HOST + "/en/download.html"),
+    ]))
 
-    print("build: dist/ geschrieben (de, en/, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+    print("build: dist/ geschrieben (Start + Statistik + Download, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
 
 
 if __name__ == "__main__":
