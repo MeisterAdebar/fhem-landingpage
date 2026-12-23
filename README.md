@@ -22,7 +22,9 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
   Übersetzungsdateien (`lang/de.json`, `lang/en.json`), die durchsuchbare Systemliste
   in `data/systems.json`; alles wird per `fetch` geladen.
 - **Zentrale Daten:** die aktuelle Version (Nummer, Datum, Download-Dateien, Install-Befehl)
-  wird an einer Stelle in `data/release.json` gepflegt.
+  wird an einer Stelle in `data/release.json` gepflegt. Die Modulanzahl im Text kommt aus
+  `data/stats.json` und wird mit `tools/update-stats.sh` direkt aus dem SVN gezählt
+  (Dateien `NN_*.pm` in `trunk/fhem/FHEM`).
 - Abschnitte: Einstieg, Möglichkeiten, Unter der Haube, Oberflächen,
   **Die wichtigsten Einbindungen** (MQTT, Zigbee2MQTT, Tasmota, ebusd, Homematic,
   Shelly, Z-Wave, FRITZ!Box), durchsuchbare Systemliste, Hardware, Download, Hilfe/FAQ.
