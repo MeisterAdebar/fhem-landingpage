@@ -160,6 +160,7 @@
   "footContrib": "Contributors",
   "footImp": "Imprint / Privacy",
   "pageTitle": "FHEM – the smart home you shape",
+  "metaDescription": "FHEM is a free, open source home automation server. It connects devices from many manufacturers locally in your home, entirely on your terms.",
   "searchPlaceholder": "e.g. Zigbee or Homematic",
   "sys_Homematic / Homematic IP": "Heating, contacts and switches; depending on the device via a CCU or a suitable interface.",
   "sys_Zigbee": "Lamps and sensors, e.g. via a supported Zigbee coordinator and matching software.",
