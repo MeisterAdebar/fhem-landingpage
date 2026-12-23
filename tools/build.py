@@ -188,8 +188,14 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     if cfg["nav_home"]:
         prefix = "/" if lang == "de" else "/en/"
         h = re.sub(r'(<a\b[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
+    # Sprachlinks pro Seite auf die passende Zielseite setzen (echte Links,
+    # kein JS noetig) und die aktuelle Sprache im Summary anzeigen.
     h = h.replace('<a data-lang="de" href="/"', '<a data-lang="de" href="%s"' % cfg["lang_de"])
     h = h.replace('<a data-lang="en" href="/en/"', '<a data-lang="en" href="%s"' % cfg["lang_en"])
+    if lang == "en":
+        h = h.replace(
+            '<summary class="langsum" aria-label="Sprache / Language">DE</summary>',
+            '<summary class="langsum" aria-label="Sprache / Language">EN</summary>')
 
     # 8) FAQPage-Strukturdaten statisch einbacken (nur falls FAQ vorhanden).
     faq = [
