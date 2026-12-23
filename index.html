@@ -28,7 +28,7 @@
 .lang{display:inline-flex;gap:5px;align-items:center}.lang a{padding:4px 8px;border-radius:7px;border:1px solid #cbd9ca;font-size:13px;cursor:pointer}.lang a[aria-current=true]{background:#486b50;color:#fff;border-color:#486b50}.lang a[aria-current=true]:hover{text-decoration:none}
 .feat{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feat li{background:#fffef6;border:1px solid #ccd9cb;border-radius:12px;padding:16px 18px;color:#465a4c;display:flex;gap:13px;align-items:flex-start}.feat b{color:#304e39}.feat .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:#dce8da;color:#41644b;display:grid;place-items:center;font-size:19px}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.solo{margin:26px auto 0;max-width:480px}.solo .ver{margin-bottom:2px}figure.shot{margin:0;background:#fffef6;border:1px solid #ccd9cb;border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #344c3510}figure.shot img{display:block;width:100%;height:195px;object-fit:cover;background:#dce8da;border-bottom:1px solid #ccd9cb}figure.shot figcaption{padding:14px 16px}figure.shot b{display:block;color:#304e39;font-size:16px}figure.shot span{font-size:14px;color:#4d6253}.shot .shotlink{display:block;color:inherit}.shot .shotlink:hover{text-decoration:none}figure.shot{transition:box-shadow .15s ease,border-color .15s ease}figure.shot:hover{box-shadow:0 6px 16px #344c3526;border-color:#9ab19a}.shot figcaption::after{content:"Wiki \2197";display:block;margin-top:9px;color:#51764f;font-weight:700;font-size:14px}figure.shot:hover figcaption::after{text-decoration:underline}
-.dl{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:24px;align-items:start}.dlmain{background:#fffef6;border:1px solid #ccd9cb;border-radius:15px;padding:24px}.dlmain h3{margin-top:10px}.ver{display:inline-block;background:#e2ebe2;border:1px solid #c9d8c9;border-radius:20px;padding:4px 13px;font-size:13px;font-weight:700;color:#41644b}.pkg{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}.pkg a{border:1px solid #9ab19a;background:#fbfae9;border-radius:8px;padding:9px 15px;font-weight:700;color:#38513d}.pkg a:hover{background:#e4ece3;text-decoration:none}code{background:#e2ebe2;border-radius:5px;padding:1px 6px;font:14px/1.5 "SFMono-Regular",Consolas,monospace}.cmd{display:block;background:#273d2c;color:#e9f0e4;border-radius:8px;padding:11px 14px;margin:10px 0;overflow-x:auto;white-space:pre}.dlside{background:#fffef6;border:1px solid #ccd9cb;border-radius:15px;padding:22px;font-size:14px}.dlside h3{margin-top:0}.dlside ul{padding-left:18px;margin:8px 0;color:#465a4c}.dlside li{margin:0 0 9px}.dlside code{font-size:12.5px}
+.dlwrap{max-width:900px;margin:24px auto 0}.dlrelease{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.ver{display:inline-block;background:#e2ebe2;border:1px solid #c9d8c9;border-radius:20px;padding:4px 13px;font-size:13px;font-weight:700;color:#41644b}.pkg{display:inline-flex;gap:10px;flex-wrap:wrap}.pkg a{border:1px solid #9ab19a;background:#fbfae9;border-radius:8px;padding:7px 13px;font-weight:700;color:#38513d;font-size:14px}.pkg a:hover{background:#e4ece3;text-decoration:none}.dlwarn{font-size:14px;color:#6a5330;background:#f6ead2;border:1px solid #e6cf9e;border-radius:9px;padding:10px 14px;margin:0 0 18px}.dlrec{background:#fffef6;border:2px solid #4b6f52;border-radius:15px;padding:20px 24px 22px;box-shadow:0 5px 16px #344c3520;position:relative;margin-top:16px}.dlrecbadge{position:absolute;top:-12px;left:22px;background:#4b6f52;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 12px;border-radius:20px}.dlrec h3{margin:6px 0 6px}.dlrec>p{margin:0 0 4px}.dlsteps{counter-reset:dls;list-style:none;padding:0;margin:14px 0 0}.dlsteps>li{counter-increment:dls;position:relative;padding-left:34px;margin:0 0 16px}.dlsteps>li:before{content:counter(dls);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#527759;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}.dlfile{display:block;font-size:12.5px;color:#557057;margin-top:6px}code{background:#e2ebe2;border-radius:5px;padding:1px 6px;font:14px/1.5 "SFMono-Regular",Consolas,monospace}.cmd{display:block;background:#273d2c;color:#e9f0e4;border-radius:8px;padding:11px 14px;margin:8px 0;overflow-x:auto;white-space:pre;font-size:13px;line-height:1.55}.dlwrap details{margin:10px 0}.dlwrap details>p{margin:10px 0 0}.dlwrap details ul{padding-left:18px;margin:10px 0 0;color:#465a4c;font-size:14px}.dlwrap details li{margin:0 0 8px}
 /* Breakpoints an fewohbee 5.0-dev / Bootstrap 5 ausgerichtet: md 767.98, lg 991.98, xl 1199.98 */
 @media(max-width:1199.98px){footer{flex-direction:column;text-align:center;gap:12px}footer div{line-height:2.2}footer a{margin:0 7px;white-space:nowrap;display:inline-block}nav{gap:12px}}
 @media(max-width:991.98px){.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fbfae9;padding:16px 6%;flex-direction:column;align-items:stretch}nav.open{display:flex}.grid,.systems{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:1fr}.dl{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.copy{padding:35px 7% 35px 12%}}
@@ -96,25 +96,44 @@
 <article class="card"><div class="symbol"><svg viewBox="0 0 24 24"><use href="#i-container"/></svg></div><h3 data-i18n="hw6h"></h3><p data-i18n="hw6p"></p><a href="https://github.com/fhem/fhem-minimal-docker" data-i18n="hw6a"></a></article>
 </div><p class="note" data-i18n="hwNote"></p></section>
 <section id="download"><div class="tag" data-i18n="dTag"></div><h2 data-i18n="dH2"></h2><p class="lead" data-i18n="dLead"></p>
-<div class="dl">
-<div class="dlmain"><span class="ver" id="dlver"></span><h3 data-i18n="dH3"></h3>
-<div class="pkg" id="dlpkg"></div>
-<p data-i18n="dP1"></p>
-<code class="cmd" id="dlinstall"></code>
-<p data-i18n="dP2"></p>
-<p data-i18n="dP3"></p>
-<code class="cmd">update
+<div class="dlwrap">
+<div class="dlrelease"><span class="ver" id="dlver"></span><span class="pkg" id="dlpkg"></span></div>
+<p class="dlwarn" data-i18n="dWarn"></p>
+<div class="dlrec"><span class="dlrecbadge" data-i18n="dRecBadge"></span><h3 data-i18n="dEasyH"></h3><p data-i18n="dEasyP"></p>
+<ol class="dlsteps">
+<li><span data-i18n="dEasy1"></span><code class="cmd">wget -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code></li>
+<li><span data-i18n="dEasy2"></span><code class="cmd">Types: deb
+URIs: https://debian.fhem.de/nightly/
+Suites: /
+Components:
+Signed-By: /usr/share/keyrings/debianfhemde-archive-keyring.gpg</code><span class="dlfile">/etc/apt/sources.list.d/debianfhemde.sources</span></li>
+<li><span data-i18n="dEasy3"></span><code class="cmd">sudo apt update
+sudo apt install fhem</code></li>
+</ol></div>
+<details><summary data-i18n="dManSum"></summary>
+<p data-i18n="dManP"></p>
+<p data-i18n="dManReq"></p><code class="cmd">sudo apt -y install perl-base libdevice-serialport-perl libwww-perl libio-socket-ssl-perl libcgi-pm-perl libjson-perl sqlite3 libdbd-sqlite3-perl libtext-diff-perl libtimedate-perl libmail-imapclient-perl libgd-graph-perl libtext-csv-perl libxml-simple-perl liblist-moreutils-perl fonts-liberation libimage-librsvg-perl libgd-text-perl libsocket6-perl libio-socket-inet6-perl libmime-base64-perl libimage-info-perl libusb-1.0-0-dev libnet-server-perl libreadonly-perl</code>
+<p data-i18n="dManOpt"></p><code class="cmd">sudo apt -y install libdbd-mariadb-perl librpc-xml-perl libdate-manip-perl libhtml-treebuilder-xpath-perl libcrypt-rijndael-perl libmojolicious-perl libxml-bare-perl libauthen-oath-perl libconvert-base32-perl libmodule-pluggable-perl libnet-bonjour-perl libcrypt-urandom-perl libnet-dbus-perl</code>
+<p data-i18n="dManNode"></p><code class="cmd">sudo apt -y install nodejs npm</code>
+<p data-i18n="dManDl"></p><code class="cmd">wget https://fhem.de/fhem-{version}.deb
+sudo dpkg -i fhem-{version}.deb</code>
+<p data-i18n="dManNote"></p></details>
+<details><summary data-i18n="dPostSum"></summary>
+<p data-i18n="dP3"></p><code class="cmd">update
 shutdown restart</code>
-<p data-i18n="dP4"></p>
-<code class="cmd">perl fhem.pl fhem.cfg.demo</code></div>
-<div class="dlside"><h3 data-i18n="dSideH3"></h3>
+<p data-i18n="dP4"></p><code class="cmd">perl fhem.pl fhem.cfg.demo</code></details>
+<details><summary data-i18n="dTroubleSum"></summary>
+<p data-i18n="dHttps1"></p><code class="cmd">wget --no-check-certificate -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code>
+<p data-i18n="dHttps2"></p><code class="cmd">sudo apt install apt-transport-https</code>
+<p data-i18n="dHttps3"></p><code class="cmd">echo 'Acquire::https::debian.fhem.de::Verify-Peer "false";' | sudo tee /etc/apt/apt.conf.d/30nohttps</code>
+<p data-i18n="dGpgP"></p><code class="cmd">wget -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code></details>
+<details><summary data-i18n="dSideH3"></summary>
 <ul>
-<li data-i18n="dSide1"></li>
 <li data-i18n="dSide2"></li>
 <li data-i18n="dSide3"></li>
 <li data-i18n="dSide4"></li>
 <li data-i18n="dSide5"></li>
-</ul></div>
+</ul></details>
 </div></section>
 <section id="hilfe" class="tint"><div class="tag" data-i18n="helpTag"></div><h2 data-i18n="helpH2"></h2><div class="grid">
 <a class="card resource" href="https://wiki.fhem.de/wiki/Quick-Start" data-i18n="res1"></a>
