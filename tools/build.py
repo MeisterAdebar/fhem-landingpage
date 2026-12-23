@@ -65,11 +65,13 @@ def render(lang, tpl, de, en, systems, release, stats):
     h = h.replace('id="filters">', 'id="filters">' + fils)
 
     # 3) Systemliste + Zaehler vorrendern (alle sichtbar, Filter 'all').
-    sysitems = "".join(
-        '<article class="system"><h3>%s</h3><p>%s</p><small>%s</small></article>'
-        % (esc(o["name"]), esc(T.get("sys_" + o["name"], "")), esc(T.get("cat_" + o["cat"], o["cat"])))
-        for o in systems
-    )
+    def sysitem(o):
+        inner = '<h3>%s</h3><p>%s</p><small>%s</small>' % (
+            esc(o["name"]), esc(T.get("sys_" + o["name"], "")), esc(T.get("cat_" + o["cat"], o["cat"])))
+        if o.get("wiki"):
+            return '<a class="system" href="%s" rel="noopener">%s</a>' % (esc(o["wiki"]), inner)
+        return '<article class="system">%s</article>' % inner
+    sysitems = "".join(sysitem(o) for o in systems)
     h = h.replace('id="systems">', 'id="systems">' + sysitems)
     count = "%d%s" % (len(systems), T.get("countSuffix", ""))
     h = h.replace('aria-live="polite">', 'aria-live="polite">' + esc(count))
@@ -151,7 +153,7 @@ def sitemap():
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     de, en = load("lang/de.json"), load("lang/en.json")
-    systems = load("data/systems.json")
+    systems = sorted(load("data/systems.json"), key=lambda o: o["name"].casefold())
     release = load("data/release.json")
     try:
         stats = load("data/stats.json")
