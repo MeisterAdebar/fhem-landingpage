@@ -1,0 +1,115 @@
+# AGENTS.md
+
+Regeln und Entscheidungen für alle, die an dieser Seite weiterarbeiten, ob Mensch
+oder KI-Agent. Was das Projekt ist, steht in der `README.md`. Hier steht, wie daran
+gearbeitet wird und warum manches so ist, wie es ist.
+
+## Ziel und Rahmen
+
+- Community-Entwurf, wie fhem.de aussehen könnte. Keine offizielle Seite des FHEM e.V.
+- Alles wird so vorbereitet, dass eine spätere Übernahme leicht fällt. Bis dahin gibt
+  es keinen Live-Betrieb: kein Cron, keine automatischen Aktualisierungen.
+- Die Seite soll modern, schnell und für Einsteiger verständlich sein.
+
+## Technische Leitlinien
+
+- Statische Seite. Kein Framework, kein CDN, keine Web-Fonts (Systemschrift), keine
+  Tracker, keine Cookies.
+- **Alles Wesentliche funktioniert ohne JavaScript:** Navigation, Handy-Menü
+  (Checkbox), Sprachwahl (`<details>` mit echten Links), sämtliche Inhalte.
+- JavaScript nur als Zugabe. Derzeit: Menü nach Klick schließen, Kopierknöpfe
+  (Download), Suche und Sortierung der Modultabelle (Statistik). Bedienelemente, die
+  JavaScript brauchen, bleiben ohne JavaScript unsichtbar.
+- Icons kommen aus dem Inline-SVG-Sprite in `index.html` (`<use href="#i-…">`,
+  `currentColor`), keine Unicode-Symbole oder Icon-Fonts.
+- Diagramme sind reines HTML/CSS: Balken statt Torten, Werte immer auch als Text.
+
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `index.html` | Startseite und gemeinsamer Rahmen aller Seiten (Kopf, Navigation, Fuß, CSS, Icons) |
+| `pages/*.html` | `<main>`-Inhalt der Unterseiten Download, Statistik, Impressum |
+| `lang/de.json`, `lang/en.json` | alle Texte, gleiche Schlüssel in beiden Dateien |
+| `data/systems.json` | unterstützte Systeme (Name, Kategorie, Wiki-Link) |
+| `data/release.json` | aktuelle FHEM-Version, einzige Stelle dafür |
+| `data/stats.json`, `statistics.json`, `modules.json` | Momentaufnahmen für Modulzahl und Statistikseite |
+| `tools/build.py` | erzeugt `dist/` mit acht Seiten (vier je Sprache), `robots.txt`, `sitemap.xml` |
+| `tools/update-*.sh` | holen neue Zahlen, nur bei Bedarf von Hand starten |
+
+`dist/` wird erzeugt. Nie von Hand ändern und nicht einchecken.
+
+```sh
+python3 tools/build.py
+cd dist && python3 -m http.server 8000
+```
+
+Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
+
+## Häufige Aufgaben
+
+- **Text ändern:** immer in beiden Sprachdateien. In der Vorlage bleiben Elemente mit
+  `data-i18n="schluessel"` leer, der Build füllt sie und bricht ab, wenn eines leer
+  bleibt. In Attributen und Skripten der Seiten `{t:schluessel}` verwenden.
+- **System ergänzen:** Eintrag in `data/systems.json` (`cat`: `radio`, `building`,
+  `media`, `devices` oder `energy`) und Beschreibung `sys_<Name>` in beiden
+  Sprachdateien. Sortiert wird beim Build.
+- **Neue FHEM-Version:** nur `data/release.json`.
+- **Neue Unterseite:** Fragment in `pages/`, dazu in `tools/build.py` die Einträge in
+  `cfg_for`, `jobs` und der Sitemap, plus Titel und Beschreibung in beiden Sprachen.
+
+## Gestaltung
+
+- **Farben** nur über die CSS-Variablen in `:root`, immer mit hellem und dunklem Wert.
+  Der Dunkelmodus folgt der Systemeinstellung, einen Schalter gibt es nicht.
+- **Kontrast:** mindestens 4,5:1 für normalen Text, 3:1 für große Schrift, hell und dunkel.
+- **Ausrichtung:** Überschriften, Einleitungen und Hinweistexte (`.note`) sind zentriert.
+  Die kleinen Zeilen über den Überschriften (`.tag`) bleiben bewusst links.
+- **Breakpoints:** 767,98 / 991,98 / 1199,98 px wie Bootstrap 5.
+- **Handy-Menü** (unter 992 px): Links zentriert in zwei Spalten, ab 560 px drei,
+  Forum-Knopf darunter. Die Sprachwahl steht links neben dem Burger.
+- **Kompakt halten:** Lange Listen als Chips oder kurze Zeile statt als viele Kacheln.
+  Umfangreiches gehört auf eine eigene Seite, nicht auf die Startseite.
+
+## Inhalte
+
+- Kurz, konkret und ohne Fachjargon. Keine freistehenden Gedankenstriche, stattdessen
+  Komma, Doppelpunkt oder Punkt.
+- Begriffe sauber trennen: MQTT ist ein Protokoll, Zigbee2MQTT und Tasmota sind Software
+  oder Firmware, Shelly ist ein Hersteller. Die vier großen Karten unter „Systeme“ zeigen
+  Zigbee, KNX, Z-Wave und Homematic, der Rest steht in der Chip-Liste.
+- Externe Links öffnen in einem neuen Tab (`target="_blank" rel="noopener"`). Vor dem
+  Einbau prüfen, ob die Adresse erreichbar ist.
+- Keine privaten Daten in Texten, Beispielen oder Screenshots.
+- Die Bilder der Oberflächen werden von fhem.de geladen. Vor einer eigenen Kopie die
+  Rechte klären.
+
+## Prüfen vor dem Veröffentlichen
+
+1. Build läuft ohne Fehler, beide Sprachdateien haben dieselben Schlüssel.
+2. Alle acht Seiten am Handy, Tablet und Desktop ansehen, hell und dunkel: nichts ragt
+   über den Rand, keine leeren Texte, keine Fehler in der Konsole.
+3. Dasselbe mit abgeschaltetem JavaScript, inklusive Handy-Menü per Tastatur.
+4. Geänderte Links und Funktionen ausprobieren.
+
+## Zusammenarbeit
+
+- Kleine Schritte: ein Thema, eine Änderung, ein Commit. Nichts nebenbei umbauen.
+- Größere Umgestaltungen erst als Vorschlag zeigen, dann umsetzen.
+- Veröffentlichen, Push und Pull Request nur nach ausdrücklicher Freigabe, jedes Mal neu.
+- Commit-Texte auf Deutsch, ohne Hinweise auf KI-Werkzeuge oder Co-Autor-Zeilen.
+- Neue Code-Kommentare auf Englisch.
+
+## Bei einer Übernahme nach fhem.de
+
+- `HOST` in `tools/build.py` und die Adressen im Kopf von `index.html` auf die neue Domain
+  umstellen, dann neu bauen.
+- Im Impressum den Entwurfshinweis (`impDraft`) und in `cfg_for` das `noindex` entfernen.
+- Inhalte fachlich gegenlesen, Lizenz und Bildrechte klären.
+- Entscheiden, ob Version und Statistik automatisch aktualisiert werden sollen.
+
+## Noch offen
+
+- Aktuelle Screenshots der Oberflächen und ein neues Titelbild.
+- Bilder selbst ausliefern (WebP), sobald die Rechte geklärt sind.
+- Endgültige Beschriftung der beiden Demo-Knöpfe.
