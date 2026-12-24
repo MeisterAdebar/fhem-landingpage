@@ -4,8 +4,9 @@
 # die Statistikseite (/statistik.html, /en/statistik.html). Beide teilen sich
 # denselben Shell (Kopf, Navbar, Fuss, Styles, Script) aus index.html; nur der
 # <main>-Inhalt unterscheidet sich (Statistik aus pages/statistik.html). Der
-# Inhalt wird eingebacken (kein leerer Body fuer JS-lose Crawler/Scraper), das
-# JavaScript bleibt Progressive Enhancement. Dazu robots.txt und sitemap.xml.
+# Inhalt wird eingebacken (kein leerer Body fuer JS-lose Crawler/Scraper),
+# JavaScript ergaenzt nur: Menue schliessen (alle Seiten), Kopierknoepfe
+# (Download), Modultabelle (Statistik). Dazu robots.txt und sitemap.xml.
 #
 # Quelle bleibt eine: Texte in lang/de.json + lang/en.json, Systemliste in
 # data/systems.json, Version in data/release.json, Modulzahl in data/stats.json,
@@ -63,6 +64,9 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         r'(<[^<>]*\bdata-i18n="([^"]+)"[^<>]*>)',
         lambda m: m.group(1) + (with_stats(T[m.group(2)], modules) if m.group(2) in T else ""),
         h)
+
+    # 1b) {t:key} inserts a text into attributes and scripts of the fragments.
+    h = re.sub(r"\{t:(\w+)\}", lambda m: _html.escape(T[m.group(1)], quote=True), h)
 
     # 2) + 3) Systemliste nach Kategorie gruppiert vorrendern.
     def syschip(o):
@@ -157,9 +161,9 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     )
     h = h.replace('id="statmods">', 'id="statmods">' + modrows)
 
-    # 5) Kopf: Sprache + Titelschluessel fuer das Script, Titel/Beschreibung.
+    # 5) Kopf: Sprache, Titel und Beschreibung.
     titlekey = cfg["titlekey"]
-    h = h.replace('<html lang="de">', '<html lang="%s" data-titlekey="%s">' % (lang, titlekey))
+    h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
     h = h.replace(de["pageTitle"], T[titlekey])
     h = h.replace(de["metaDescription"], T[cfg["desckey"]])
 

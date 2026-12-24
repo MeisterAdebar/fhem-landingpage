@@ -21,10 +21,45 @@
 </div>
 <div class="statbox"><h3 data-i18n="stModH"></h3>
 <p class="note modnote" data-i18n="stModNote"></p>
-<input id="modsearch" type="search" placeholder="Modul suchen" aria-label="Modul suchen">
-<div id="modcount" class="note" aria-live="polite"></div>
+<input id="modsearch" type="search" placeholder="{t:stModSearch}" aria-label="{t:stModSearch}" hidden>
+<div id="modcount" class="note" aria-live="polite" data-suffix="{t:stModCount}"></div>
 <div class="modscroll"><table class="stattable" id="modtable"><thead><tr><th data-sort="name" data-i18n="stColMod"></th><th data-sort="inst" aria-sort="descending" data-i18n="stColInst"></th><th data-sort="def" data-i18n="stColDef"></th></tr></thead><tbody id="statmods"></tbody></table></div>
 </div>
 <p class="note"><span data-i18n="stNoteA"></span> {statDate} UTC, <span data-i18n="stNoteB"></span> {statSince}. <span data-i18n="stNoteC"></span> <a href="https://fhem.de/stats/statistics.html" target="_blank" rel="noopener">fhem.de</a>.</p>
 </div>
 </section>
+<script>
+// Enhancement: replaces the prerendered top list with all modules, searchable and sortable.
+(() => {
+  const body = document.querySelector('#statmods'), search = document.querySelector('#modsearch');
+  const count = document.querySelector('#modcount'), heads = document.querySelectorAll('#modtable th[data-sort]');
+  const loc = document.documentElement.lang === 'en' ? 'en-US' : 'de-DE';
+  const column = {name: 0, inst: 1, def: 2};
+  let mods = [], sort = 'inst', dir = -1;
+  const render = () => {
+    const q = search.value.toLowerCase().trim(), c = column[sort];
+    const rows = mods.filter(m => m[0].toLowerCase().includes(q))
+      .sort((a, b) => dir * (c ? a[c] - b[c] : a[0].localeCompare(b[0], loc)));
+    body.replaceChildren(...rows.map(m => {
+      const tr = document.createElement('tr');
+      m.slice(0, 3).forEach((v, k) => { tr.insertCell().textContent = k ? v.toLocaleString(loc) : v; });
+      return tr;
+    }));
+    count.textContent = rows.length.toLocaleString(loc) + count.dataset.suffix;
+  };
+  search.hidden = false;
+  fetch('/data/modules.json').then(r => r.json()).then(d => {
+    mods = d;
+    render();
+    search.addEventListener('input', render);
+    heads.forEach(th => th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      dir = sort === k ? -dir : (k === 'name' ? 1 : -1);
+      sort = k;
+      heads.forEach(x => x.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+      render();
+    }));
+  }).catch(() => { search.hidden = true; });
+})();
+</script>
