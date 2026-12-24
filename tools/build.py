@@ -55,10 +55,11 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     h = pre + inner + post
 
     # 1) Alle data-i18n-Elemente fuellen (sie sind in der Vorlage leer).
-    for k, v in T.items():
-        anchor = 'data-i18n="%s">' % k
-        if anchor in h:
-            h = h.replace(anchor, anchor + with_stats(v, modules))
+    # The key may be followed by further attributes (target, rel, ...).
+    h = re.sub(
+        r'(<[^<>]*\bdata-i18n="([^"]+)"[^<>]*>)',
+        lambda m: m.group(1) + (with_stats(T[m.group(2)], modules) if m.group(2) in T else ""),
+        h)
 
     # 2) Filterknoepfe vorrendern (nur falls vorhanden).
     fils = "".join(
@@ -210,7 +211,15 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             "</head>",
             '<script type="application/ld+json" id="faq-ld">' + ld + "</script>\n</head>",
         )
+    check_filled(h, "%s (%s)" % (cfg["path"] or "index.html", lang))
     return h
+
+
+def check_filled(h, page):
+    """Abort the build if a translatable element ended up without text."""
+    empty = re.findall(r'<([a-z][a-z0-9]*)\b[^<>]*\bdata-i18n="([^"]+)"[^<>]*>\s*</\1>', h)
+    if empty:
+        raise SystemExit("build: leere Texte in %s: %s" % (page, ", ".join(k for _, k in empty)))
 
 
 def cfg_for(kind, lang):
@@ -284,10 +293,6 @@ def main():
     except FileNotFoundError:
         statistics = None
 
-    if os.path.isdir(DIST):
-        shutil.rmtree(DIST)
-    os.makedirs(os.path.join(DIST, "en"))
-
     jobs = [
         ("index.html", "home", "de", home_inner),
         (os.path.join("en", "index.html"), "home", "en", home_inner),
@@ -296,8 +301,15 @@ def main():
         ("download.html", "download", "de", dl_inner),
         (os.path.join("en", "download.html"), "download", "en", dl_inner),
     ]
-    for outfile, kind, lang, inner in jobs:
-        page = render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg_for(kind, lang))
+    # Render everything first, so a failing check leaves the old dist/ intact.
+    pages = [
+        (outfile, render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg_for(kind, lang)))
+        for outfile, kind, lang, inner in jobs
+    ]
+    if os.path.isdir(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(os.path.join(DIST, "en"))
+    for outfile, page in pages:
         open(os.path.join(DIST, outfile), "w", encoding="utf-8").write(page)
 
     for a in ASSETS:
