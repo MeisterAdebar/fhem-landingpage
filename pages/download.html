@@ -33,3 +33,38 @@ shutdown restart</code>
 <details><summary data-i18n="dContSum"></summary>
 <p data-i18n="dCont"></p></details>
 </div></section>
+<script>
+// Enhancement: adds a copy button to every command block.
+document.querySelectorAll('.cmd').forEach(code => {
+  const label = '{t:copyLabel}', wrap = document.createElement('div'), btn = document.createElement('button');
+  const show = (text, icon, done) => {
+    btn.setAttribute('aria-label', text);
+    btn.classList.toggle('done', done);
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + icon + '"/></svg>';
+  };
+  // Fallback for pages without clipboard access (plain http).
+  const fallback = text => {
+    const t = document.createElement('textarea');
+    t.value = text;
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  };
+  wrap.className = 'cmdwrap';
+  btn.type = 'button';
+  btn.className = 'cmdcopy';
+  show(label, 'i-copy', false);
+  code.replaceWith(wrap);
+  wrap.append(code, btn);
+  btn.addEventListener('click', () => {
+    const text = code.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(text).catch(() => fallback(text)) : fallback(text)).then(() => {
+      show('{t:copyDone}', 'i-check', true);
+      setTimeout(() => show(label, 'i-copy', false), 1400);
+    }).catch(() => {});
+  });
+});
+</script>
