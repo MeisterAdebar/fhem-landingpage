@@ -29,7 +29,7 @@ HOST = "https://fhem-design.tailcab18f.ts.net"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
-CATS = ["all", "radio", "building", "media", "devices", "energy"]
+CATS = ["radio", "building", "media", "devices", "energy"]
 ASSETS = ["raum.svg", "vorschau.png"]
 DATADIRS = ["lang", "data"]
 
@@ -64,25 +64,19 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         lambda m: m.group(1) + (with_stats(T[m.group(2)], modules) if m.group(2) in T else ""),
         h)
 
-    # 2) Filterknoepfe vorrendern (nur falls vorhanden).
-    fils = "".join(
-        '<button class="filter" data-cat="%s" aria-pressed="%s">%s</button>'
-        % (c, "true" if c == "all" else "false", esc(T.get("cat_" + c, c)))
+    # 2) + 3) Systemliste nach Kategorie gruppiert vorrendern.
+    def syschip(o):
+        title = _html.escape(T.get("sys_" + o["name"], ""), quote=True)
+        if o.get("wiki"):
+            return '<a class="syschip" href="%s" target="_blank" rel="noopener" title="%s">%s</a>' % (
+                esc(o["wiki"]), title, esc(o["name"]))
+        return '<span class="syschip" title="%s">%s</span>' % (title, esc(o["name"]))
+    groups = "".join(
+        '<div class="sysgroup"><h3 data-i18n="cat_%s">%s</h3><div class="syschips">%s</div></div>'
+        % (c, esc(T.get("cat_" + c, c)), "".join(syschip(o) for o in systems if o["cat"] == c))
         for c in CATS
     )
-    h = h.replace('id="filters">', 'id="filters">' + fils)
-
-    # 3) Systemliste + Zaehler vorrendern (alle sichtbar, Filter 'all').
-    def sysitem(o):
-        inner_ = '<h3>%s</h3><p>%s</p><small>%s</small>' % (
-            esc(o["name"]), esc(T.get("sys_" + o["name"], "")), esc(T.get("cat_" + o["cat"], o["cat"])))
-        if o.get("wiki"):
-            return '<a class="system" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(o["wiki"]), inner_)
-        return '<article class="system">%s</article>' % inner_
-    sysitems = "".join(sysitem(o) for o in systems)
-    h = h.replace('id="systems">', 'id="systems">' + sysitems)
-    count = "%d%s" % (len(systems), T.get("countSuffix", ""))
-    h = h.replace('aria-live="polite">', 'aria-live="polite">' + esc(count))
+    h = h.replace('id="systems">', 'id="systems">' + groups)
 
     # 4) Download-Block aus release.json (nur falls vorhanden).
     v = release["version"]
