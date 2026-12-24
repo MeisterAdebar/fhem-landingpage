@@ -11,6 +11,9 @@
 # data/systems.json, Version in data/release.json, Modulzahl in data/stats.json,
 # Statistik-Momentaufnahme in data/statistics.json (tools/update-statistics.sh).
 #
+# Ebenso gebaut werden Download (pages/download.html) und Impressum
+# (pages/impressum.html, im Entwurf bewusst noindex und nicht in der Sitemap).
+#
 # Aufruf aus beliebigem Verzeichnis:  python3 tools/build.py
 #
 # HOST ist die Zieladresse. Bei einer echten Uebernahme nur diese eine Zeile auf
@@ -183,6 +186,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         '<meta name="robots" content="index, follow">',
         '<meta name="robots" content="index, follow">' + hreflang,
     )
+    if cfg.get("noindex"):
+        h = h.replace('content="index, follow"', 'content="noindex, follow"')
 
     # 7) Navigation: auf der Statistikseite zeigen die Seiten-Anker nach Hause,
     #    und der Sprachumschalter bleibt auf der Statistikseite.
@@ -236,6 +241,7 @@ def cfg_for(kind, lang):
     subpages = {
         "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
         "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
+        "imprint": ("impressum.html", "impPageTitle", "impMetaDescription"),
     }
     file_de, titlekey, desckey = subpages[kind]
     file_en = "en/" + file_de
@@ -243,6 +249,9 @@ def cfg_for(kind, lang):
         "path": file_de if lang == "de" else file_en,
         "titlekey": titlekey, "desckey": desckey,
         "nav_home": True,
+        # Draft only: the imprint names the association, which does not run this
+        # preview. Drop this line when the page moves to fhem.de.
+        "noindex": kind == "imprint",
         "alt_de": HOST + "/" + file_de, "alt_en": HOST + "/" + file_en,
         "lang_de": "/" + file_de, "lang_en": "/" + file_en,
     }
@@ -281,6 +290,8 @@ def main():
     stats_inner = open(os.path.join(ROOT, "pages", "statistik.html"), encoding="utf-8").read()
     dl_inner = open(os.path.join(ROOT, "pages", "download.html"), encoding="utf-8").read()
 
+    imp_inner = open(os.path.join(ROOT, "pages", "impressum.html"), encoding="utf-8").read()
+
     de, en = load("lang/de.json"), load("lang/en.json")
     systems = sorted(load("data/systems.json"), key=lambda o: o["name"].casefold())
     release = load("data/release.json")
@@ -300,6 +311,8 @@ def main():
         (os.path.join("en", "statistik.html"), "stats", "en", stats_inner),
         ("download.html", "download", "de", dl_inner),
         (os.path.join("en", "download.html"), "download", "en", dl_inner),
+        ("impressum.html", "imprint", "de", imp_inner),
+        (os.path.join("en", "impressum.html"), "imprint", "en", imp_inner),
     ]
     # Render everything first, so a failing check leaves the old dist/ intact.
     pages = [
@@ -330,7 +343,7 @@ def main():
         (HOST + "/en/download.html", HOST + "/download.html", HOST + "/en/download.html"),
     ]))
 
-    print("build: dist/ geschrieben (Start + Statistik + Download, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+    print("build: dist/ geschrieben (Start + Statistik + Download + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
 
 
 if __name__ == "__main__":
