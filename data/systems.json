@@ -19,6 +19,7 @@
   {"name": "JeeLink", "cat": "radio", "wiki": "https://wiki.fhem.de/wiki/JeeLink"},
   {"name": "Kodi / Plex / Enigma2", "cat": "media", "wiki": "https://wiki.fhem.de/wiki/XBMC"},
   {"name": "LIRC", "cat": "building", "wiki": "https://wiki.fhem.de/index.php?search=LIRC&fulltext=1"},
+  {"name": "Matter", "cat": "building", "wiki": "https://github.com/fhempy/fhempy/blob/master/FHEM/bindings/python/fhempy/lib/matter/README.md"},
   {"name": "MAX!", "cat": "radio", "wiki": "https://wiki.fhem.de/wiki/MAX"},
   {"name": "Modbus", "cat": "building", "wiki": "https://wiki.fhem.de/wiki/Modbus"},
   {"name": "MySensors", "cat": "radio", "wiki": "https://wiki.fhem.de/wiki/MYSENSORS"},
