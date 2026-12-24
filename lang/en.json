@@ -61,6 +61,7 @@
   "oTag": "Interfaces",
   "oH2": "This is what FHEM looks like",
   "oLead": "FHEM comes with its own web interface. On top of that there are numerous community frontends for tablet, smartphone and visualization.",
+  "oDemo": "Try the demo ↗",
   "o1": "<b>Web frontend</b><span>The built-in interface in the browser.</span>",
   "o2": "<b>On your smartphone</b><span>The same interface for small screens.</span>",
   "o3": "<b>SVG charts</b><span>Readings over time as a chart.</span>",

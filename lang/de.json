@@ -61,6 +61,7 @@
   "oTag": "Oberflächen",
   "oH2": "So sieht FHEM aus",
   "oLead": "FHEM bringt eine eigene Weboberfläche mit. Dazu kommen zahlreiche Frontends der Community für Tablet, Smartphone und Visualisierung.",
+  "oDemo": "Demo ausprobieren ↗",
   "o1": "<b>Web-Frontend</b><span>Die eingebaute Oberfläche im Browser.</span>",
   "o2": "<b>Auf dem Smartphone</b><span>Dieselbe Oberfläche für kleine Bildschirme.</span>",
   "o3": "<b>SVG-Diagramme</b><span>Messwerte über die Zeit als Diagramm.</span>",
