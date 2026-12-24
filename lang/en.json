@@ -225,7 +225,7 @@
   "statTag": "Statistics",
   "statH2": "FHEM by the numbers",
   "statLead": "Anonymous usage data that FHEM installations submit voluntarily via <code>fheminfo</code>. A snapshot, live on fhem.de.",
-  "stTmod": "Modules",
+  "stTmod": "Official modules",
   "stT12": "Installations (12 months)",
   "stTtoday": "Submissions today",
   "stTtotal": "Submissions total",
