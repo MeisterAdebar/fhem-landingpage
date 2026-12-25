@@ -51,8 +51,8 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - **Text ändern:** immer in beiden Sprachdateien. In der Vorlage bleiben Elemente mit
   `data-i18n="schluessel"` leer, der Build füllt sie und bricht ab, wenn eines leer
   bleibt. In Attributen und Skripten der Seiten `{t:schluessel}` verwenden.
-- **System ergänzen:** Eintrag in `data/systems.json` (`cat`: `radio`, `building`,
-  `media`, `devices` oder `energy`) und Beschreibung `sys_<Name>` in beiden
+- **System ergänzen:** Eintrag in `data/systems.json` (`cat`: `standard`, `brand`,
+  `kind` oder `service`; für Gattungsbegriffe zusätzlich `name_en`) und Beschreibung `sys_<Name>` in beiden
   Sprachdateien. Sortiert wird beim Build.
 - **Neue FHEM-Version:** nur `data/release.json`.
 - **Neue Unterseite:** Fragment in `pages/`, dazu in `tools/build.py` die Einträge in
@@ -76,8 +76,9 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - Kurz, konkret und ohne Fachjargon. Keine freistehenden Gedankenstriche, stattdessen
   Komma, Doppelpunkt oder Punkt.
 - Begriffe sauber trennen: MQTT ist ein Protokoll, Zigbee2MQTT und Tasmota sind Software
-  oder Firmware, Shelly ist ein Hersteller. Die vier großen Karten unter „Systeme“ zeigen
-  Zigbee, KNX, Z-Wave und Homematic, der Rest steht in der Chip-Liste.
+  oder Firmware, Shelly ist ein Hersteller. Unter „Systeme“ zeigen die vier großen Karten
+  nur Standards (Zigbee, Z-Wave, KNX, MQTT). Die Chip-Liste ist nach Art gruppiert:
+  Standards, Hersteller, Gerätearten, Software und Dienste.
 - Externe Links öffnen in einem neuen Tab (`target="_blank" rel="noopener"`). Vor dem
   Einbau prüfen, ob die Adresse erreichbar ist.
 - Keine privaten Daten in Texten, Beispielen oder Screenshots.
