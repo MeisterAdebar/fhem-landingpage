@@ -30,7 +30,7 @@ HOST = "https://fhem-design.tailcab18f.ts.net"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
-CATS = ["radio", "building", "media", "devices", "energy"]
+CATS = ["standard", "brand", "kind", "service"]
 ASSETS = ["raum.svg", "vorschau.png"]
 DATADIRS = ["lang", "data"]
 
@@ -69,15 +69,22 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     h = re.sub(r"\{t:(\w+)\}", lambda m: _html.escape(T[m.group(1)], quote=True), h)
 
     # 2) + 3) Systemliste nach Kategorie gruppiert vorrendern.
+    # "name_en" is optional (generic terms only), "first" pins an entry to the
+    # front of its group; everything else is sorted by the displayed name.
+    def sysname(o):
+        return o.get("name_en", o["name"]) if lang == "en" else o["name"]
+
+    ordered = sorted(systems, key=lambda o: (not o.get("first"), sysname(o).casefold()))
+
     def syschip(o):
         title = _html.escape(T.get("sys_" + o["name"], ""), quote=True)
         if o.get("wiki"):
             return '<a class="syschip" href="%s" target="_blank" rel="noopener" title="%s">%s</a>' % (
-                esc(o["wiki"]), title, esc(o["name"]))
-        return '<span class="syschip" title="%s">%s</span>' % (title, esc(o["name"]))
+                esc(o["wiki"]), title, esc(sysname(o)))
+        return '<span class="syschip" title="%s">%s</span>' % (title, esc(sysname(o)))
     groups = "".join(
         '<div class="sysgroup"><h3 data-i18n="cat_%s">%s</h3><div class="syschips">%s</div></div>'
-        % (c, esc(T.get("cat_" + c, c)), "".join(syschip(o) for o in systems if o["cat"] == c))
+        % (c, esc(T.get("cat_" + c, c)), "".join(syschip(o) for o in ordered if o["cat"] == c))
         for c in CATS
     )
     h = h.replace('id="systems">', 'id="systems">' + groups)
@@ -291,7 +298,7 @@ def main():
     imp_inner = open(os.path.join(ROOT, "pages", "impressum.html"), encoding="utf-8").read()
 
     de, en = load("lang/de.json"), load("lang/en.json")
-    systems = sorted(load("data/systems.json"), key=lambda o: o["name"].casefold())
+    systems = load("data/systems.json")
     release = load("data/release.json")
     try:
         stats = load("data/stats.json")
