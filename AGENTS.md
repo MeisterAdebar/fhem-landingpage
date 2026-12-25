@@ -75,6 +75,11 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 
 - Kurz, konkret und ohne Fachjargon. Keine freistehenden Gedankenstriche, stattdessen
   Komma, Doppelpunkt oder Punkt.
+- **Keine Cloud nötig:** Dass FHEM zum Betrieb keine Cloud braucht, muss auf der Startseite
+  gut sichtbar bleiben. Darauf legt Rudolf König besonderen Wert. Derzeit steht es im
+  Streifen unter dem Startbild (`band0`), unter „Was FHEM besonders macht“ (`f0`) und in
+  den häufigen Fragen (`faq2p`). Dabei ehrlich bleiben: Einzelne Dienste (z. B. Telegram,
+  Alexa) und Updates brauchen Internet, deshalb nicht „cloudlos“ oder „100 % lokal“ schreiben.
 - Begriffe sauber trennen: MQTT ist ein Protokoll, Zigbee2MQTT und Tasmota sind Software
   oder Firmware, Shelly ist ein Hersteller. Unter „Systeme“ zeigen die vier großen Karten
   nur Standards (Zigbee, Z-Wave, KNX, MQTT). Die Chip-Liste ist nach Art gruppiert:
