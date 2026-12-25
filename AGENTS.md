@@ -97,7 +97,7 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - Kleine Schritte: ein Thema, eine Änderung, ein Commit. Nichts nebenbei umbauen.
 - Größere Umgestaltungen erst als Vorschlag zeigen, dann umsetzen.
 - Veröffentlichen, Push und Pull Request nur nach ausdrücklicher Freigabe, jedes Mal neu.
-- Commit-Texte auf Deutsch, ohne Hinweise auf KI-Werkzeuge oder Co-Autor-Zeilen.
+- Commit-Texte auf Deutsch.
 - Neue Code-Kommentare auf Englisch.
 
 ## Bei einer Übernahme nach fhem.de
