@@ -65,7 +65,7 @@
   "o1": "<b>Web frontend (FHEMWEB)</b><span>Included right away, no extra installation.</span>",
   "o1l": "<a href=\"https://wiki.fhem.de/wiki/FHEMWEB\" target=\"_blank\" rel=\"noopener\">Wiki ↗</a><a href=\"https://demo-fhem.cooltux.net/fhem\" target=\"_blank\" rel=\"noopener\">Live demo ↗</a>",
   "o3": "<b>FHEM Studio</b><span>Modern dashboards and charts for your existing FHEM.</span>",
-  "o3l": "<a href=\"https://demo.sor.selfhost.eu/dashboard/stromfluss\" target=\"_blank\" rel=\"noopener\">Live demo ↗</a>",
+  "o3l": "<a href=\"https://demo.sor.selfhost.eu/\" target=\"_blank\" rel=\"noopener\">Live demo ↗</a>",
   "oMore": "More interfaces from the community",
   "oNote": "There is even more choice, with examples, in the <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> and the <a href=\"https://forum.fhem.de/index.php?board=19.0\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
   "ein2p": "Lamps, sensors and switches from many manufacturers. Connected via a coordinator stick and Zigbee2MQTT.",
