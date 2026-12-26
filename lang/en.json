@@ -70,7 +70,7 @@
   "o3": "<b>SVG charts</b><span>Readings over time as a chart.</span>",
   "o4": "<b>FHEM Tablet UI</b><span>Tile interface for wall tablets.</span>",
   "o6": "<b>smartVISU</b><span>Visualization via another frontend.</span>",
-  "oNote": "The images are from fhem.de. You will find more frontends, apps and examples in the <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> and the <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
+  "oNote": "The first three images show the FHEM 6.5 demo, the other two are from fhem.de. You will find more frontends, apps and examples in the <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> and the <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
   "ein2p": "Lamps, sensors and switches from many manufacturers. Connected via a coordinator stick and Zigbee2MQTT.",
   "ein7p": "Radio standard for many branded devices. Sensors and actuators via a Z-Wave controller on the computer.",
   "ein4p": "Wired standard for building technology. Lighting, shutters and heating via a suitable KNX gateway.",

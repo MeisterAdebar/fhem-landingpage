@@ -34,6 +34,7 @@ gearbeitet wird und warum manches so ist, wie es ist.
 | `data/systems.json` | unterstützte Systeme (Name, Kategorie, Wiki-Link) |
 | `data/release.json` | aktuelle FHEM-Version, einzige Stelle dafür |
 | `data/stats.json`, `statistics.json`, `modules.json` | Momentaufnahmen für Modulzahl und Statistikseite |
+| `img/` | Bilder der Oberflächen (WebP, 1050 × 600) |
 | `tools/build.py` | erzeugt `dist/` mit acht Seiten (vier je Sprache), `robots.txt`, `sitemap.xml` |
 | `tools/update-*.sh` | holen neue Zahlen, nur bei Bedarf von Hand starten |
 
@@ -87,7 +88,10 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - Externe Links öffnen in einem neuen Tab (`target="_blank" rel="noopener"`). Vor dem
   Einbau prüfen, ob die Adresse erreichbar ist.
 - Keine privaten Daten in Texten, Beispielen oder Screenshots.
-- Die Bilder der Oberflächen werden von fhem.de geladen. Vor einer eigenen Kopie die
+- Bilder der Oberflächen: Web-Frontend, Smartphone und Diagramme liegen in `img/`. Sie zeigen
+  die mitgelieferte Demo (`fhem.cfg.demo`) im Stil f18 mit den Farbvorlagen „light“ und
+  „dark“. Neue Bilder ebenso aus der Demo machen, nie aus einer privaten Installation.
+  Tablet UI und smartVISU werden noch von fhem.de geladen, vor einer eigenen Kopie die
   Rechte klären.
 
 ## Prüfen vor dem Veröffentlichen
@@ -116,6 +120,6 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 
 ## Noch offen
 
-- Aktuelle Screenshots der Oberflächen und ein neues Titelbild.
-- Bilder selbst ausliefern (WebP), sobald die Rechte geklärt sind.
+- Aktuelle Bilder von FHEM Tablet UI und smartVISU, dann ebenfalls selbst ausliefern.
+- Ein neues Titelbild.
 - Endgültige Beschriftung der beiden Demo-Knöpfe.
