@@ -58,9 +58,7 @@ Regeln, Aufbau und Gestaltungsentscheidungen stehen in [AGENTS.md](AGENTS.md).
 
 ## Hinweise
 
-- Die Bilder von FHEM Tablet UI und smartVISU werden von `fhem.de` geladen und sind dort
-  rechtlich beheimatet. Alles andere liegt in diesem Repository, die übrigen Bilder der
-  Oberflächen zeigen die mitgelieferte Demo von FHEM 6.5.
+- Die Bilder der Oberflächen sind eigene Aufnahmen aus FHEM-Demos mit erfundenen Daten.
 - Dies ist ein Gestaltungsentwurf. Inhalte sind an fhem.de angelehnt und sollten vor
   einem echten Einsatz fachlich gegengelesen werden.
 

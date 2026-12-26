@@ -88,11 +88,10 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - Externe Links öffnen in einem neuen Tab (`target="_blank" rel="noopener"`). Vor dem
   Einbau prüfen, ob die Adresse erreichbar ist.
 - Keine privaten Daten in Texten, Beispielen oder Screenshots.
-- Bilder der Oberflächen: Web-Frontend, Smartphone und Diagramme liegen in `img/`. Sie zeigen
-  die mitgelieferte Demo (`fhem.cfg.demo`) im Stil f18 mit den Farbvorlagen „light“ und
-  „dark“. Neue Bilder ebenso aus der Demo machen, nie aus einer privaten Installation.
-  Tablet UI und smartVISU werden noch von fhem.de geladen, vor einer eigenen Kopie die
-  Rechte klären.
+- Oberflächen: Bilder gibt es nur vom Web-Frontend (FHEMWEB) und von FHEM Studio, sie liegen
+  in `img/`. Alle anderen Oberflächen stehen darunter nur als Link, das spart Pflege. Neue
+  Bilder in heller Darstellung und mit ausgeblendetem Menü, und nur aus Demos
+  (`fhem.cfg.demo` oder die verlinkten Live-Demos), nie aus einer privaten Installation.
 
 ## Prüfen vor dem Veröffentlichen
 
@@ -120,6 +119,4 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 
 ## Noch offen
 
-- Aktuelle Bilder von FHEM Tablet UI und smartVISU, dann ebenfalls selbst ausliefern.
 - Ein neues Titelbild.
-- Endgültige Beschriftung der beiden Demo-Knöpfe.
