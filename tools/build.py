@@ -28,6 +28,10 @@ from datetime import date
 
 HOST = "https://fhem-design.tailcab18f.ts.net"
 
+# Trial only: switch at the bottom of every page to compare two light backgrounds.
+# Set to False to drop the <!--compare--> block from index.html.
+COMPARE = True
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 CATS = ["standard", "brand", "kind", "service"]
@@ -57,6 +61,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         T.update(en)
     modules = (stats or {}).get("modules")
     h = pre + inner + post
+    if not COMPARE:
+        h = re.sub(r"\n?<!--compare-->.*?<!--/compare-->", "", h, flags=re.S)
 
     # 1) Alle data-i18n-Elemente fuellen (sie sind in der Vorlage leer).
     # The key may be followed by further attributes (target, rel, ...).

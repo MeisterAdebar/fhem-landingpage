@@ -280,5 +280,9 @@
   "dFilesH": "Files to download",
   "dFilesP": "Only needed if you install FHEM manually. See what has changed in the <a href=\"https://fhem.de/CHANGED\" target=\"_blank\" rel=\"noopener\"><u>change log ↗</u></a>.",
   "dAfterH": "Afterwards",
-  "dPostWeb": "Open the web interface in your browser. If FHEM runs on another computer, replace <code>localhost</code> with its address:"
+  "dPostWeb": "Open the web interface in your browser. If FHEM runs on another computer, replace <code>localhost</code> with its address:",
+  "cmpLabel": "Background:",
+  "cmpA": "Cream",
+  "cmpB": "Neutral",
+  "cmpDark": "Colour comparison in light mode only"
 }
