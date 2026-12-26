@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 CATS = ["standard", "brand", "kind", "service"]
 ASSETS = ["raum.svg", "vorschau.png"]
-DATADIRS = ["lang", "data"]
+DATADIRS = ["lang", "data", "img"]
 
 
 def load(p):

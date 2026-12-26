@@ -70,7 +70,7 @@
   "o3": "<b>SVG-Diagramme</b><span>Messwerte über die Zeit als Diagramm.</span>",
   "o4": "<b>FHEM Tablet UI</b><span>Kachel-Oberfläche für Wandtablets.</span>",
   "o6": "<b>smartVISU</b><span>Visualisierung über ein weiteres Frontend.</span>",
-  "oNote": "Die Bilder stammen von fhem.de. Weitere Frontends, Apps und Beispiele findest du im <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> und im <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
+  "oNote": "Die ersten drei Bilder zeigen die Demo von FHEM 6.5, die beiden anderen stammen von fhem.de. Weitere Frontends, Apps und Beispiele findest du im <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> und im <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
   "ein2p": "Lampen, Sensoren und Schalter vieler Hersteller. Angebunden über einen Koordinator-Stick und Zigbee2MQTT.",
   "ein7p": "Funkstandard für viele Markengeräte. Sensoren und Aktoren über einen Z-Wave-Controller am Rechner.",
   "ein4p": "Kabelgebundener Standard für die Gebäudetechnik. Licht, Rollläden und Heizung über ein passendes KNX-Gateway.",
