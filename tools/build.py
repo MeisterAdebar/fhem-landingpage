@@ -250,17 +250,17 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             m = re.fullmatch(r"FHEM/\d\d_(.+)\.pm", path)
             return m.group(1) if m else ""
 
-        def forum(area, link):
-            if not link:
-                return esc(area)
-            return '<a href="%s" target="_blank" rel="noopener"><u>%s</u></a>' % (_html.escape(link, quote=True), esc(area))
+        def link(url, text):
+            if not url:
+                return esc(text)
+            return '<a href="%s" target="_blank" rel="noopener"><u>%s\u00a0\u2197</u></a>' % (_html.escape(url, quote=True), esc(text))
         # Modules by name first, all other files behind them in their original order.
         files = sorted(con["files"], key=lambda f: (not module(f[0]), module(f[0]).casefold()))
         h = h.replace('id="filerows">', 'id="filerows">' + "".join(
             "<tr><td>%s</td><td>%s%s</td><td>%s</td></tr>"
             % (esc(module(p) or p), esc(", ".join(who)),
-               '<span class="wanted">%s</span>' % esc(T["coWanted"]) if orphan else "", forum(area, link))
-            for p, who, orphan, area, link in files))
+               '<span class="wanted">%s</span>' % esc(T["coWanted"]) if orphan else "", link(board, area) + (" \u00b7 " + link(thread, "Thread") if thread else ""))
+            for p, who, orphan, area, board, thread in files))
         h = h.replace("{coNames}", str(len(names) // 10 * 10))
         h = h.replace("{coDate}", esc(fmt_date(con["updated"], lang)))
 
