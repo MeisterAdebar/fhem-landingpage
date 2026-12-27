@@ -40,7 +40,7 @@
   "m1h": "Licht & Rollläden",
   "m1p": "Bei Sonnenuntergang fahren die Rollläden herunter, das Licht geht an und es sind wieder 21 Grad.",
   "m2h": "Heizung & Klima",
-  "m2p": "Fenster auf, Heizung runter: Solange du lüftest, regelt FHEM die Heizung im Wohnzimmer herunter.",
+  "m2p": "Terrassentür auf, Heizung runter: Solange du lüftest, regelt FHEM die Heizung im Wohnzimmer herunter.",
   "m3h": "Energie & Solar",
   "m3p": "Die Sonne lädt dein Auto: Was das Haus nicht braucht, geht in die Wallbox.",
   "mMore": "Und vieles mehr",

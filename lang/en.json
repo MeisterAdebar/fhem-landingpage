@@ -40,7 +40,7 @@
   "m1h": "Lights & blinds",
   "m1p": "At sunset, the blinds close and the lights come on. The living room is back at 21 degrees.",
   "m2h": "Heating & climate",
-  "m2p": "Window open, heating down: FHEM turns down the living room heating while you air the room.",
+  "m2p": "Patio door open, heating down: FHEM turns down the living room heating while you air the room.",
   "m3h": "Energy & solar",
   "m3p": "Drive on sunshine: solar power your home doesn’t need charges your car.",
   "mMore": "And much more",
