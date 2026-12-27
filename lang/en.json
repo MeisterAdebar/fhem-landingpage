@@ -55,7 +55,7 @@
   "f2": "<b>Logging &amp; data.</b> Events are logged to files or a database. You can use regular expressions to filter what gets stored.",
   "f3": "<b>Event-driven scripts.</b> Run external programs or your own Perl code whenever a particular event occurs.",
   "f4": "<b>Scheduling.</b> Run commands based on the time of day, the position of the sun or a calendar, for example to keep a lamp on from sunset to midnight.",
-  "f5": "<b>Open interfaces.</b> Plain text, JSON and XML over TCP/IP, with support for SSL, HTTP and HTTPS.",
+  "f5": "<b>Open interfaces.</b> Plain text, JSON and XML over TCP/IP, plus HTTP, HTTPS, MQTT and many more. <a href=\"#systeme\"><u>See what you can connect ↓</u></a>",
   "f6": "<b>Modular &amp; open source.</b> More than {modules} modules, written in Perl and free to extend under the GPL.",
   "f7": "<b>New plotting system.</b> Charts are defined in YAML, data sources are kept separate from presentation, and the renderer can be swapped out. <a href=\"https://forum.fhem.de/index.php?topic=145966.0\" target=\"_blank\" rel=\"noopener\"><u>Read more in the forum (German) ↗</u></a>",
   "oTag": "Interfaces",

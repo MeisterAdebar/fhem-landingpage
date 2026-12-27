@@ -131,4 +131,5 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 
 ## Noch offen
 
+- HomePulse verlinkt vorübergehend auf den Forum-Thread. Auf Wiki oder Repo umstellen, sobald es eine Seite gibt.
 - Ein neues Titelbild.

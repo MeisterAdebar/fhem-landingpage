@@ -56,7 +56,7 @@
   "f7": "<b>Neues Plotsystem.</b> Diagramme werden per YAML beschrieben, Datenquellen und Darstellung bleiben getrennt, der Renderer ist austauschbar. <a href=\"https://forum.fhem.de/index.php?topic=145966.0\" target=\"_blank\" rel=\"noopener\"><u>Im Forum ↗</u></a>",
   "f3": "<b>Skripte bei Ereignissen.</b> Externe Programme oder eigene Perl-Befehle lassen sich bei definierten Ereignissen ausführen.",
   "f4": "<b>Zeitsteuerung.</b> Befehle abhängig von Uhrzeit, Sonnenstand oder Kalender, etwa eine Lampe von Sonnenuntergang bis Mitternacht.",
-  "f5": "<b>Offene Schnittstellen.</b> ASCII, JSON und XML über TCP/IP, dazu SSL, HTTP und HTTPS.",
+  "f5": "<b>Offene Schnittstellen.</b> ASCII, JSON und XML über TCP/IP, dazu HTTP, HTTPS, MQTT und viele weitere. <a href=\"#systeme\"><u>Was sich verbinden lässt ↓</u></a>",
   "f6": "<b>Modular &amp; quelloffen.</b> Über {modules} Module, in Perl geschrieben und frei erweiterbar (GPL).",
   "oTag": "Oberflächen",
   "oH2": "So sieht FHEM aus",
