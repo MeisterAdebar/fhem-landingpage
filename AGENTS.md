@@ -83,9 +83,10 @@ Every change to texts, version or figures needs a new build.
 - **Contrast:** at least 4.5:1 for normal text, 3:1 for large text, light and dark.
 - **Examples in „Im Alltag“:** one small inline SVG each, in the style of the living room
   picture, trigger on the left, reaction on the right, a short sentence below (`m1p` to
-  `m3p`). Together they tell one day in that living room (`mW1` morning, `mW2` midday, `mW3`
-  evening), so keep the order and reuse its parts: two-part patio door (right half slides), blinds, lamp,
-  display, radiator and floor heating. The evening ends at 21° like the big picture. Vary the sentences, do not start all three with „Wenn …“.
+  `m3p`). Each tile is an
+  example of its own, not a step in a story: no times of day as labels, no text that builds on another
+  tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
+  lamp, display, radiator and floor heating. Vary the sentences, do not start all three with „Wenn …“.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. The small lines
   above the headings (`.tag`) deliberately stay on the left.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
