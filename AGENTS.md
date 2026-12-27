@@ -76,6 +76,8 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - **Ausrichtung:** Überschriften, Einleitungen und Hinweistexte (`.note`) sind zentriert.
   Die kleinen Zeilen über den Überschriften (`.tag`) bleiben bewusst links.
 - **Breakpoints:** 767,98 / 991,98 / 1199,98 px wie Bootstrap 5.
+- **Startbild:** Am Handy und am Tablet im Hochformat steht das Bild unter dem Text und zeigt
+  das ganze Zimmer, sonst daneben.
 - **Handy-Menü** (unter 992 px): Links zentriert in zwei Spalten, ab 560 px drei,
   Forum-Knopf darunter. Die Sprachwahl steht links neben dem Burger.
 - **Hintergründe:** Abschnitte wechseln zwischen neutral und grün (`.tint`), nie zwei gleiche hintereinander.
