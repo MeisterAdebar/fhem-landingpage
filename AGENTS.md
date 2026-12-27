@@ -67,8 +67,8 @@ Every change to texts, version or figures needs a new build.
 - **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
   category, summary, description and modules from its header. The files themselves are not
   published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
-- **Contributors page:** generated from `contributors.json`, linked in the footer only. Never edit
-  names there, MAINTAINER.txt is authoritative.
+- **Contributors page:** generated from `contributors.json`, linked in the footer and, with the
+  table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
