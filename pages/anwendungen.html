@@ -5,3 +5,34 @@
 <p class="note" data-i18n="aNote"></p>
 </div></section>
 <!--copy-->
+<script>
+// Enhancement: search across all applications. Without JavaScript the groups still open by hand.
+(() => {
+  const search = document.querySelector('#modsearch');
+  if (!search) return;
+  const count = document.querySelector('#modcount'), total = count.textContent;
+  const groups = [...document.querySelectorAll('.appgrp')].map(el => ({
+    el, num: el.querySelector('summary .appcat'), rows: [...el.querySelectorAll('.app')].map(row => ({
+      row, text: (el.firstElementChild.textContent + ' ' + row.textContent + ' ' + (row.dataset.tags || '')).toLowerCase()
+    }))
+  }));
+  search.hidden = false;
+  search.addEventListener('input', () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let hits = 0;
+    groups.forEach(({el, num, rows}) => {
+      let n = 0;
+      rows.forEach(({row, text}) => {
+        const hit = words.every(w => text.includes(w));
+        row.hidden = !hit;
+        if (hit) n++;
+      });
+      num.textContent = `(${n})`;
+      el.hidden = !n;
+      el.open = words.length > 0 && n > 0;
+      hits += n;
+    });
+    count.textContent = !words.length ? total : hits ? '{t:aHits}'.replace('{n}', hits) : '{t:aNone}';
+  });
+})();
+</script>

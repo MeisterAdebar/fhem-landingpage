@@ -48,6 +48,10 @@ def load(p):
         return json.load(f)
 
 
+# Up to this number the applications page shows a plain list without search.
+APPS_FLAT = 12
+
+
 def load_apps():
     """Read the top-level metadata from the header of each apps/*.fhem file.
 
@@ -71,6 +75,12 @@ def load_apps():
             if not app.get(key):
                 raise SystemExit("build: %s fehlt in apps/%s" % (key, name))
         apps.append(app)
+    # Invented entries that show the page with many applications. They are marked
+    # as examples and have no command. Delete the file to get rid of them.
+    try:
+        apps += [dict(a, example=True, modules=[]) for a in load("data/app-examples.json")]
+    except FileNotFoundError:
+        pass
     return apps
 
 
@@ -225,19 +235,50 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     )
     h = h.replace('id="statmods">', 'id="statmods">' + modrows)
 
-    # 4c) Applications page: one card per file in apps/.
+    # 4c) Applications page: one collapsible row per file in apps/. Up to APPS_FLAT
+    #     files a plain list, beyond that a search field and one collapsed group
+    #     per category, so the page length does not depend on the number of files.
     if 'id="applist">' in h:
         def txt(a, key):
             return esc((a.get(key + "_DE") if lang == "de" else None) or a.get(key, ""))
-        cards = "".join(
-            '<article class="app"><div class="apphd"><h3>%s</h3><span class="appcat">%s</span></div><p>%s</p>'
-            '<span>%s</span><code class="cmd">set AppInstaller install %s</code>'
-            '<details><summary>%s</summary><p>%s</p>%s</details></article>'
-            % (txt(a, "title"), txt(a, "category"), txt(a, "summary"), esc(T["aCmd"]), txt(a, "title"),
-               esc(T["aMore"]), txt(a, "description"),
-               "<p>%s %s</p>" % (esc(T["aMods"]), esc(", ".join(a["modules"]))) if a["modules"] else "")
-            for a in sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold()))
-        h = h.replace('id="applist">', 'id="applist">' + cards)
+
+        def row(a, flat):
+            if a.get("example"):
+                return (
+                    '<details class="app"><summary><span class="apphd"><b>%s</b><span class="appcat">%s</span></span>'
+                    '<span class="appsum">%s</span></summary><p>%s</p></details>'
+                    % (txt(a, "title"), esc(T["aExample"]), txt(a, "summary"), esc(T["aExampleP"])))
+            tags = _html.escape(a.get("tags", "").strip("[]"), quote=True)
+            return (
+                '<details class="app" data-tags="%s"><summary><span class="apphd"><b>%s</b>%s</span>'
+                '<span class="appsum">%s</span></summary><p>%s</p>%s<p>%s</p>'
+                '<code class="cmd">set AppInstaller install %s</code></details>'
+                % (tags, txt(a, "title"),
+                   '<span class="appcat">%s</span>' % txt(a, "category") if flat else "",
+                   txt(a, "summary"), txt(a, "description"),
+                   "<p>%s %s</p>" % (esc(T["aMods"]), esc(", ".join(a["modules"]))) if a["modules"] else "",
+                   esc(T["aCmd"]), txt(a, "title")))
+        apps = sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold())
+        examples = sum(1 for a in apps if a.get("example"))
+        if examples:
+            h = h.replace('<div class="applist"', '<p class="dlwarn">%s</p><div class="applist"' % T["aExampleNote"])
+        if len(apps) <= APPS_FLAT:
+            out = "".join(row(a, True) for a in apps)
+        else:
+            groups = {}
+            for a in apps:
+                groups.setdefault(txt(a, "category"), []).append(a)
+            # Files without a category come last.
+            order = sorted(groups, key=lambda c: (not c, c.casefold()))
+            label = _html.escape(T["aSearch"], quote=True)
+            out = ('<input id="modsearch" type="search" placeholder="%s" aria-label="%s" hidden>'
+                   '<p class="note" id="modcount" role="status">%s</p>' % (
+                       label, label, esc(T["aCountEx" if examples else "aCount"].replace("{n}", str(len(apps))).replace("{x}", str(examples)))))
+            out += "".join(
+                '<details class="appgrp"><summary>%s <span class="appcat">(%d)</span></summary>%s</details>'
+                % (c or esc(T["aOther"]), len(groups[c]), "".join(row(a, False) for a in groups[c]))
+                for c in order)
+        h = h.replace('id="applist">', 'id="applist">' + out)
 
     # 4d) Contributors page: all names plus the table of files, from
     #     data/contributors.json (tools/update-contributors.sh).

@@ -65,7 +65,10 @@ Every change to texts, version or figures needs a new build.
   `summaries.json`. Do not edit descriptions there, they come from the modules themselves.
   The systems on the start page (`systems.json`) remain a selection maintained by hand.
 - **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
-  category, summary, description and modules from its header. The files themselves are not
+  category, summary, description, tags and modules from its header. Up to 12 files (`APPS_FLAT`) the page
+  is a plain list, beyond that it switches to search plus collapsed categories.
+  `data/app-examples.json` holds invented entries for the draft, marked as examples and without a
+  command. Delete the file as soon as there are enough real applications. The files themselves are not
   published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
 - **Contributors page:** generated from `contributors.json`, linked in the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
