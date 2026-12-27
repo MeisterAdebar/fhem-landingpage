@@ -136,7 +136,7 @@
   "dWarn": "These instructions are for new installations only. To update an existing FHEM installation, use the <code>update</code> command.<br>Run all steps as root or with <code>sudo</code>.",
   "dRecBadge": "Recommended",
   "dEasyH": "Debian, Ubuntu and Raspberry Pi OS",
-  "dEasyP": "<code>apt</code> downloads and installs FHEM and everything it depends on in one step, so there is nothing to download yourself. You get the latest nightly build rather than the stable release {version}.",
+  "dEasyP": "<b>The easy way:</b> <code>apt</code> downloads and installs FHEM and everything it depends on in one step, so there is nothing to download yourself. You get the latest nightly build rather than the stable release {version}.",
   "dEasy1": "Import the repository’s GPG key:",
   "dEasy2": "Add the package source by putting these lines in the file:",
   "dEasy3": "Update the package lists and install FHEM:",
