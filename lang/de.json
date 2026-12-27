@@ -297,5 +297,21 @@
   "appMetaDescription": "Fertige FHEM-Anwendungen mit dem AppInstaller einrichten: Anwendung auswählen, ein paar Fragen beantworten, fertig. Mit Übersicht der verfügbaren Anwendungen.",
   "dJump": "Du brauchst nur die Dateien? <a href=\"download.html#dateien\"><u>Direkt zum Download ↓</u></a>",
   "navApps": "Anwendungen",
-  "sAll": "Nichts dabei? <a href=\"statistik.html#module\"><u>Alle Module durchsuchen →</u></a>"
+  "sAll": "Nichts dabei? <a href=\"statistik.html#module\"><u>Alle Module durchsuchen →</u></a>",
+  "coPageTitle": "Mitwirkende bei FHEM",
+  "coMetaDescription": "Wer hinter FHEM steht: alle Betreuer der Module und Dateien, mit dem zuständigen Forumsbereich.",
+  "coTag": "Community",
+  "coH2": "Menschen hinter FHEM",
+  "coLead": "Mehr als {coNames} Leute betreuen Module und andere Teile von FHEM oder haben das früher getan, freiwillig und in ihrer Freizeit.",
+  "coThanks": "Danke auch an alle, die hier nicht stehen: die am Wiki schreiben, im Forum helfen, testen und Fehler melden.",
+  "coListH": "Wer betreut was?",
+  "coListP": "Hier siehst du, wer sich um ein Modul kümmert und in welchem Bereich du im <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a> danach fragst.",
+  "coSearch": "Modul oder Name suchen",
+  "coCount": " Einträge",
+  "coColFile": "Modul oder Datei",
+  "coColWho": "Betreuer",
+  "coColForum": "Forumsbereich",
+  "coWanted": "Betreuer gesucht",
+  "coNoteA": "Stand der Liste:",
+  "coNoteB": "Verbindlich ist die Originaldatei <a href=\"https://fhem.de/MAINTAINER.txt\" target=\"_blank\" rel=\"noopener\"><u>MAINTAINER.txt ↗</u></a>."
 }

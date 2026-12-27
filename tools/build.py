@@ -239,6 +239,31 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             for a in sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold()))
         h = h.replace('id="applist">', 'id="applist">' + cards)
 
+    # 4d) Contributors page: all names plus the table of files, from
+    #     data/contributors.json (tools/update-contributors.sh).
+    if 'id="people">' in h:
+        con = cfg["contributors"]
+        names = sorted({n for f in con["files"] for n in f[1]}, key=str.casefold)
+        h = h.replace('id="people">', 'id="people">' + "".join('<span class="syschip">%s</span>' % esc(n) for n in names))
+
+        def module(path):
+            m = re.fullmatch(r"FHEM/\d\d_(.+)\.pm", path)
+            return m.group(1) if m else ""
+
+        def forum(area, link):
+            if not link:
+                return esc(area)
+            return '<a href="%s" target="_blank" rel="noopener"><u>%s</u></a>' % (_html.escape(link, quote=True), esc(area))
+        # Modules by name first, all other files behind them in their original order.
+        files = sorted(con["files"], key=lambda f: (not module(f[0]), module(f[0]).casefold()))
+        h = h.replace('id="filerows">', 'id="filerows">' + "".join(
+            "<tr><td>%s</td><td>%s%s</td><td>%s</td></tr>"
+            % (esc(module(p) or p), esc(", ".join(who)),
+               '<span class="wanted">%s</span>' % esc(T["coWanted"]) if orphan else "", forum(area, link))
+            for p, who, orphan, area, link in files))
+        h = h.replace("{coNames}", str(len(names) // 10 * 10))
+        h = h.replace("{coDate}", esc(fmt_date(con["updated"], lang)))
+
     # 5) Kopf: Sprache, Titel und Beschreibung.
     titlekey = cfg["titlekey"]
     h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
@@ -318,6 +343,7 @@ def cfg_for(kind, lang):
         "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
         "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
         "apps": ("anwendungen.html", "appPageTitle", "appMetaDescription"),
+        "contributors": ("mitwirkende.html", "coPageTitle", "coMetaDescription"),
         "imprint": ("impressum.html", "impPageTitle", "impMetaDescription"),
     }
     file_de, titlekey, desckey = subpages[kind]
@@ -328,9 +354,10 @@ def cfg_for(kind, lang):
         "nav_home": True,
         "apps": load_apps() if kind == "apps" else [],
         "summaries": load("data/summaries.json") if kind == "stats" else {},
-        # Draft only: the imprint names the association, which does not run this
-        # preview. Drop this line when the page moves to fhem.de.
-        "noindex": kind == "imprint",
+        "contributors": load("data/contributors.json") if kind == "contributors" else {},
+        # Draft only: these pages name the association and people who have nothing
+        # to do with this preview. Drop this line when the site moves to fhem.de.
+        "noindex": kind in ("imprint", "contributors"),
         "alt_de": HOST + "/" + file_de, "alt_en": HOST + "/" + file_en,
         "lang_de": "/" + file_de, "lang_en": "/" + file_en,
     }
@@ -372,6 +399,7 @@ def main():
     imp_inner = open(os.path.join(ROOT, "pages", "impressum.html"), encoding="utf-8").read()
 
     app_inner = open(os.path.join(ROOT, "pages", "anwendungen.html"), encoding="utf-8").read()
+    con_inner = open(os.path.join(ROOT, "pages", "mitwirkende.html"), encoding="utf-8").read()
     # Copy buttons shared by all pages that show commands.
     copy = open(os.path.join(ROOT, "pages", "copy.inc.html"), encoding="utf-8").read().rstrip("\n")
     dl_inner = dl_inner.replace("<!--copy-->", copy)
@@ -398,6 +426,8 @@ def main():
         (os.path.join("en", "download.html"), "download", "en", dl_inner),
         ("anwendungen.html", "apps", "de", app_inner),
         (os.path.join("en", "anwendungen.html"), "apps", "en", app_inner),
+        ("mitwirkende.html", "contributors", "de", con_inner),
+        (os.path.join("en", "mitwirkende.html"), "contributors", "en", con_inner),
         ("impressum.html", "imprint", "de", imp_inner),
         (os.path.join("en", "impressum.html"), "imprint", "en", imp_inner),
     ]
@@ -432,7 +462,7 @@ def main():
         (HOST + "/en/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
     ]))
 
-    print("build: dist/ geschrieben (Start + Statistik + Download + Anwendungen + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+    print("build: dist/ geschrieben (Start + Statistik + Download + Anwendungen + Mitwirkende + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
 
 
 if __name__ == "__main__":

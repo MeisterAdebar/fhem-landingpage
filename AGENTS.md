@@ -28,15 +28,16 @@ and why some things are the way they are.
 | Path | Content |
 |---|---|
 | `index.html` | start page and shared frame of all pages (header, navigation, footer, CSS, icons) |
-| `pages/*.html` | `<main>` content of the subpages download, applications, statistics, legal notice; `copy.inc.html` is the shared copy button script |
+| `pages/*.html` | `<main>` content of the subpages download, applications, statistics, contributors, legal notice; `copy.inc.html` is the shared copy button script |
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/release.json` | current FHEM version, the only place for it |
 | `data/stats.json`, `statistics.json`, `modules.json` | snapshots for the module count and the statistics page |
 | `data/summaries.json` | short module descriptions, collected from the FHEM release by `tools/update-summaries.sh` |
+| `data/contributors.json` | maintainers and files, collected from MAINTAINER.txt on fhem.de by `tools/update-contributors.sh` |
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
 | `img/` | pictures of the user interfaces (WebP, 1050 × 600) |
-| `tools/build.py` | generates `dist/` with ten pages (five per language), `robots.txt`, `sitemap.xml` |
+| `tools/build.py` | generates `dist/` with twelve pages (six per language), `robots.txt`, `sitemap.xml` |
 | `tools/update-*.sh` | fetch new figures, run by hand only when needed |
 
 `dist/` is generated. Never edit it by hand and do not commit it.
@@ -66,6 +67,8 @@ Every change to texts, version or figures needs a new build.
 - **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
   category, summary, description and modules from its header. The files themselves are not
   published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
+- **Contributors page:** generated from `contributors.json`, linked in the footer only. Never edit
+  names there, MAINTAINER.txt is authoritative.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
@@ -125,7 +128,7 @@ Every change to texts, version or figures needs a new build.
 ## Checks before publishing
 
 1. The build runs without errors, both language files have the same keys.
-2. Look at all ten pages on phone, tablet and desktop, light and dark: nothing overflows,
+2. Look at all twelve pages on phone, tablet and desktop, light and dark: nothing overflows,
    no empty texts, no errors in the console.
 3. The same with JavaScript turned off, including the mobile menu by keyboard.
 4. Try out changed links and functions.
@@ -142,7 +145,7 @@ Every change to texts, version or figures needs a new build.
 
 - Change `HOST` in `tools/build.py` and the addresses in the head of `index.html` to the new
   domain, then rebuild.
-- Remove the draft notice (`impDraft`) in the legal notice and the `noindex` in `cfg_for`.
+- Remove the draft notice (`impDraft`) in the legal notice and the `noindex` in `cfg_for` (legal notice and contributors).
 - Have the content reviewed by experts, clarify licence and image rights.
 - Decide whether version and statistics should be updated automatically.
 

@@ -297,5 +297,21 @@
   "appMetaDescription": "Set up ready-made FHEM applications with the AppInstaller: choose an application, answer a few questions, done. Includes a list of available applications.",
   "dJump": "Just need the files? <a href=\"download.html#dateien\"><u>Go straight to the downloads ↓</u></a>",
   "navApps": "Applications",
-  "sAll": "Can’t find it? <a href=\"statistik.html#module\"><u>Search all modules →</u></a>"
+  "sAll": "Can’t find it? <a href=\"statistik.html#module\"><u>Search all modules →</u></a>",
+  "coPageTitle": "FHEM contributors",
+  "coMetaDescription": "The people behind FHEM: all maintainers of modules and files, with the forum section for each.",
+  "coTag": "Community",
+  "coH2": "The people behind FHEM",
+  "coLead": "More than {coNames} people maintain modules and other parts of FHEM, or have done so in the past, as volunteers in their spare time.",
+  "coThanks": "Thanks also to everyone not listed here: those who write for the wiki, help in the forum, test and report bugs.",
+  "coListH": "Who maintains what?",
+  "coListP": "Find out who looks after a module and which section of the <a href=\"https://forum.fhem.de/\" target=\"_blank\" rel=\"noopener\"><u>forum ↗</u></a> to ask in.",
+  "coSearch": "Search module or name",
+  "coCount": " entries",
+  "coColFile": "Module or file",
+  "coColWho": "Maintainer",
+  "coColForum": "Forum section",
+  "coWanted": "Maintainer wanted",
+  "coNoteA": "List as of",
+  "coNoteB": "The original file <a href=\"https://fhem.de/MAINTAINER.txt\" target=\"_blank\" rel=\"noopener\"><u>MAINTAINER.txt ↗</u></a> is authoritative."
 }

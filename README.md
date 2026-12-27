@@ -18,8 +18,8 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
 - **Statische Seite** aus einer Vorlage (`index.html`), Inline-CSS und wenig Vanilla-JS,
   kein Framework, kein CDN, keine Web-Fonts, keine Tracker.
 - **Inline-SVG-Icons** über ein `<symbol>`-Sprite (`currentColor`), auf jedem Gerät gleich.
-- **DE/EN zweisprachig:** Ein Build-Schritt rendert aus der Vorlage zehn fertige,
-  crawlbare Seiten (Start, Download, Anwendungen, Statistik, Impressum), Deutsch unter `/` und
+- **DE/EN zweisprachig:** Ein Build-Schritt rendert aus der Vorlage zwölf fertige,
+  crawlbare Seiten (Start, Download, Anwendungen, Statistik, Mitwirkende, Impressum), Deutsch unter `/` und
   Englisch unter `/en/`, jeweils mit `hreflang`-Alternates. Die Texte liegen in Übersetzungsdateien (`lang/de.json`,
   `lang/en.json`, Deutsch als Rückfall), die Systemliste in
   `data/systems.json`. Der Inhalt ist in die Seiten eingebacken.
@@ -36,7 +36,7 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
 - **Startseite:** Einstieg, Möglichkeiten, Unter der Haube, Oberflächen, Systeme
   (Zigbee, KNX, Z-Wave, Homematic und eine kompakte Liste weiterer), Hardware, Hilfe/FAQ.
 - **Unterseiten:** Download, Anwendungen (für den AppInstaller, Dateien in `apps/`), Statistik
-  (Momentaufnahme von fhem.de) und Impressum.
+  (Momentaufnahme von fhem.de), Mitwirkende (aus der MAINTAINER.txt) und Impressum.
 
 ## Bauen und ansehen
 
