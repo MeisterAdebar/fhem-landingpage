@@ -104,6 +104,9 @@ Every change to texts, version or figures needs a new build.
   stated in the strip below the hero picture (`band0`), in „Was FHEM besonders macht“
   (`f0`) and in the FAQ (`faq2p`). Stay honest: some services (e.g. Telegram, Alexa) and
   updates need the internet, so do not write „cloudlos“ or „100 % lokal“.
+- **No support by email:** FHEM support takes place in the forum, not by private mail. This was
+  stated on the old page and must stay visible in the FAQ (`faq6p`) and in the legal notice,
+  below the contact details (`impNoSup`).
 - Keep terms apart: MQTT is a protocol, Zigbee2MQTT and Tasmota are software or firmware,
   Shelly is a manufacturer. In the systems section, the four large cards only show standards
   (Zigbee, Z-Wave, KNX, MQTT). The chip list is grouped by type: standards, manufacturers,

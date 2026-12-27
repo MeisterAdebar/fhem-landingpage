@@ -283,7 +283,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     faq = [
         {"@type": "Question", "name": T["faq%ds" % n],
          "acceptedAnswer": {"@type": "Answer", "text": T["faq%dp" % n]}}
-        for n in range(1, 6)
+        for n in range(1, 7)
         if T.get("faq%ds" % n) and T.get("faq%dp" % n)
     ]
     if ('id="faqlist"' in h) or ('data-i18n="faqH3"' in h):
