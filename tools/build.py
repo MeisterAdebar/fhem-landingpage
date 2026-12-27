@@ -15,10 +15,14 @@
 # Ebenso gebaut werden Download (pages/download.html) und Impressum
 # (pages/impressum.html, im Entwurf bewusst noindex und nicht in der Sitemap).
 #
+# The applications page lists the metadata of apps/*.fhem (AppInstaller format).
+# The files themselves are not published; the catalogue belongs on fhem.de.
+#
 # Aufruf aus beliebigem Verzeichnis:  python3 tools/build.py
 #
 # HOST ist die Zieladresse. Bei einer echten Uebernahme nur diese eine Zeile auf
 # die finale Domain aendern, dann neu bauen.
+import glob
 import html as _html
 import json
 import os
@@ -42,6 +46,32 @@ DATADIRS = ["lang", "data", "img"]
 def load(p):
     with open(os.path.join(ROOT, p), encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_apps():
+    """Read the top-level metadata from the header of each apps/*.fhem file.
+
+    Only plain "key: value" pairs and "key: |" blocks are needed here, so this
+    works without a YAML library. The dialog definitions are skipped.
+    """
+    apps = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "apps", "*.fhem"))):
+        name = os.path.basename(p)
+        with open(p, encoding="utf-8-sig") as f:
+            m = re.match(r"#% BEGIN[ \t]*\n(.*?)^#% END[ \t]*$", f.read(), re.S | re.M)
+        if not m:
+            raise SystemExit("build: Kopf fehlt in apps/%s" % name)
+        head = re.sub(r"^#% ?", "", m.group(1), flags=re.M)
+        app = {}
+        for key, val, block in re.findall(r"^(\w+):[ \t]*(.*)\n((?:[ \t]+.*\n)*)", head, re.M):
+            app[key] = " ".join(block.split()) if val.strip() in ("|", ">") else val.strip().strip('"')
+        mods = re.search(r"^[ \t]+modules:[ \t]*\[(.*)\]", head, re.M)
+        app["modules"] = [x.strip() for x in mods.group(1).split(",")] if mods else []
+        for key in ("title", "summary", "description"):
+            if not app.get(key):
+                raise SystemExit("build: %s fehlt in apps/%s" % (key, name))
+        apps.append(app)
+    return apps
 
 
 def esc(s):
@@ -190,6 +220,20 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     )
     h = h.replace('id="statmods">', 'id="statmods">' + modrows)
 
+    # 4c) Applications page: one card per file in apps/.
+    if 'id="applist">' in h:
+        def txt(a, key):
+            return esc((a.get(key + "_DE") if lang == "de" else None) or a.get(key, ""))
+        cards = "".join(
+            '<article class="app"><div class="apphd"><h3>%s</h3><span class="appcat">%s</span></div><p>%s</p>'
+            '<span>%s</span><code class="cmd">set AppInstaller install %s</code>'
+            '<details><summary>%s</summary><p>%s</p>%s</details></article>'
+            % (txt(a, "title"), txt(a, "category"), txt(a, "summary"), esc(T["aCmd"]), txt(a, "title"),
+               esc(T["aMore"]), txt(a, "description"),
+               "<p>%s %s</p>" % (esc(T["aMods"]), esc(", ".join(a["modules"]))) if a["modules"] else "")
+            for a in sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold()))
+        h = h.replace('id="applist">', 'id="applist">' + cards)
+
     # 5) Kopf: Sprache, Titel und Beschreibung.
     titlekey = cfg["titlekey"]
     h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
@@ -268,6 +312,7 @@ def cfg_for(kind, lang):
     subpages = {
         "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
         "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
+        "apps": ("anwendungen.html", "appPageTitle", "appMetaDescription"),
         "imprint": ("impressum.html", "impPageTitle", "impMetaDescription"),
     }
     file_de, titlekey, desckey = subpages[kind]
@@ -276,6 +321,7 @@ def cfg_for(kind, lang):
         "path": file_de if lang == "de" else file_en,
         "titlekey": titlekey, "desckey": desckey,
         "nav_home": True,
+        "apps": load_apps() if kind == "apps" else [],
         # Draft only: the imprint names the association, which does not run this
         # preview. Drop this line when the page moves to fhem.de.
         "noindex": kind == "imprint",
@@ -319,6 +365,12 @@ def main():
 
     imp_inner = open(os.path.join(ROOT, "pages", "impressum.html"), encoding="utf-8").read()
 
+    app_inner = open(os.path.join(ROOT, "pages", "anwendungen.html"), encoding="utf-8").read()
+    # Copy buttons shared by all pages that show commands.
+    copy = open(os.path.join(ROOT, "pages", "copy.inc.html"), encoding="utf-8").read().rstrip("\n")
+    dl_inner = dl_inner.replace("<!--copy-->", copy)
+    app_inner = app_inner.replace("<!--copy-->", copy)
+
     de, en = load("lang/de.json"), load("lang/en.json")
     systems = load("data/systems.json")
     release = load("data/release.json")
@@ -338,6 +390,8 @@ def main():
         (os.path.join("en", "statistik.html"), "stats", "en", stats_inner),
         ("download.html", "download", "de", dl_inner),
         (os.path.join("en", "download.html"), "download", "en", dl_inner),
+        ("anwendungen.html", "apps", "de", app_inner),
+        (os.path.join("en", "anwendungen.html"), "apps", "en", app_inner),
         ("impressum.html", "imprint", "de", imp_inner),
         (os.path.join("en", "impressum.html"), "imprint", "en", imp_inner),
     ]
@@ -368,9 +422,11 @@ def main():
         (HOST + "/en/statistik.html", HOST + "/statistik.html", HOST + "/en/statistik.html"),
         (HOST + "/download.html", HOST + "/download.html", HOST + "/en/download.html"),
         (HOST + "/en/download.html", HOST + "/download.html", HOST + "/en/download.html"),
+        (HOST + "/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
+        (HOST + "/en/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
     ]))
 
-    print("build: dist/ geschrieben (Start + Statistik + Download + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+    print("build: dist/ geschrieben (Start + Statistik + Download + Anwendungen + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
 
 
 if __name__ == "__main__":

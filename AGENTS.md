@@ -17,7 +17,7 @@ and why some things are the way they are.
 - **Everything essential works without JavaScript:** navigation, mobile menu (checkbox),
   language selection (`<details>` with real links), all content.
 - JavaScript is only an extra. Currently: closing the menu after a click, copy buttons
-  (download), search and sorting of the module table (statistics). Controls that need
+  (download, applications), search and sorting of the module table (statistics). Controls that need
   JavaScript stay hidden without it.
 - Icons come from the inline SVG sprite in `index.html` (`<use href="#i-…">`,
   `currentColor`), no Unicode symbols or icon fonts.
@@ -28,13 +28,14 @@ and why some things are the way they are.
 | Path | Content |
 |---|---|
 | `index.html` | start page and shared frame of all pages (header, navigation, footer, CSS, icons) |
-| `pages/*.html` | `<main>` content of the subpages download, statistics, legal notice |
+| `pages/*.html` | `<main>` content of the subpages download, applications, statistics, legal notice; `copy.inc.html` is the shared copy button script |
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/release.json` | current FHEM version, the only place for it |
 | `data/stats.json`, `statistics.json`, `modules.json` | snapshots for the module count and the statistics page |
+| `apps/*.fhem` | applications for the AppInstaller, in its original file format |
 | `img/` | pictures of the user interfaces (WebP, 1050 × 600) |
-| `tools/build.py` | generates `dist/` with eight pages (four per language), `robots.txt`, `sitemap.xml` |
+| `tools/build.py` | generates `dist/` with ten pages (five per language), `robots.txt`, `sitemap.xml` |
 | `tools/update-*.sh` | fetch new figures, run by hand only when needed |
 
 `dist/` is generated. Never edit it by hand and do not commit it.
@@ -58,6 +59,9 @@ Every change to texts, version or figures needs a new build.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
   nearest ten.
+- **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
+  category, summary, description and modules from its header. The files themselves are not
+  published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
@@ -112,7 +116,7 @@ Every change to texts, version or figures needs a new build.
 ## Checks before publishing
 
 1. The build runs without errors, both language files have the same keys.
-2. Look at all eight pages on phone, tablet and desktop, light and dark: nothing overflows,
+2. Look at all ten pages on phone, tablet and desktop, light and dark: nothing overflows,
    no empty texts, no errors in the console.
 3. The same with JavaScript turned off, including the mobile menu by keyboard.
 4. Try out changed links and functions.
@@ -135,5 +139,8 @@ Every change to texts, version or figures needs a new build.
 
 ## Still open
 
+- The AppInstaller module is not part of FHEM yet, so the applications page is only linked from
+  the start page (`appsNote`), not from the menu. Once the module is included and there are a few
+  more applications: add the menu item, remove the notice (`aWarn`), check commands and links.
 - HomePulse temporarily links to the forum thread. Switch to wiki or repo once there is a page.
 - A new hero picture.

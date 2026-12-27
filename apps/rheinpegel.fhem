@@ -1,0 +1,75 @@
+#% BEGIN
+#% api_version: 1
+#% id: rheinpegel
+#% title: Rhine water level monitoring
+#% title_DE: Rheinpegel
+#% version: "1.1"
+#% category: Environment
+#% category_DE: Umwelt
+#% tags: [Rhein, Pegel, Wasserstand]
+#% summary: Current Rhine water level at a selectable monitoring station
+#% summary_DE: Aktueller Wasserstand des Rheins an einer auswählbaren Messstation
+#% description: Retrieves current Rhine water levels from PEGELONLINE. Stations are sorted by distance from your location. Water levels are displayed in centimetres.
+#% description_DE: |
+#%   Ermittelt den aktuellen Wasserstand des Rheins über PEGELONLINE.
+#%   Die Messstationen werden nach Entfernung zum Standort sortiert.
+#%   Der Wasserstand wird in Zentimetern angezeigt.
+#% requires:
+#%   modules: [HTTPMOD]
+#% dialog:
+#%   - id: devicename
+#%     type: devicename
+#%     title: Device name
+#%     title_DE: Name des Devices
+#%     help: Name for the new FHEM device.
+#%     help_DE: Name des neu anzulegenden FHEM-Devices.
+#%     default: Rheinpegel
+#%   - id: home
+#%     type: location
+#%     title: Location
+#%     title_DE: Standort
+#%     help: Reference location for sorting stations by distance.
+#%     help_DE: Bezugsstandort für die Entfernungssortierung.
+#%     default: global
+#%   - id: station
+#%     type: select
+#%     title: Monitoring station
+#%     title_DE: Messstation
+#%     help: Select the station to monitor.
+#%     help_DE: Wähle die zu überwachende Messstation.
+#%     source:
+#%       type: json
+#%       url: https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json
+#%       filter:
+#%         water.shortname: RHEIN
+#%       label: "${item.longname} (${item.distance} km)"
+#%       value: uuid
+#%       sort:
+#%         type: distance
+#%         reference: ${home}
+#%         latitude: latitude
+#%         longitude: longitude
+#%         unit: km
+#%     default: first
+#%   - id: interval
+#%     type: integer
+#%     title: Update interval in seconds
+#%     title_DE: Aktualisierungsintervall in Sekunden
+#%     help: Time between requests, 60 to 3600 seconds.
+#%     help_DE: Abstand zwischen Abfragen, 60 bis 3600 Sekunden.
+#%     default: 300
+#%     min: 60
+#%     max: 3600
+#%   - id: room
+#%     type: text
+#%     title: FHEM room
+#%     title_DE: FHEM-Raum
+#%     help: Room in which the device appears.
+#%     help_DE: Raum, in dem das Device erscheint.
+#%     default: Umwelt
+#% END
+
+defmod ${devicename} HTTPMOD https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/${station}/W/currentmeasurement.json ${interval}
+attr ${devicename} extractAllJSON 1
+attr ${devicename} stateFormat value cm (timestamp)
+attr ${devicename} room ${room}

@@ -283,5 +283,16 @@
   "cmpLabel": "Hintergrund:",
   "cmpA": "Creme",
   "cmpB": "Neutral",
-  "cmpDark": "Farbvergleich nur im hellen Design"
+  "cmpDark": "Farbvergleich nur im hellen Design",
+  "aTag": "Anwendungen",
+  "aH2": "Fertige Anwendungen für FHEM",
+  "aLead": "Such dir eine Anwendung aus und beantworte ein paar Fragen, den Rest richtet FHEM ein. Welche Module und Geräte dafür nötig sind, musst du nicht im Detail wissen.",
+  "aWarn": "<b>Noch in Entwicklung:</b> Das Modul AppInstaller gehört noch nicht zu FHEM. Die Befehle unten funktionieren erst, wenn es eingerichtet ist. <a href=\"https://forum.fhem.de/index.php?topic=146248.0\" target=\"_blank\" rel=\"noopener\"><u>Aktueller Stand im Forum ↗</u></a>",
+  "aNote": "Du möchtest selbst eine Anwendung beisteuern? Wie die Dateien aufgebaut sind, steht im <a href=\"https://wiki.fhem.de/wiki/DeviceInstaller_Installationsdateien\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a>.",
+  "aMore": "Was macht die Anwendung?",
+  "aCmd": "Befehl für FHEM:",
+  "aMods": "Verwendete Module:",
+  "appPageTitle": "Fertige Anwendungen für FHEM",
+  "appMetaDescription": "Fertige FHEM-Anwendungen mit dem AppInstaller einrichten: Anwendung auswählen, ein paar Fragen beantworten, fertig. Mit Übersicht der verfügbaren Anwendungen.",
+  "appsNote": "Neu und noch in Entwicklung: <a href=\"anwendungen.html\"><u>Fertige Anwendungen für FHEM →</u></a>"
 }

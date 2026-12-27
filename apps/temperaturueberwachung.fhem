@@ -1,0 +1,104 @@
+#% BEGIN
+#% api_version: 1
+#% id: temperaturueberwachung
+#% title: Temperature monitoring
+#% title_DE: Temperaturüberwachung
+#% version: "1.1"
+#% category: Monitoring
+#% category_DE: Überwachung
+#% tags: [Temperatur, Sensor, Alarm]
+#% summary: Monitor an existing temperature sensor
+#% summary_DE: Überwachung eines vorhandenen Temperatursensors
+#% description: Copies numeric temperature readings into a new dummy device. Optionally sets an alarm reading when a threshold is crossed. Evaluation occurs on sensor events; no external notification is sent.
+#% description_DE: |
+#%   Übernimmt numerische Temperaturwerte eines vorhandenen Sensors
+#%   in ein neues Dummy-Device. Optional wird bei Unter- oder
+#%   Überschreitung eines Grenzwertes das Reading alarm gesetzt.
+#%   Die Auswertung erfolgt bei neuen Sensorereignissen.
+#%   Es wird keine externe Benachrichtigung versendet.
+#% requires:
+#%   modules: [dummy, notify]
+#% dialog:
+#%   - id: devicename
+#%     type: devicename
+#%     title: Monitoring device name
+#%     title_DE: Name des Überwachungsdevices
+#%     help: Name for the new monitoring device.
+#%     help_DE: Name des neuen Überwachungsdevices.
+#%     default: Temperaturmonitor
+#%   - id: sensor
+#%     type: device
+#%     title: Temperature sensor
+#%     title_DE: Temperatursensor
+#%     help: Select an existing temperature sensor.
+#%     help_DE: Vorhandenen Temperatursensor auswählen.
+#%     source:
+#%       type: devices
+#%       filter:
+#%         reading: temperature
+#%   - id: sensorreading
+#%     type: reading
+#%     title: Temperature reading
+#%     title_DE: Temperaturreading (numerisch, in Grad Celsius)
+#%     help: Select a numeric reading in degrees Celsius.
+#%     help_DE: Numerisches Reading in Grad Celsius auswählen.
+#%     default: temperature
+#%     source:
+#%       type: readings
+#%       device: ${sensor}
+#%   - id: alarm
+#%     type: boolean
+#%     title: Monitor threshold?
+#%     title_DE: Grenzwert überwachen?
+#%     help: Enable threshold monitoring.
+#%     help_DE: Grenzwertüberwachung aktivieren.
+#%     default: true
+#%   - id: direction
+#%     type: select
+#%     title: Alarm when
+#%     title_DE: Alarm bei
+#%     help: Choose below or above the threshold.
+#%     help_DE: Unter- oder Überschreitung auswählen.
+#%     when:
+#%       alarm: true
+#%     options:
+#%       - label: Below
+#%         label_DE: Unterschreitung
+#%         value: below
+#%       - label: Above
+#%         label_DE: Überschreitung
+#%         value: above
+#%     default: below
+#%   - id: threshold
+#%     type: number
+#%     title: Threshold in degrees Celsius
+#%     title_DE: Grenzwert in Grad Celsius
+#%     help: Threshold from -50 to 100 degrees Celsius.
+#%     help_DE: Grenzwert von -50 bis 100 Grad Celsius.
+#%     when:
+#%       alarm: true
+#%     default: 18
+#%     min: -50
+#%     max: 100
+#%     step: 0.5
+#%   - id: room
+#%     type: text
+#%     title: FHEM room
+#%     title_DE: FHEM-Raum
+#%     help: Room for the new devices.
+#%     help_DE: Raum für die neuen Devices.
+#%     default: Überwachung
+#% END
+
+defmod ${devicename} dummy
+attr ${devicename} room ${room}
+attr ${devicename} stateFormat temperature °C
+#% IF alarm
+setreading ${devicename} alarm unknown
+setreading ${devicename} threshold ${threshold}
+setreading ${devicename} direction ${direction}
+defmod ${devicename}_Notify notify ${sensor}:.* { my $v = ReadingsVal("${sensor}","${sensorreading}","");; if ($v =~ /\A[+-]?(?:\d+(?:\.\d*)?|\.\d+)\z/) { fhem("setreading ${devicename} temperature $v");; my $t = ReadingsVal("${devicename}","threshold",${threshold});; my $d = ReadingsVal("${devicename}","direction","${direction}");; my $a = ($d eq "below" ? $v < $t : $v > $t) ? "on" : "off";; fhem("setreading ${devicename} alarm $a");; } }
+#% ELSE
+defmod ${devicename}_Notify notify ${sensor}:.* { my $v = ReadingsVal("${sensor}","${sensorreading}","");; if ($v =~ /\A[+-]?(?:\d+(?:\.\d*)?|\.\d+)\z/) { fhem("setreading ${devicename} temperature $v");; } }
+#% ENDIF
+attr ${devicename}_Notify room ${room}
