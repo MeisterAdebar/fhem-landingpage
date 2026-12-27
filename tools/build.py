@@ -48,8 +48,22 @@ def esc(s):
     return _html.escape(str(s), quote=False)
 
 
+def mod_floor(modules):
+    """Round down to full tens so that "more than N modules" stays true."""
+    return (modules - 1) // 10 * 10 if modules else 400
+
+
 def with_stats(s, modules):
-    return str(s).replace("{modules}", str(modules) if modules is not None else "400+")
+    return str(s).replace("{modules}", str(mod_floor(modules)))
+
+
+def fmt_date(d, lang):
+    """data/release.json holds DD.MM.YYYY; the English pages use "Oct 24, 2026"."""
+    if lang == "de" or not re.fullmatch(r"\d\d\.\d\d\.\d{4}", d):
+        return d
+    day, month, year = d.split(".")
+    names = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return "%s %d, %s" % (names[int(month) - 1], int(day), year)
 
 
 def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg):
@@ -98,7 +112,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     # 4) Download-Block aus release.json (nur falls vorhanden).
     v = release["version"]
     base = release.get("base", "")
-    ver = "Version %s%s" % (v, (" \u00b7 " + release["date"]) if release.get("date") else "")
+    ver = "Version %s%s" % (v, (" \u00b7 " + fmt_date(release["date"], lang)) if release.get("date") else "")
     h = h.replace('id="dlver">', 'id="dlver">' + esc(ver))
     pkg = "".join(
         '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(base + "fhem-%s.%s" % (v, ext)), esc("fhem-%s.%s" % (v, ext)))
@@ -108,6 +122,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     inst = "sudo dpkg -i fhem-%s.deb\nsudo apt-get -f install" % v
     h = h.replace('id="dlinstall">', 'id="dlinstall">' + esc(inst))
     h = h.replace("{version}", v)
+    h = h.replace("{relDate}", esc(fmt_date(release.get("date", ""), lang)))
+    h = h.replace("{modFloor}", str(mod_floor(modules)))
 
     # 4b) Statistik-Momentaufnahme aus data/statistics.json (sprachabhaengig
     #     formatierte Zahlen; Balken/Tabellen sprachneutral eingebacken).

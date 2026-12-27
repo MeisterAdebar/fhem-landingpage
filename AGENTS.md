@@ -56,6 +56,8 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
   `kind` oder `service`; für Gattungsbegriffe zusätzlich `name_en`) und Beschreibung `sys_<Name>` in beiden
   Sprachdateien. Sortiert wird beim Build.
 - **Neue FHEM-Version:** nur `data/release.json`.
+- **Zahlenzeile unter „Was ist FHEM?“:** kommt beim Build aus `release.json`, `stats.json` und
+  `statistics.json`. In Texten wird die Modulzahl auf volle Zehner abgerundet.
 - **Neue Unterseite:** Fragment in `pages/`, dazu in `tools/build.py` die Einträge in
   `cfg_for`, `jobs` und der Sitemap, plus Titel und Beschreibung in beiden Sprachen.
 
@@ -76,6 +78,7 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - **Breakpoints:** 767,98 / 991,98 / 1199,98 px wie Bootstrap 5.
 - **Handy-Menü** (unter 992 px): Links zentriert in zwei Spalten, ab 560 px drei,
   Forum-Knopf darunter. Die Sprachwahl steht links neben dem Burger.
+- **Hintergründe:** Abschnitte wechseln zwischen neutral und grün (`.tint`), nie zwei gleiche hintereinander.
 - **Kompakt halten:** Lange Listen als Chips oder kurze Zeile statt als viele Kacheln.
   Umfangreiches gehört auf eine eigene Seite, nicht auf die Startseite.
 
