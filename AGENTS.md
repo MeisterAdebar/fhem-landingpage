@@ -64,10 +64,12 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
 - **Farben** nur über die CSS-Variablen in `:root`, immer mit hellem und dunklem Wert.
   Der Dunkelmodus folgt der Systemeinstellung, einen Schalter gibt es nicht.
 - **Farbvergleich (vorübergehend):** Unten auf jeder Seite lässt sich der helle Hintergrund
-  zwischen Creme und Neutral umschalten, reines CSS. Ist entschieden, die Farben in `:root`
+  zwischen Neutral (Voreinstellung) und Creme umschalten, reines CSS. Ist entschieden, die Farben in `:root`
   übernehmen und den Block `<!--compare-->` in `index.html`, die Texte `cmp…` und `COMPARE`
   in `tools/build.py` entfernen.
 - **Kontrast:** mindestens 4,5:1 für normalen Text, 3:1 für große Schrift, hell und dunkel.
+- **Beispiele „Im Alltag“:** Je ein kleines Inline-SVG im Stil des Wohnzimmerbilds, links der
+  Auslöser, rechts die Reaktion, darunter ein ganzer Satz aus `m…w` und `m…t`.
 - **Ausrichtung:** Überschriften, Einleitungen und Hinweistexte (`.note`) sind zentriert.
   Die kleinen Zeilen über den Überschriften (`.tag`) bleiben bewusst links.
 - **Breakpoints:** 767,98 / 991,98 / 1199,98 px wie Bootstrap 5.
