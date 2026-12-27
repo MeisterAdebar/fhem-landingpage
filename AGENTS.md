@@ -69,7 +69,8 @@ Jede Änderung an Texten, Version oder Zahlen braucht einen neuen Build.
   in `tools/build.py` entfernen.
 - **Kontrast:** mindestens 4,5:1 für normalen Text, 3:1 für große Schrift, hell und dunkel.
 - **Beispiele „Im Alltag“:** Je ein kleines Inline-SVG im Stil des Wohnzimmerbilds, links der
-  Auslöser, rechts die Reaktion, darunter ein ganzer Satz aus `m…w` und `m…t`.
+  Auslöser, rechts die Reaktion, darunter ein kurzer Satz (`m1p` bis `m3p`).
+  Die Sätze unterschiedlich bauen, nicht dreimal „Wenn …“.
 - **Ausrichtung:** Überschriften, Einleitungen und Hinweistexte (`.note`) sind zentriert.
   Die kleinen Zeilen über den Überschriften (`.tag`) bleiben bewusst links.
 - **Breakpoints:** 767,98 / 991,98 / 1199,98 px wie Bootstrap 5.
