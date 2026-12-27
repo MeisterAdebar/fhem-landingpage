@@ -156,7 +156,6 @@
   "dContSum": "Container (Docker, Kubernetes, Podman)",
   "dCont": "Ready-made images for Docker, Kubernetes and Podman: <code>ghcr.io/fhem/fhem-minimal-docker</code> (<a href=\"https://github.com/fhem/fhem-docker\" target=\"_blank\" rel=\"noopener\"><u>GitHub ↗</u></a>).",
   "resChg": "Changelog",
-  "resStat": "Statistics",
   "copyLabel": "Copy",
   "copyDone": "Copied",
   "statTag": "Statistics",
