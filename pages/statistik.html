@@ -19,7 +19,7 @@
 <div class="statbox"><h3 data-i18n="stGeoH"></h3><div class="bars" id="statgeo"></div></div>
 <div class="statbox"><h3 data-i18n="stPerlH"></h3><div class="bars" id="statperl"></div></div>
 </div>
-<div class="statbox"><h3 data-i18n="stModH"></h3>
+<div class="statbox" id="module"><h3 data-i18n="stModH"></h3>
 <p class="note modnote" data-i18n="stModNote"></p>
 <input id="modsearch" type="search" placeholder="{t:stModSearch}" aria-label="{t:stModSearch}" hidden>
 <div id="modcount" class="note" aria-live="polite" data-suffix="{t:stModCount}"></div>
@@ -29,27 +29,44 @@
 </div>
 </section>
 <script>
-// Enhancement: replaces the prerendered top list with all modules, searchable and sortable.
+// Enhancement: replaces the prerendered top list with all modules, sortable and
+// searchable by name and short description.
 (() => {
   const body = document.querySelector('#statmods'), search = document.querySelector('#modsearch');
   const count = document.querySelector('#modcount'), heads = document.querySelectorAll('#modtable th[data-sort]');
   const loc = document.documentElement.lang === 'en' ? 'en-US' : 'de-DE';
   const column = {name: 0, inst: 1, def: 2};
-  let mods = [], sort = 'inst', dir = -1;
+  const lang = document.documentElement.lang === 'en' ? 1 : 0;
+  let mods = [], texts = {}, sort = 'inst', dir = -1;
   const render = () => {
     const q = search.value.toLowerCase().trim(), c = column[sort];
-    const rows = mods.filter(m => m[0].toLowerCase().includes(q))
+    const words = q.split(/\s+/), rows = mods.filter(m => words.every(w => m[3].includes(w)))
       .sort((a, b) => dir * (c ? a[c] - b[c] : a[0].localeCompare(b[0], loc)));
     body.replaceChildren(...rows.map(m => {
       const tr = document.createElement('tr');
-      m.slice(0, 3).forEach((v, k) => { tr.insertCell().textContent = k ? v.toLocaleString(loc) : v; });
+      const name = tr.insertCell();
+      name.textContent = m[0];
+      if (texts[m[0]]?.[lang]) {
+        const info = document.createElement('span');
+        info.className = 'modsum';
+        info.textContent = texts[m[0]][lang];
+        name.append(info);
+      }
+      // Modules missing in the statistics have at most one known installation.
+      tr.insertCell().textContent = m[1] ? m[1].toLocaleString(loc) : '< 2';
+      tr.insertCell().textContent = m[1] ? m[2].toLocaleString(loc) : '';
       return tr;
     }));
     count.textContent = rows.length.toLocaleString(loc) + count.dataset.suffix;
   };
   search.hidden = false;
-  fetch('/data/modules.json').then(r => r.json()).then(d => {
-    mods = d;
+  const load = name => fetch('/data/' + name + '.json').then(r => r.ok ? r.json() : Promise.reject());
+  Promise.all([load('modules'), load('summaries').catch(() => ({}))]).then(([d, t]) => {
+    texts = t;
+    const known = new Set(d.map(m => m[0]));
+    // Fourth value: search text (name plus both descriptions).
+    mods = d.concat(Object.keys(t).filter(n => !known.has(n)).map(n => [n, 0, 0]))
+      .map(m => [...m.slice(0, 3), [m[0], ...(t[m[0]] || [])].join(' ').toLowerCase()]);
     render();
     search.addEventListener('input', render);
     heads.forEach(th => th.addEventListener('click', () => {

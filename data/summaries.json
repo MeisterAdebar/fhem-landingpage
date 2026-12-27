@@ -1,0 +1,2330 @@
+{
+"AirUnit": [
+"controls Danfoss AirUnits (a1,a2,w1,w2)",
+"controls Danfoss AirUnits (a1,a2,w1,w2)"
+],
+"Alarm": [
+"to set up a house alarm system with 8 different alarm levels",
+"to set up a house alarm system with 8 different alarm levels"
+],
+"alarmclock": [
+"Fhem Weckermodul",
+"Fhem Modul to set up a Alarmclock"
+],
+"alexa": [
+"Modul zur Konfiguration der FHEM/Alexa Integration",
+"Module to control the FHEM/Alexa integration"
+],
+"ALL4027": [
+"",
+""
+],
+"allergy": [
+"Allergy forecast data for Germany",
+"Allergy forecast data for Germany"
+],
+"allowed": [
+"authorisiert Befehlsausführung basierend auf dem Frontend",
+"authorize command execution based on frontend"
+],
+"AMADCommBridge": [
+"Integriert Android-Geräte in FHEM und zeigt verschiedene Einstellungen an.",
+"Integrates Android devices into FHEM and displays several settings."
+],
+"AMADDevice": [
+"Integriert Android-Geräte in FHEM und zeigt verschiedene Einstellungen an.",
+"Integrates Android devices into FHEM and displays several settings."
+],
+"AndroidDB": [
+"Allows to control an Android device via ADB (Android Debug Bridge)",
+"Allows to control an Android device via ADB (Android Debug Bridge)"
+],
+"AndroidDBHost": [
+"Provides I/O device for AndroidDB devices",
+"Provides I/O device for AndroidDB devices"
+],
+"apptime": [
+"Unterstützung bei der Performanceanalyse von Funktionen",
+"support to analyse function performance"
+],
+"AptToDate": [
+"Modul um apt Updateinformationen von Debian Systemen zu bekommen",
+"Modul to retrieves apt information about Debian update state"
+],
+"Aqicn": [
+"Air Quality Index Nachweis einer transparenten Luftqualitätsinformation",
+"Air Quality Index proving a transparent Air Quality information"
+],
+"archetype": [
+"vererbt Attribute und definiert Geräte",
+"inheritance attributes and defines devices"
+],
+"ArduCounter": [
+"Modul für Strom / Wasserzähler mit Arduino, ESP8266 oder ESP32",
+"Module for energy / water meters on arduino / ESP8266 / ESP32"
+],
+"Arlo": [
+"Kommuniziert mit Arlo Kameras",
+"Communicates to Arlo cameras"
+],
+"Astro": [
+"Sammlung verschiedener Routinen für astronomische Daten",
+"collection of various routines for astronomical data"
+],
+"at": [
+"FHEM Befehl zu einem späteren Zeitpunkt starten",
+"start an FHEM command at a later time"
+],
+"Aurora": [
+"nanoleaf aurora",
+"nanoleaf aurora"
+],
+"autocreate": [
+"Erzeugt FHEM-Geräte automatisch",
+"automatically create not yet defined FHEM devices"
+],
+"AutomowerConnect": [
+"Modul zur Steuerung von Husqvarnas Mähroboter mit Connect Modul (SIM)",
+"Module to control Husqvarnas robotic lawn mowers with Connect Module (SIM)"
+],
+"AutoShuttersControl": [
+"Modul zur automatischen Rollladensteuerung auf Basis bestimmter Ereignisse",
+"Module for controlling shutters depending on various conditions"
+],
+"average": [
+"berechnet Durchschnittswerte (als Readings)",
+"add avarage Readings to arbitrary devices"
+],
+"Babble": [
+"for speech control of FHEM devices",
+"for speech control of FHEM devices"
+],
+"backup": [
+"erzeugt eine Sicherungsdatei der FHEM Installation",
+"create a backup of the FHEM installation"
+],
+"BDKM": [
+"Unterstützung für Buderus KM-Gateways",
+"support for Buderus KM-Gateways"
+],
+"BEOK": [
+"implementiert die Verbindung zu BEOK / Floureon / Hysen WiFi Raumthermostaten",
+"implements a connection to BEOK / Floureon / Hysen WiFi room thermostat"
+],
+"BlinkCamera": [
+"steuere Blink Heim- / Sicherheits-kameras",
+"interact with Blink Home (Security) cameras"
+],
+"BOSEST": [
+"Steuerung deiner BOSE SoundTouch Lautsprecher",
+"Control your BOSE SoundTouch devices"
+],
+"BOTVAC": [
+"Staubsauger Roboter",
+"Robot Vacuums"
+],
+"BRAVIA": [
+"steuert Sony TVs der BRAVIA-Serien ab dem Modelljahr 2011, via LAN-Verbindung",
+"controls a Sony TV device of series starting from 2011 via LAN"
+],
+"Broadlink": [
+"implementiert die Verbindung zu Broadlink Geräten",
+"implements a connection to Broadlink devices"
+],
+"BS": [
+"BS Helligkeitssenor angebunden über FHZ",
+"BS brightness sensor communicating over FHZ"
+],
+"Calendar": [
+"handhabt Kalendertermine aus iCal-Dateien und URLs",
+"handles calendar events from iCal file or URL"
+],
+"CALVIEW": [
+"provides calendar events in a readable form",
+"provides calendar events in a readable form"
+],
+"CanOverEthernet": [
+"CanOverEthernet empfängt CoE UDP broadcasts",
+"CanOverEthernet receives COE UDP broadcasts"
+],
+"CDCOpenData": [
+"Steuert einige Funktionen von AVM's FRITZ!BOX, Fritz!Repeater und Fritz!Fon.",
+"Controls some features of AVM's FRITZ!BOX, FRITZ!Repeater and Fritz!Fon."
+],
+"cloneDummy": [
+"klont ein device und seine readings",
+"clone a device and its readings"
+],
+"CM11": [
+"CM11 PC Interface zum Empfangen und Senden von X10",
+"CM11 PC interface to receive and send X10 messages"
+],
+"cmdalias": [
+"neue FHEM Befehle definieren oder existierende ändern",
+"create new FHEM commands or replace internal ones"
+],
+"CO20": [
+"USB iAQ Stick",
+"USB iAQ Stick"
+],
+"COE_Node": [
+"Ein einzelner CanOverEthernet Node. Wird automatisch erstellt.",
+"Single CanOverEthernet node which is created automatically by CanOverEthernet"
+],
+"ComfoAir": [
+"Modul für Zehnder ComfoAir, StorkAir WHR930, Wernig G90-380 and Santos 370",
+"module for Zehnder ComfoAir, StorkAir WHR930, Wernig G90-380 and Santos 370"
+],
+"configdb": [
+"Befehl zur Konfiguration der configDB",
+"frontend command for configDB configuration"
+],
+"copy": [
+"kopiert ein FHEM Gerät",
+"copy a FHEM device"
+],
+"count": [
+"zählt Geräte, die einer devspec entsprechen",
+"count devices based on devspec"
+],
+"CUL": [
+"Anbindung von Geraeten mit dem culfw Firmware, z.Bsp. Busware CUL",
+"connect devices with the culfw Firmware, e.g. Busware CUL"
+],
+"CUL_EM": [
+"Anbindung von ELV Geräten mit dem EM Protokoll (EM1000WZ, usw.)",
+"devices communicating via the ELV EM protocol (EM1000WZ, etc)"
+],
+"CUL_FHTTK": [
+"Einbindung des fht80tf und fht80tf-2 Fensterkontaktes",
+"support for the window sensor fht80tf and fht80tf-2"
+],
+"CUL_HM": [
+"steuert HomeMatic devices auf Funk Basis",
+"controls wireless homematic devices"
+],
+"CUL_HOERMANN": [
+"Hoermann Garagenfernbedienung",
+"Hoermann Garage door opener"
+],
+"CUL_IR": [
+"",
+""
+],
+"CUL_MAX": [
+"Benutzt einen CUL (oder kompatibles Gerät) um MAX! Geräte zu steuern.",
+"Uses a CUL (or compatible) to control MAX! devices."
+],
+"CUL_REDIRECT": [
+"Module leitet Nachrichrichten vom CUL an Submodule weiter.",
+"This module redirects recived messages from CUL to submodules."
+],
+"CUL_RFR": [
+"Anbindung von Geräten über ein culfw RFR (SlowRF repeater)",
+"devices communicating over culfw RFR (SlowRF repeater)"
+],
+"CUL_TCM97001": [
+"Modul verarbeitet empfangene Nachrichten von Temp-Sensoren & Wettersensoren.",
+"This module interprets temperature sensor messages."
+],
+"CUL_TX": [
+"Einige Lacrosse Sensoren (TX-3TH, usw.)",
+"Some Lacrosse sensors (TX-3TH, etc)"
+],
+"CUL_WS": [
+"Anbindung von ELV Geräten mit dem WS Protokoll (S300TH, usw.)",
+"devices communicating via the ELV WS protocol (S300TH, etc)"
+],
+"CULflash": [
+"USB-CUL Geräte mit Firmware versorgen (flashen)",
+"flash (USB-)CUL device with culfw"
+],
+"CustomReadings": [
+"Ermöglicht eingen readings.",
+"Allows to define own readings."
+],
+"dash_dhcp": [
+"Modul für den amazon dash button",
+"module for the amazon dash button"
+],
+"Dashboard": [
+"Dashboard zur Anzeige mehrerer Geräte in verschiedenen Tabs",
+"Dashboard for showing multiple devices sorted in tabs"
+],
+"DbLog": [
+"loggt Events in eine Datenbank",
+"logs events into a database"
+],
+"DbRep": [
+"Reporting und Management von DbLog-Datenbank Inhalten.",
+"Reporting and management of DbLog database content."
+],
+"DENON_AVR": [
+"Steuerung von DENON (Marantz) AV Receivern per LAN oder RS-232",
+"control for DENON (Marantz) AV receivers via network or serial connection"
+],
+"DENON_AVR_ZONE": [
+"Zonen-Steuerung von DENON (Marantz) AV Receivern",
+"control for DENON (Marantz) AV receivers zone"
+],
+"DepartureBnT": [
+"Abfahrtsdaten für Haltestellen durch von transport.stefan-biermann.de",
+"Provides Departure Data for provided stations by transport.stefan-biermann.de"
+],
+"dewpoint": [
+"berechne Taupunkt und/oder erzeuge events zum starten eines Lüfters",
+"compute dewpoint and/or generate events for starting a fan"
+],
+"DFPlayerMini": [
+"Unterstützt das DFPLayer Mini FN-M16P Embedded MP3 Audio Module",
+"supports the DFPLayer Mini FN-M16P Embedded MP3 Audio Module"
+],
+"DLNARenderer": [
+"Autodiscover und einfache Steuerung deiner DLNA Renderer Geräte",
+"Autodiscover and control your DLNA renderer devices easily"
+],
+"DOIF": [
+"universelles Modul, welches ereignis- und zeitgesteuert Anweisungen ausführt",
+"universal module, it works event- and time-controlled"
+],
+"DOIFtools": [
+"Werkzeuge zur Unterstützung von DOIF",
+"tools to support DOIF"
+],
+"DoorBird": [
+"Verbindet fhem mit der DoorBird IP Türstation",
+"Connects fhem to the DoorBird IP door station"
+],
+"Dooya": [
+"Unterstützt dooya Funkrolladen",
+"Supports rf shutters from dooya"
+],
+"DSBMobile": [
+"Liest Vertretungspläne von DSBMobile",
+"Gets timetable information from DSBMobile"
+],
+"dummy": [
+"dummy Gerät",
+"dummy device"
+],
+"DUOFERN": [
+"steuert Rademacher DuoFern Geräte",
+"controls Rademacher DuoFern devices"
+],
+"DUOFERNSTICK": [
+"IO device für Rademacher DuoFern Geräte",
+"IO device for Rademacher DuoFern devices"
+],
+"DWD_OpenData": [
+"DWD Open Data Wetterwarnungen und Wettervorhersage",
+"DWD Open Data weather alerts and forecast"
+],
+"EC3000": [
+"Energy Count 3000 (EC3000) Geräte",
+"Energy Count 3000 (EC3000) devices"
+],
+"echodevice": [
+"Amazon Echo remote control",
+"Amazon Echo remote control"
+],
+"ECMD": [
+"konfigurierbare Frage/Antwort-Kommunikation (physisches Gerät)",
+"configurable request/response-like communication (physical device)"
+],
+"ECMDDevice": [
+"benutzerdefiniertes via ECMD kommunizierendes Gerät (logisches Gerät)",
+"user-defined device communicating through ECMD (logical device)"
+],
+"ECOWITT_GW": [
+"Anbindung für die EcoWitt API diverser (W)LAN Gateways",
+"support for the EcoWitt API on various (W)LAN Gateways"
+],
+"EGPM": [
+"steuert eine Steckdose von der EGPM2LAN-Steckdosenleiste",
+"controls a single Socket of EGPM2LAN-Module"
+],
+"EGPM2LAN": [
+"steuert eine LAN-Steckdosenleiste von Gembird",
+"controls a LAN-Socket device from Gembird"
+],
+"ElectricityCalculator": [
+"Berechnet den Energieverbrauch und verbundene Kosten",
+"Calculates the electrical energy consumption and costs"
+],
+"EleroDrive": [
+"Repräsentiert ein elero drive",
+"Represents on elero drive"
+],
+"EleroStick": [
+"IO-Device für 36_EleroDrive. Kommuniziert mit dem Elero-Stick.",
+"IO-Device for 36_EleroDrive. Communicates with the Elero-Stick."
+],
+"EleroSwitch": [
+"Repräsentiert einen Elero switch",
+"Represents an Elero switch"
+],
+"ElsnerWS": [
+"ElsnerWS Elsner Wetterstation P03/3-RS485 oder P04/3-RS485 Auswertemodul",
+"ElsnerWS Elsner Weather Station P03/3-RS485 or P04/3-RS485 evaluation modul"
+],
+"EM": [
+"Anbindung der ELV EM1010PC",
+"basis module for the ELV EM1010PC"
+],
+"EMEM": [
+"EM1000EM Geräte angebunden über ein EM1010PC",
+"EM1000EM devices communicating over the EM1010PC"
+],
+"EMGZ": [
+"EM1000GZ Geräte angebunden über ein EM1010PC",
+"EM1000GZ devices communicating over the EM1010PC"
+],
+"EMT7110": [
+"EMT7110 ist ein Zwischenstecker für die Energiemessung.",
+"EMT7110 is a plug with integrated power meter functionality."
+],
+"EMWZ": [
+"EM1000WZ Geräte angebunden über ein EM1010PC",
+"EM1000WZ devices communicating over the EM1010PC"
+],
+"ENECSYSGW": [
+"",
+""
+],
+"ENECSYSINV": [
+"",
+""
+],
+"ENIGMA2": [
+"Steuerung von ENIGMA2 basierte Receiver über das Netzwerk",
+"control for ENIGMA2 based receivers via network connection"
+],
+"EnOcean": [
+"EnOcean Gateway und Aktor",
+"EnOcean Gateway and Actor"
+],
+"EQ3BT": [
+"Steuerung des EQ3 Bluetooth Thermostats",
+"Control EQ3 Bluetooth Smart Radiator Thermostat"
+],
+"ESA2000": [
+"",
+""
+],
+"ESCVP21net": [
+"Steuerung von Epson Beamern mittels VP21/VP.net über (W)Lan",
+"control Epson Projector by VP21/VP.net via (W)Lan"
+],
+"EseraAnalogInOut": [
+"Repraesentiert einen 1-wire analogen Eingang/Ausgang.",
+"Represents a 1-wire analog input/output."
+],
+"EseraCount": [
+"Repraesentiert einen DS2423 1-wire 2-fach Zaehler.",
+"Represents a DS2423 1-wire dual counter."
+],
+"EseraDigitalInOut": [
+"Repraesentiert einen 1-wire digitalen Eingang/Ausgang.",
+"Represents a 1-wire digital input/output."
+],
+"EseraDimmer": [
+"Repraesentiert einen Esera 1-wire Dimmer.",
+"Represents an Esera 1-wire dimmer."
+],
+"EseraIButton": [
+"Repraesentiert einen 1-wire iButton.",
+"Represents a 1-wire iButton device."
+],
+"EseraMulti": [
+"Repraesentiert einen Esera 1-wire Multi-Sensor.",
+"Represents an Esera 1-wire multi sensor."
+],
+"EseraOneWire": [
+"Stellt eine Verbindung zu Esera 1-wire Controllern zur Verfuegung.",
+"Provides an interface between FHEM and Esera 1-wire controllers."
+],
+"EseraShutter": [
+"Repraesentiert einen Esera 1-wire Shutter.",
+"Represents an Esera 1-wire shutter device."
+],
+"EseraTemp": [
+"Repraesentiert einen 1-wire Temperatursensor.",
+"Represents a 1-wire temperature sensor."
+],
+"ESPEasy": [
+"Steuerung und Zugriff auf ESPEasy (Espressif ESP8266/ESP32 WLAN-SoC)",
+"Control and access to ESPEasy (Espressif ESP8266/ESP32 WLAN-SoC)"
+],
+"ESPEInk": [
+"Generate output pictures for EInk devices with ESP32 or ESP8266 driver.",
+"Generate output pictures for EInk devices with ESP32 or ESP8266 driver."
+],
+"eventTypes": [
+"Sammelt FHEM Events fü die Frontends.",
+"collects FHEM Events to be used in frontends"
+],
+"expandJSON": [
+"Expandiert eine JSON Zeichenkette in individuelle Readings",
+"Expand a JSON string from a reading into individual readings"
+],
+"fakeRoku": [
+"Roku Remote Control Protokoll Server",
+"roku remote control protocol server"
+],
+"FB_CALLLIST": [
+"erzeugt eine Anrufliste basierend auf einer FB_CALLMONITOR-Definition",
+"creates a call history list, based on a FB_CALLMONITOR definition"
+],
+"FB_CALLMONITOR": [
+"stellt Telefonereignisse einer AVM FRITZ!Box via LAN zur Verfügung",
+"provides realtime telephone events of a AVM FRITZ!Box via LAN connection"
+],
+"FBAHA": [
+"Anbindung des (veralteten) Fritz!OS AHA Servers",
+"(deprecated) connection to the Fritz!OS AHA Server"
+],
+"FBAHAHTTP": [
+"Anbindung des Fritz!OS AHA Servers über HTTP",
+"connection to the Fritz!OS AHA Server via HTTP"
+],
+"FBDECT": [
+"über den Fritz!OS AHA Server angebundene DECT Geräte",
+"DECT devices connected via the Fritz!OS AHA Server"
+],
+"FBTAM": [
+"Verwaltung eines FritzBox-Anwufbeantworters",
+"Administration of a FritzBox telephone answering machine"
+],
+"feels_like": [
+"compute a 'feels like' temperature according to UTCI or AT and cloud coverage",
+"compute a 'feels like' temperature according to UTCI or AT and cloud coverage"
+],
+"FHEM2FHEM": [
+"verbindet zwei FHEM Installationen",
+"connect two FHEM instances"
+],
+"FHEMAPP": [
+"Einstellungen und Spezialfunktionalitaet fuer das FHEMapp-UI",
+"Settings and special functions for FHEMapp-UI"
+],
+"fhemdebug": [
+"Hilfe bei der Lokalisierung von Fehlermeldungen",
+"try to localize FHEM error messages"
+],
+"fheminfo": [
+"zeigt Systeminformationen an",
+"display information about the system and FHEM definitions"
+],
+"FhemTestUtils": [
+"Hilfsfunktionen, um FHEM Module zu testen",
+"Utility functions for testing FHEM modules"
+],
+"FHEMWEB": [
+"HTTP Server und FHEM Frontend",
+"HTTP Server and FHEM Frontend"
+],
+"FHT": [
+"Anbindung von ELV FHT Geräten (FHT80b)",
+"devices communicating via the ELV FHT protocol (FHT80b)"
+],
+"FHT8V": [
+"Anbindung von FHT8v Ventilen über ein culfw Gerät",
+"module for the FHT8v controlled directly by a culfw device"
+],
+"FHZ": [
+"Anbindung der ELV FHZ1000/FHZ1300 USB Geräte",
+"connection to the ELV FHZ1000/FHZ1300 USB devices"
+],
+"FileLog": [
+"schreibt Events in eine Logdatei",
+"log events to a file"
+],
+"FLAMINGO": [
+"Unterstützt Flamingo FA20RF/FA21/FA22RF/LM-101LD Rauchmelder",
+"Supports flamingo fa20rf/fa21 smoke detectors"
+],
+"FLOORPLAN": [
+"Alternatives FHEM Frontend mit Hintergrundbildern",
+"Alternative FHEM Frontend with background pictures"
+],
+"FRAMEBUFFER": [
+"Graphical display on a Linux framebuffer",
+"Graphical display on a Linux framebuffer"
+],
+"freezemon": [
+"Eine angepasste Version von PERFMON, die beim Erkennen von freezes hilft",
+"An adjusted version of PERFMON that helps detecting freezes"
+],
+"FReplacer": [
+"ersetzt Platzhalter mit Readings oder SVG Plots in einer Datei",
+"replace place holders with readings or SVG plot in a file"
+],
+"FRITZBOX": [
+"Steuert einige Funktionen von AVM's FRITZ!BOX, Fritz!Repeater und Fritz!Fon.",
+"Controls some features of AVM's FRITZ!BOX, FRITZ!Repeater and Fritz!Fon."
+],
+"FritzSmart": [
+"Steuert einige Funktionen von AVM's FRITZ!BOX, Fritz!Repeater und Fritz!Fon.",
+"Controls some features of AVM's FRITZ!BOX, FRITZ!Repeater and Fritz!Fon."
+],
+"FRM": [
+"Firmata Gateway",
+"Firmata device gateway"
+],
+"FRM_AD": [
+"Firmata: analoger Eingang",
+"Firmata: analog input"
+],
+"FRM_I2C": [
+"Firmata: I2C Register lesen/schreiben",
+"Firmata: read/write I2C register"
+],
+"FRM_IN": [
+"Firmata: digitaler Eingang",
+"Firmata: digital input"
+],
+"FRM_OUT": [
+"Firmata: digitaler Ausang",
+"Firmata: digital output"
+],
+"FRM_PWM": [
+"Firmata: PWM Ausgang",
+"Firmata: PWM output"
+],
+"FRM_RGB": [
+"Firmata: PWM Ausgang für RGB-LED",
+"Firmata: PWM output for RGB-LED"
+],
+"FRM_ROTENC": [
+"Firmata: Drehgeber Eingang",
+"Firmata: rotary encoder input"
+],
+"FRM_SERVO": [
+"Firmata: PWM gesteuerter Servo Ausgang",
+"Firmata: PWM controlled servo output"
+],
+"FRM_STEPPER": [
+"Firmata: Drehgeber Eingang",
+"Firmata: rotary encoder input"
+],
+"FS10": [
+"Anbindung von FS10 Geräten",
+"devices communicating using the ELV FS10 protocol"
+],
+"FS20": [
+"Anbindung von FS20 Geräten",
+"devices communicating via the ELV FS20 protocol"
+],
+"FTUISRV": [
+"HTTP-Server für das tablet UI mit server-seitigen includes, loop, if",
+"HTTP Server for tablet UI with server side includes, loops, ifs"
+],
+"FULLY": [
+"FULLY Browser Integration",
+"FULLY Browser Integration"
+],
+"GAEBUS": [
+"device to communicate with ebusd (a communication bus for heating systems).",
+"device to communicate with ebusd (a communication bus for heating systems)."
+],
+"GardenaSmartBridge": [
+"Modul zur Datenübertragung zur GardenaCloud",
+"Modul to communicate with the GardenaCloud"
+],
+"GardenaSmartDevice": [
+"Modul zur Steuerung von GardenaSmartgeräten",
+"Modul to control GardenaSmart Devices"
+],
+"GasCalculator": [
+"Berechnet den Gas-Energieverbrauch und verbundene Kosten",
+"Calculates the gas energy consumption and costs"
+],
+"gassistant": [
+"Modul zur Konfiguration der FHEM/Google Assistant Integration",
+"Module to control the FHEM/Google Assistant integration"
+],
+"GEOFANCY": [
+"Geofencing für spezielle iOS, Android und Windows 10 Apps",
+"Geofencing for specific iOS, Android or Windows 10 apps"
+],
+"GFPROBT": [
+"Steuerung der G.F.Pro Bluetooth Eco Watering Bewässerung",
+"Control G.F.Pro Bluetooth Eco Watering"
+],
+"GHoma": [
+"Steuerung einer G-Homa Wlan Steckdose",
+"controls an G-Homa wlan adapter plug"
+],
+"GoogleAuth": [
+"Modul zur Nutzung von GoogleAuthenticator",
+"Module to use GoogleAuthenticator"
+],
+"GOOGLECAST": [
+"Einfache Steuerung deiner Google Cast Geräte (Video, Audio, Google Home)",
+"Easily control your Google Cast devices (Video, Audio, Google Home)"
+],
+"GSI": [
+"Gruen Strom Index (Energie und Co2)",
+"green power index (Energy and carbon consumption)"
+],
+"GUEST": [
+"spezielles virtuelles Device, welches einen Gast zu Hause repräsentiert",
+"special virtual device to represent a guest of your home"
+],
+"harmony": [
+"Modul für Logitech Harmony Hub basierte Fernbedienungen",
+"module for logitech harmony hub based remots"
+],
+"HCS": [
+"Überwache Thermostate und schalte eine zentrale Therme",
+"monitor thermostats and control a central heating unit"
+],
+"HEATRONIC": [
+"",
+""
+],
+"help": [
+"show help for command, module or device",
+"show help for command, module or device"
+],
+"HEOSGroup": [
+"Modul zum steuern des Denon Multiroom-Soundsystem",
+"Modul to controls the Denon multiroom soundsystem"
+],
+"HEOSMaster": [
+"Modul zum steuern des Denon Multiroom-Soundsystem",
+"Modul to controls the Denon multiroom soundsystem"
+],
+"HEOSPlayer": [
+"Modul zum steuern des Denon Multiroom-Soundsystem",
+"Modul to controls the Denon multiroom soundsystem"
+],
+"Hideki": [
+"Unterstützt verschiedenen Funksensoren mit hideki Protokol",
+"Supports various rf sensors with hideki protocol"
+],
+"HMCCU": [
+"provides interface between FHEM and Homematic CCU2",
+"provides interface between FHEM and Homematic CCU2"
+],
+"HMCCUCHN": [
+"controls HMCCU client devices for Homematic CCU2/3 - FHEM integration",
+"controls HMCCU client devices for Homematic CCU2/3 - FHEM integration"
+],
+"HMCCUDEV": [
+"controls HMCCU client devices for Homematic CCU - FHEM integration",
+"controls HMCCU client devices for Homematic CCU - FHEM integration"
+],
+"HMCCURPCPROC": [
+"provides RPC server for connection between FHEM and Homematic CCU2",
+"provides RPC server for connection between FHEM and Homematic CCU2"
+],
+"HMinfo": [
+"Unterstützung und Überwachung von Homematic Funk devices und IOs",
+"support and control instance for wireless homematic devices and IOs"
+],
+"HMLAN": [
+"IO device für funkgesteuerte Homematic Devices",
+"IO device for wireless homematic"
+],
+"HMS": [
+"Anbindung von ELV HMS Geräten",
+"devices communicating via the ELV HMS protocol"
+],
+"HMtemplate": [
+"definition und modifikation von homematic register templates",
+"definition and modification of homematic register templates"
+],
+"HMUARTLGW": [
+"Anbindung von HomeMatic UART Modul (RPi) und Wireless LAN Gateway",
+"support for the HomeMatic UART module (RPi) and Wireless LAN Gateway"
+],
+"holiday": [
+"Urlaubs-/Feiertagskalender aus einer lokalen Datei",
+"define holidays in a local file"
+],
+"HOMBOT": [
+"Anbindung LG Homebot Staubsaugerroboter",
+"connection to LG Homebot robotic vacuum cleaner"
+],
+"HOMEMODE": [
+"Zuhause Gerät mit ROOMMATE/GUEST/PET Integration",
+"home device with ROOMMATE/GUEST/PET integration"
+],
+"HourCounter": [
+"",
+""
+],
+"HP1000": [
+"unterstützt WLAN-basierte Wetterstationen mit Wunderground PWS Protokoll",
+"support for Wifi-based weather stations using PWS protocol from Wunderground"
+],
+"HProtocolGateway": [
+"support for HProtocol",
+"support for HProtocol"
+],
+"HProtocolTank": [
+"devices communicating via the HProtocolGateway",
+"devices communicating via the HProtocolGateway"
+],
+"HTTPAPI": [
+"HTTP API-Server, der set-/get-Befehle ausführt und Readings setzt/liest",
+"HTTP API server that executes set/get commands and sets/reads readings"
+],
+"HTTPMOD": [
+"fragt Readings von Geräten mit HTTP-Interface ab",
+"retrieves readings from devices with an HTTP Interface"
+],
+"HTTPSRV": [
+"rudimentärer HTTP-Server, der auch Parameter als Readings akzeptiert",
+"rudimentary HTTP server that accepts parameters as readings"
+],
+"HUEBridge": [
+"Modul für die Philips HUE Bridge (und deCONZ)",
+"module for Philips HUE Bridges (and deCONZ)"
+],
+"HUEDevice": [
+"Geräte an einer Philips HUE Bridge, einem LIGHTIFY oder Tradfri Gateway",
+"Devices connected to a Phillips HUE bridge, an LIGHTIFY or TRADFRI gateway"
+],
+"HusqvarnaAutomower": [
+"Modul zur Steuerung von Husqvarna Automower mit Connect Modul (SIM)",
+"Modul to control Husqvarna Automower with Connect Module (SIM)"
+],
+"HVAC_DaikinAC": [
+"Daikin Airconditioning kontrol",
+"Daikin Airconditioning unit control"
+],
+"HXB": [
+"empfange Multicast-Nachrichten von Hexabus-Geräten",
+"receive multicast messages from Hexabus devices"
+],
+"HXBDevice": [
+"empfange Multicast-Nachrichten von einem Hexabus-Gerä",
+"receive multicast messages from a Hexabus device"
+],
+"HYDRAWISE": [
+"Steuerung der Hydrawise-Bewässerung",
+"controlling Hydrawise irrigation"
+],
+"Hyperion": [
+"stellt Zugang zum Hyperion JSON Server zur Verfügung",
+"provides access to the Hyperion JSON server"
+],
+"I2C_ADS1x1x": [
+"liest/konvertiert Daten eines via angeschlossenen ADS1x1x A/D Wandlers",
+"reads/converts data from an via I2C connected ADS1x1x A/D converter"
+],
+"I2C_BH1750": [
+"Unterstützung für den BH1750 I2C Lichtsensor",
+"support for the BH1750 I2C light sensor"
+],
+"I2C_BME280": [
+"lese Druck, Feuchte und Temperatur eines über I2C angeschlossenen BME280",
+"reads pressure, humidity and temperature from an via I2C connected BME280"
+],
+"I2C_BMP180": [
+"lese Druck und Temperatur eines über I2C angeschlossenen BMP180/BMP085",
+"reads pressure and temperature from an via I2C connected BMP180/BMP085"
+],
+"I2C_DS1307": [
+"",
+""
+],
+"I2C_EEPROM": [
+"lesen des Inhals eines über I2C angeschlossenen EEPROM",
+"reads the content from an via I2C connected EEPROM"
+],
+"I2C_EMC1001": [
+"lese Temperatur eines über I2C angeschlossenen EMC1001",
+"reads temperature from an via I2C connected EMC1001"
+],
+"I2C_HDC1008": [
+"Texas Instruments HDC1008/1080 Temp./Feuchte-Sensor über I2C auslesen",
+"read Texas Instruments HDC1008/1080 temp/humidity sensor via I2C bus"
+],
+"I2C_K30": [
+"SenseAir K30 CO2 Sensor über I2C auslesen",
+"read SenseAir K30 CO2 sensor via I2C bus"
+],
+"I2C_LCD": [
+"",
+""
+],
+"I2C_LM75A": [
+"lese Temperatur eines über I2C angeschlossenen LM75A",
+"reads temperature from an via I2C connected LM75A"
+],
+"I2C_MCP23008": [
+"steuern/lesen der GPIOs eines über I2C angeschlossenen MCP23008",
+"controls/reads GPIOs from an via I2C connected MCP23008 port extender"
+],
+"I2C_MCP23017": [
+"steuern/lesen der GPIOs eines über I2C angeschlossenen MCP23017",
+"controls/reads GPIOs from an via I2C connected MCP23017 port extender"
+],
+"I2C_MCP342x": [
+"lesen der Analogeingänge eines über I2C angeschlossenen MCP342x",
+"reads the analog inputs from an via I2C connected MCP342x"
+],
+"I2C_MMA845X": [
+"",
+""
+],
+"I2C_PCA9532": [
+"steuern der PWM Ausgänge eines über I2C angeschlossenen PCA9532",
+"controls PWM outputs from an via I2C connected PCA9532"
+],
+"I2C_PCA9685": [
+"steuern der PWM Ausgänge eines über I2C angeschlossenen PCA9685",
+"controls PWM outputs from an via I2C connected PCA9685"
+],
+"I2C_PCF8574": [
+"steuern/lesen der GPIOs eines über I2C angeschlossenen PCF8574",
+"controls/reads GPIOs from an via I2C connected PCF8574 port extender"
+],
+"I2C_SHT21": [
+"lese Feuchte und Temperatur eines über I2C angeschlossenen SHT2x",
+"reads humidity and temperature from an via I2C connected SHT2x"
+],
+"I2C_SHT3x": [
+"",
+""
+],
+"I2C_TSL2561": [
+"TSL2561 Helligkeitssensor",
+"TSL2561 luminosity sensor"
+],
+"IF": [
+"FHEM IF-Befehl",
+"FHEM IF-command"
+],
+"Iluminize": [
+"Support für die Iluminize wlan LED-Produkte",
+"Support for Iluminize wifi controlled led stripe"
+],
+"InfluxDBLogger": [
+"Schreibt numerische Readings in eine InfluxDB Zeitreihendatenbank",
+"Logs numeric readings into InfluxDB time-series databases"
+],
+"inotify": [
+"überwacht gegebenen Ordner auf zu konfigurierende events",
+"uses inotify to track on file events in a given path"
+],
+"Installer": [
+"Modul zur Unterstuetzung bei FHEM Installationen",
+"Module to help with FHEM installations"
+],
+"IOhomecontrol": [
+"IOhomecontrol-Geräte mittels REST-API steuern",
+"control IOhomecontrol devices via REST API"
+],
+"IOhomecontrolDevice": [
+"IOhomecontrol-Geräte mittels IOhomecontrol-Interface steuern",
+"control IOhomecontrol devices via IOhomecontrol interface"
+],
+"IPCAM": [
+"Anbindung von Netzwerkkameras um snapshots auszulösen",
+"network camera device to trigger snapshots on events"
+],
+"IPWE": [
+"",
+""
+],
+"IT": [
+"unterstuetzt Intertechno Protocol Version 1 und Version 3 Geraete",
+"supports Intertechno protocol version 1 and version 3 devices"
+],
+"Itach_IR": [
+"",
+""
+],
+"Itach_IRDevice": [
+"",
+""
+],
+"Jabber": [
+"verbindet FHEM and Jabber Netz, kann Nachrichten senden und empfangen",
+"connect FHEM to the Jabber Network, send and receiving messages"
+],
+"JawboneUp": [
+"",
+""
+],
+"JeeLink": [
+"Anbindung von JeeLink/Arduino basierten RF Geräten",
+"connect JeeLink/Arduino based RF devices"
+],
+"JsonList2": [
+"zeigt Gerätedaten in JSON Format an",
+"show device data in JSON format"
+],
+"JSONMETER": [
+"liest OBIS Daten von Messgeräten",
+"reads OBIS data from measurement devices"
+],
+"JsonMod": [
+"JSON Quellen parsen und und verwenden",
+"provides a generic way to parse and display json source"
+],
+"KeyValueProtocol": [
+"Empfängt key-value-pairs von einem IO-Device wie z.B. JeeLink.",
+"A generic module to receive key-value-pairs from an IO-Device like JeeLink."
+],
+"Klafs": [
+"Klafs Saunasteuerung",
+"Klafs Sauna control"
+],
+"km200": [
+"Verbindet fhem mit Buderus KM300, KM200, KM100, KM50",
+"Connects fhem to Buderus KM300, KM200, KM100, KM50"
+],
+"KM271": [
+"Anbindung für Buderus Logamatic 2105/2107 Heizungssteuerung",
+"Interface for Buderus Logamatic 2105/2107 heating controller"
+],
+"KM273": [
+"Kommunicationsmodul fuer Buderus Logatherm Waermepumpe",
+"commumication modul for buderus logatherm wps heat pump"
+],
+"KNX": [
+"Geräte kommunizieren über IO-Gerät TUL/KNXTUL/KNXIO mit KNX-Bus",
+"Devices communicate via the IO-Device TUL/KNXTUL/KNXIO with KNX-bus"
+],
+"KNX_scan": [
+"gleicht den Status der KNX-Bus Geräte mit FHEM ab.",
+"scans KNX-Bus devices to syncronize the status of KNX-devices with FHEM."
+],
+"KNXIO": [
+"IO-Modul für KNX-devices. Unterstützt UDP, TCP & Socket Verbindungen",
+"IO-module for KNX-devices supporting UDP, TCP & socket connections"
+],
+"KNXTUL": [
+"Verbindet FHEM mit dem KNX-Bus (Basisger¨at)",
+"Connects FHEM to KNX-Bus (Base-device)"
+],
+"KODI": [
+"Steuern und überwachen von Kodi",
+"control and receive events from Kodi"
+],
+"KOPP_FC": [
+"steuert \"Kopp Free Control\" Devices via 868 Mhz CULs, CCD...",
+"controls \"Kopp Free Control\" Devices via 868 Mhz CUL, CCD..."
+],
+"KOSTALPIKO": [
+"Module for Kostal Piko Inverter",
+"Module for Kostal Piko Inverter"
+],
+"KS300": [
+"Anbindung der ELV KS300 Wetterstation",
+"module for the ELV KS300 weather station"
+],
+"LaCrosse": [
+"LaCrosse Temperature und Luftfeuchtigkeitssensoren",
+"LaCrosse Temperature and Humidity sensors"
+],
+"LaCrosseGateway": [
+"Das IODevice für das LaCrosseGateway",
+"The IODevice for the LaCrosseGateway"
+],
+"LaMetric2": [
+"Steuert LaMetric Time Geräte über die offizielle Schnittstelle",
+"Controls for LaMetric Time devices via API"
+],
+"Level": [
+"IO-Device für den Levelsender.",
+"IO-Device for the Levelsender."
+],
+"LGTV_IP12": [
+"steuert LG SmartTV's via LAN, welche zwischen 2012-2014 hergestellt wurden",
+"controls LG SmartTV's build between 2012-2014 via LAN connection"
+],
+"LGTV_WebOS": [
+"Steuert LG SmartTVs mit WebOS Betriebssystem",
+"Controls LG SmartTVs run with WebOS Operating System"
+],
+"LIGHTIFY": [
+"Modul für das Osram LIGHTFY Gateway",
+"module for the osram lightify gateway"
+],
+"LightScene": [
+"verwaltet Szenen aus mehreren FHEM Geräten",
+"create scenes from multiple fhem devices"
+],
+"LIRC": [
+"Anbindung der Linux Infrared (lirc) Servers",
+"connection to the Linux Infrared Server (lirc)"
+],
+"livetracking": [
+"Position tracking via OwnTracks, Life360 and Swarm",
+"Position tracking via OwnTracks, Life360 and Swarm"
+],
+"Log2Syslog": [
+"sendet FHEM Logs/Events an Syslog-Server / agiert als Syslog-Server",
+"forward FHEM system logs/events to a syslog server/act as a syslog server"
+],
+"logProxy": [
+"manipulation von mit SVG zu plottenden SVG Daten",
+"manipulate the date to be plotted in an SVG device"
+],
+"LuftdatenInfo": [
+"stellt Daten von Luftdaten.info bereit",
+"provides data from Luftdaten.info"
+],
+"LUXTRONIK2": [
+"Verbindet mit einer Luxtronik 2.0 Heizungssteuerung für Wärmepumpen.",
+"Connects with a Luxtronik 2.0 controller for heat pumps."
+],
+"M232": [
+"Anbindung eines ELV-M232-Moduls",
+"connection to ELV M232 module"
+],
+"M232Counter": [
+"digitaler Eingang eines ELV-M232-Moduls",
+"digital input of a ELV M232 module"
+],
+"M232Voltage": [
+"analoger Anschluss eines ELV-M232-Moduls",
+"analog input of ELV M232 module"
+],
+"mailcheck": [
+"überwacht eine Mailbox",
+"watches an mailbox"
+],
+"MAX": [
+"Steuerung eines MAX! Geräts",
+"controls an MAX! device"
+],
+"MAX_Temperature": [
+"MAX-Heizkörperthermostate setzen",
+"Set MAX-Heating Devices"
+],
+"MAXLAN": [
+"",
+""
+],
+"MaxScanner": [
+"",
+""
+],
+"MediaList": [
+"Erstellt eine Playlist aus lokaler Musik zur Übergabe an ein beliebiges Device",
+"creates an MediaList based on an local Mediashare for submission to any devices"
+],
+"MEDIAPORTAL": [
+"Verbindet sich über das Wifiremote-Plugin mit einer Mediaportal-Instanz.",
+"Connects to a running MediaPortal instance via the WifiRemote plugin."
+],
+"MemSaver": [
+"Gibt ungenutzte glibc-Speicherblöcke frei + Readings CPU/RAM-Auslastung",
+"Frees unused glibc memory blocks and monitors CPU and RAM usage"
+],
+"MieleAtHome": [
+"Modul zur Steuerung von Miele@home-Geräten mittels 3rd Party API",
+"Module to control Miele@home-devices via their 3rd party API"
+],
+"MilightBridge": [
+"Interface to a Milight Bridge connected to the network using a Wifi connection",
+"Interface to a Milight Bridge connected to the network using a Wifi connection"
+],
+"MilightDevice": [
+"This module represents a Milight LED Bulb or LED strip controller",
+"This module represents a Milight LED Bulb or LED strip controller"
+],
+"MiniSIP": [
+"erstellt einen SIP Endpunkt für SIP Nachrichten",
+"build SIP endpoint to receive and answer SIP requests"
+],
+"MOBILEALERTS": [
+"virtuelles device für MOBILEALERTSGW",
+"virtual device for MOBILEALERTSGW"
+],
+"MOBILEALERTSGW": [
+"IO device für deutsche MobileAlets",
+"IO device for german MobileAlerts"
+],
+"Modbus": [
+"Basismodul für Geräte mit Modbus-Interface",
+"base module for devices with Modbus Interface"
+],
+"ModbusAttr": [
+"Modul für Modbus (als Master, Slave, Relay oder zum Mitlesen)",
+"module for Modbus (as master, slave, relay, or for passive listening)"
+],
+"ModbusElsnerWS": [
+"ModbusElsnerWS Elsner Wetterstation P03/3-Modbus RS485 Auswertemodul",
+"ModbusElsnerWS Elsner Weather Station P03/3-Modbus RS485 evaluation modul"
+],
+"ModbusSET": [
+"Modul für SET Wärmepumpen und andere mit iChill IC121",
+"Module for heat pumps from SET or others using iChill IC121"
+],
+"ModbusTrovis5576": [
+"Modul für Heizungssteuerungen vom Typ Samson Trovis 5576.",
+"Module to work with Heatung Control System Samson Trovis 5576"
+],
+"monitoring": [
+"überwacht Geräte auf Events und speichert diese in zwei Listen",
+"monitors devices towards events and stores them in two lists"
+],
+"MPD": [
+"steuert den MPD oder Mopidy Musik Server",
+"controls MPD or Mopidy music server"
+],
+"MQTT": [
+"connects fhem to MQTT",
+"connects fhem to MQTT"
+],
+"MQTT2_CLIENT": [
+"Verbindung zu einem externen MQTT Server",
+"Connection to an external MQTT server"
+],
+"MQTT2_DEVICE": [
+"über den MQTT2_SERVER oder MQTT2_CLIENT kommunizierende Geräte",
+"devices communicating via the MQTT2_SERVER or MQTT2_CLIENT"
+],
+"MQTT2_SERVER": [
+"Standalone MQTT message broker",
+"Standalone MQTT message broker"
+],
+"MQTT_DEVICE": [
+"MQTT_DEVICE acts as a fhem-device that is mapped to mqtt-topics",
+"MQTT_DEVICE acts as a fhem-device that is mapped to mqtt-topics"
+],
+"MQTT_GENERIC_BRIDGE": [
+"MQTT_GENERIC_BRIDGE acts as a bridge for any fhem-devices and mqtt-topics",
+"MQTT_GENERIC_BRIDGE acts as a bridge for any fhem-devices and mqtt-topics"
+],
+"MSG": [
+"dynamisches Routing für Nachrichten an FHEM Geräte und Module",
+"dynamic routing of messages to FHEM devices and modules"
+],
+"msgConfig": [
+"globale Einstellungen und Tools für das FHEM Kommando msg",
+"global settings and tools for FHEM command msg"
+],
+"msgDialog": [
+"Dialoge für Sofortnachrichten",
+"dialogs for instant messaging"
+],
+"MSGFile": [
+"write text to a file on the filesystem",
+"write text to a file on the filesystem"
+],
+"MSGMail": [
+"sends mail through a SMTP server, optionally with SSL encryption",
+"sends mail through a SMTP server, optionally with SSL encryption"
+],
+"MYSENSORS": [
+"integriert ein MYSENSORS Gateway",
+"includes a MYSENSORS gateway"
+],
+"MYSENSORS_DEVICE": [
+"integriert MYSENSOR Sensoren",
+"includes MYSENSOR clients"
+],
+"N4HBUS": [
+"Konnektor zum net4home Bus über IP",
+"Connector to net4home bus via IP"
+],
+"N4HMODULE": [
+"Modul zum emulieren von net4home Aktoren und Sensoren ueber N4HBUS",
+"Module to emulate net4home Actors and Sensors via N4HBUS"
+],
+"Nello": [
+"Steuerung der Gegensprechanlage mit nello one",
+"control your intercom with nello one"
+],
+"netatmo": [
+"Netatmo weather stations, thermostats and cameras connected via the official API",
+"Netatmo weather stations, thermostats and cameras connected via the official API"
+],
+"NetIO230B": [
+"",
+""
+],
+"Netzer": [
+"steuern/lesen der GPIO Pins eines Netzer",
+"controls/reads GPIO pins on an Netzer"
+],
+"NetzerI2C": [
+"Zugriff auf das I2C-Interface einer Netzer",
+"accesses I2C interface on an Netzer"
+],
+"Netzfrequenz": [
+"zeigt die aktuelle Netzfrequenz an",
+"shows the actual frenquency of the german power grid"
+],
+"Neuron": [
+"Modul fü Geräte auf denen EVOK läuft z.B. UniPi Neuron.",
+"Module for EVOK driven devices like UniPi Neuron"
+],
+"NeuronPin": [
+"Logisches Modul fü Subdevices von Geräten auf denen EVOK läuft.",
+"Logical Module for subdevices of EVOK driven devices."
+],
+"NEUTRINO": [
+"Steuerung von NEUTRINO basierte Receiver über das Netzwerk",
+"control for NEUTRINO based receivers via network connection"
+],
+"Nextion": [
+"interagiert mit Nextion Touchscreens",
+"interact with Nextion touch displays"
+],
+"Nmap": [
+"Auswertung eines Nmap Netzwerkscans",
+"Interpret of an Nmap network scans"
+],
+"notice": [
+"Systemnachrichten anzeigen und bestätigen",
+"read and confirm system messages"
+],
+"notify": [
+"führt bei Events Anweisungen aus",
+"execute a command upon receiving an event"
+],
+"NotifyAndroidTV": [
+"Notifications for Android TV/Fire TV Modul",
+"Notifications for Android TV/Fire TV module"
+],
+"npmjs": [
+"Modul zur Bedienung der Node.js Paket Installation und Updates",
+"Module to control Node.js package installation and update"
+],
+"NUKIBridge": [
+"Modul zur Steuerung des Nuki Smartlock über die Nuki Bridge.",
+"Modul to control the Nuki Smartlock's over the Nuki Bridge."
+],
+"NUKIDevice": [
+"Modul zur Steuerung des Nuki Smartlocks.",
+"Modul to control the Nuki Smartlock's"
+],
+"NUT": [
+"commumication modul for network ups tools (NUT)",
+"commumication modul for network ups tools (NUT)"
+],
+"OBIS": [
+"Wertet Smartmeter aus, welche ihre Daten im OBIS-Standard senden",
+"Collects data from Smartmeters that report in OBIS-Standard"
+],
+"OctoPrint": [
+"Steuerung von OctoPrint",
+"control for OctoPrint"
+],
+"OilFox": [
+"support for OilFox",
+"support for OilFox"
+],
+"ONKYO_AVR": [
+"Steuerung von ONKYO AV Receiver per Netzwerk oder seriell",
+"control for ONKYO AV receivers via network or serial connection"
+],
+"ONKYO_AVR_ZONE": [
+"ergänzendes Modul für ONKYO_AVR, um Zonen zu repräsentieren",
+"supplement module for ONKYO_AVR representing zones"
+],
+"OPENWEATHER": [
+"Extrahiert Wetterdaten über die \"openweather\"-Schnittstelle von www.wetter.com.",
+"Extracts weather data via the \"openweather\" API of www.wetter.com."
+],
+"OREGON": [
+"interpretiert Oregon Sensoren von einem Funkempfängern",
+"interprets Oregon sensors received by a rf receiver"
+],
+"OW2S0SMSGUARD": [
+"Modul für S0 Zähler und OneWire von SMSGuard ( www.sms-guard.org )",
+"Module for two S0 Counter and One Wire from SMSGuard ( www.sms-guard.org )"
+],
+"OWAD": [
+"to control 1-Wire A/D converters DS2450",
+"to control 1-Wire A/D converters DS2450"
+],
+"OWCOUNT": [
+"to commmunicate with 1-Wire Counter/RAM DS2423",
+"to commmunicate with 1-Wire Counter/RAM DS2423"
+],
+"OWDevice": [
+"steuert ein One-Wire- (1Wire-) Gerät",
+"controls a One-Wire (1Wire) device"
+],
+"OWID": [
+"to control 1-Wire devices having only a serial number",
+"to control 1-Wire devices having only a serial number"
+],
+"OWLCD": [
+"to commmunicate with the 1-Wire LCD hardware",
+"to commmunicate with the 1-Wire LCD hardware"
+],
+"OWMULTI": [
+"to control 1-Wire chip DS2438Z - Smart Battery Monitor",
+"to control 1-Wire chip DS2438Z - Smart Battery Monitor"
+],
+"OWServer": [
+"steuert eine Ausgabe eines One-Wire (1Wire) Servers",
+"controls a One-Wire (1Wire) server instance"
+],
+"OWSWITCH": [
+"to control 1-Wire adressable switches DS2413, DS206, DS2408",
+"to control 1-Wire adressable switches DS2413, DS206, DS2408"
+],
+"OWTHERM": [
+"to control 1-Wire temperature sensors DS1820, DS18S20, DS18B20, DS1822",
+"to control 1-Wire temperature sensors DS1820, DS18S20, DS18B20, DS1822"
+],
+"OWVAR": [
+"to control 1-Wire variable resistor DS2890",
+"to control 1-Wire variable resistor DS2890"
+],
+"OWX": [
+"zur Kommunikation mit 1-Wire Geräten",
+"to commmunicate with 1-Wire bus devices"
+],
+"OWX_ASYNC": [
+"",
+""
+],
+"OWX_CCC": [
+"zur Adressierung eines OWX Interface Device mit COC/CUNO",
+"to address an OWX interface device via COC/CUNO"
+],
+"OWX_FRM": [
+"zur Adressierung eines OWX Interface Device mit Arduino Firmata",
+"to address an OWX interface device via Arduino Firmata"
+],
+"OWX_SER": [
+"zur Adressierung eines OWX Interface Device via USB/Serial Interface",
+"to address an OWX interface device via USB/Serial Interface"
+],
+"OWX_TCP": [
+"zur Adressierung eines OWX Interface Device mit TCP/IP",
+"to address an OWX interface device via TCP/IP"
+],
+"panStamp": [
+"Anbindung von panStamp basierten SWAP Netwerken",
+"interface to a panStamp based SWAP network"
+],
+"PCA301": [
+"PCA301 Geräte",
+"PCA301 devices"
+],
+"PET": [
+"spezielles virtuelles Device, welches ein Haustier zu Hause repräsentiert",
+"special virtual device to represent a pet in your home"
+],
+"PHC": [
+"hört den PHC-Bus ab, erzeugt Events / Readings und simuliert EMDs",
+"retrieves events / readings from PHC bus and simulates input modules"
+],
+"PHILIPS_AUDIO": [
+"steuert einen Philips Streamium Netzwerkplayer im lokalen Netzwerk",
+"controls a Philips Streamium Network Player in a local network"
+],
+"PHTV": [
+"Steuerung von Philips TV Geräten und Ambilight über das Netzwerk",
+"control for Philips TV devices and their Ambilight via network connection"
+],
+"PID20": [
+"erzeugt ein PID device aus beliebigem Sensor und Aktor",
+"create a PID device based on any combination of sensor and actor"
+],
+"PIFACE": [
+"Raspberry PiFace Digital Schnittstellenerweiterung",
+"Raspberry PiFace Digital Controler"
+],
+"pilight": [
+"",
+""
+],
+"pilight_contact": [
+"pilight Kontaktsensoren",
+"pilight contact sensors"
+],
+"pilight_ctrl": [
+"Basismodul zur Kommunikation mit pilight",
+"base module to comunicate with pilight"
+],
+"pilight_dimmer": [
+"",
+""
+],
+"pilight_raw": [
+"Send pilight Raw-Codes",
+"Sending pilight raw codes"
+],
+"pilight_smoke": [
+"",
+""
+],
+"pilight_switch": [
+"",
+""
+],
+"pilight_temp": [
+"",
+""
+],
+"ping": [
+"",
+""
+],
+"PIONEERAVR": [
+"Steuerung von PIONEER AV-Receivern über Netzwerk oder seriell",
+"control for PIONEER AV receivers via network or serial connection"
+],
+"PIONEERAVRZONE": [
+"Steuerung der Zonen eines PIONEER AV-Receivers über Netzwerk oder seriell",
+"control of zones on PIONEER AV receivers via network or serial connection"
+],
+"PiXtendV2": [
+"Ermöglicht den Zugriff auf den PiXtendV2 (SPS)",
+"Allows to access the PiXtendV2 (PLC)."
+],
+"plex": [
+"Steuern und überwachen von PLEX Playern",
+"control and receive events from PLEX players"
+],
+"Plugwise": [
+"Modul für das Plugwise-System",
+"Module for controling Plugwise-Devices"
+],
+"POKEYS": [
+"",
+""
+],
+"PostMe": [
+"zur Definition eines Systems von Klebezetteln ähnlich des Post-Its™",
+"to set up a system of sticky notes, similar to Post-Its™"
+],
+"powerMap": [
+"leitet Leistung ab und berechnet Energie (als Readings)",
+"maps power and calculates energy (as Readings)"
+],
+"PrecipitationSensor": [
+"Radar PrecipitationSensor",
+"Radar PrecipitationSensor"
+],
+"PRESENCE": [
+"stellt eine Anwesenheitserkennung zur Verfügung",
+"provides presence detection checks"
+],
+"PRESENCE2": [
+"stellt eine Anwesenheitserkennung zur Verfügung",
+"provides PRESENCE2 detection checks"
+],
+"PROPLANTA": [
+"Extrahiert Wetterdaten von www.proplanta.de",
+"extracts weather data from www.proplanta.de"
+],
+"Pushbullet": [
+"",
+""
+],
+"PushNotifier": [
+"",
+""
+],
+"Pushover": [
+"Push Funktion für Textnachrichten über die Pushover Smartphone App",
+"Text message push functionality using the Pushover smartphone app"
+],
+"Pushsafer": [
+"verschickt Texnachrichten zur Benachrichtigung via Pushsafer",
+"sents text message notifications via pushsafer.com"
+],
+"PW_Circle": [
+"Untermodul zu 45_Plugwise",
+"Submodule for 45_Plugwise"
+],
+"PW_Scan": [
+"Untermodul zu 45_Plugwise",
+"Submodule for 45_Plugwise"
+],
+"PW_Sense": [
+"Untermodul zu 45_Plugwise",
+"Submodule for 45_Plugwise"
+],
+"PW_Switch": [
+"Untermodul zu 45_Plugwise",
+"Submodule for 45_Plugwise"
+],
+"PWM": [
+"Device for room temperature control using PWM. See also 93_PWM.pm",
+"Device for room temperature control using PWM. See also 93_PWM.pm"
+],
+"PWMR": [
+"Device for room temperature control using PWM. See also 94_PWM.pm",
+"Device for room temperature control using PWM. See also 94_PWM.pm"
+],
+"PylonLowVoltage": [
+"Integration von Pylontech Niederspannungsbatterien über RS485-Ethernet-Gateway",
+"Integration of Pylontech low voltage batteries via RS485 ethernet gateway"
+],
+"rain": [
+"",
+""
+],
+"RandomTimer": [
+"bildet die Zufallsfunktion einer Zeitschaltuhr nach",
+"imitates the random switch functionality of a timer clock (FS20 ZSU)"
+],
+"readingsChange": [
+"Reading-Werte modifizieren bei Änderung",
+"modify reading value upon change"
+],
+"readingsGroup": [
+"Stellt eine formatierte Darstellung aus Readings von Geräte bereit",
+"display a formated collection of readings from devices"
+],
+"readingsHistory": [
+"Anzeige der Historie von Readings eines oder mehrerer Geräte",
+"display a history of readings from on or more devices"
+],
+"readingsProxy": [
+"Readings anderer Geräte als Readings eines neuen Geräts",
+"make readings of other devices available as readings of a new device"
+],
+"readingsWatcher": [
+"zyklische Überwachung von Readings auf Aktualisierung",
+"cyclical watching of readings updates"
+],
+"remotecontrol": [
+"zeigt eine Fernbedienung in FHEMWEB um Events zu generieren",
+"display remotecontrol buttons in FHEMWEB to generate events"
+],
+"RESIDENTS": [
+"combines ROOMMATE, GUEST and PET devices to a residential community",
+"combines ROOMMATE, GUEST and PET devices to a residential community"
+],
+"restore": [
+"durch das update Befehl geänderte Programmdateien wiederherstellen",
+"restore program files modified by the update command"
+],
+"Revolt": [
+"Energieverbrauch von Revolt NC-5462 über 433MHz empfangen",
+"Receive power, energy, voltage etc. from Revolt NC-5462 433MHz devices"
+],
+"RFXCOM": [
+"",
+""
+],
+"RFXMETER": [
+"",
+""
+],
+"RFXX10REC": [
+"",
+""
+],
+"RHASSPY": [
+"Steuerung von FHEM mittels Rhasspy Sprach-Assistent",
+"Control FHEM with Rhasspy voice assistant"
+],
+"Robonect": [
+"Kommuniziert mit dem HW-Modul Robonect",
+"Communicates to HW-module robonect"
+],
+"ROLLO": [
+"Rollladen die nur open/close/stop unterstützen päzise steuern",
+"Precisely control shutters/blinds which support only open/close/stop"
+],
+"ROOMMATE": [
+"spezielles virtuelles Device, welches einen Mitbewohner repräsentiert",
+"special virtual device to represent a resident of your home"
+],
+"RPI_1Wire": [
+"Interface für verschiedene 1-Wire Geräte",
+"Interface for various 1-Wire devices"
+],
+"RPI_GPIO": [
+"steuern/lesen von GPIO Pins über sysfs auf Linux Systemen",
+"controls/reads GPIO pins accessible via sysfs on linux"
+],
+"RPII2C": [
+"Zugriff auf das I2C-Interface über sysfs auf Linux Systemen",
+"accesses I2C interface via sysfs on linux"
+],
+"RSS": [
+"Stellt frei konfigurierbaren RSS-Feed und HTML-Seite bereit.",
+"Provides a freely configurable RSS feed and HTML page."
+],
+"S7": [
+"Schnittstelle zu einer Siemens S7 / S5",
+"basic interface to a SIEMENS S7 / S5"
+],
+"S7_ARead": [
+"logisches Device für einen analogen Nur Lese Datenpunkt von einer S5 / S7",
+"logical device for a analog reading from a S7/S5"
+],
+"S7_AWrite": [
+"logisches Device für einen analogen Lese/Schreib Datenpunkt zu einer S5 / S7",
+"logical device for a analog writing to a S7/S5"
+],
+"S7_Client": [
+"abstract interface layer S7 / S5",
+"abstract interface layer S7 / S5"
+],
+"S7_DRead": [
+"logisches Device für einen binären Nur Lese Datenpunkt von einer S5 / S7",
+"logical device for a digital reading from a S7/S5"
+],
+"S7_DWrite": [
+"logisches Device für einen binären Lese/Schreib Datenpunkt zu einer S5 / S7",
+"logical device for a digital writing to a S7/S5"
+],
+"S7_S5Client": [
+"low level interface to S5",
+"low level interface to S5"
+],
+"S7_S7Client": [
+"low level interface to S7",
+"low level interface to S7"
+],
+"SamsungAV": [
+"device to communicate with Samsung AV devices",
+"device to communicate with Samsung AV devices"
+],
+"Schellenberg": [
+"Schellenberg USB Funk-Stick Empfänger",
+"Schellenberg USB RF-Dongle Receiver"
+],
+"SchellenbergHandle": [
+"Schellenberg Funk-Sicherheits-Alarmgriff",
+"Schellenberg RF Alarm Door Handle"
+],
+"SCIVT": [
+"",
+""
+],
+"SD_BELL": [
+"Modul für Funk-Klingeln",
+"module for wireless bells"
+],
+"SD_GT": [
+"Verarbeitung der Nachrichten von Fernbedienungen",
+"Processing of messages from remote controls"
+],
+"SD_Rojaflex": [
+"Anbindung von Rojaflex Geräten",
+"devices communicating using the Rojaflex protocol"
+],
+"SD_RSL": [
+"Anbindung von Conrad RSL Geräten",
+"devices communicating using the Conrad RSL protocol"
+],
+"SD_UT": [
+"Universalmodul für einige SIGNALduino Devices",
+"module for some SIGNALduino devices"
+],
+"SD_WS": [
+"Unterstützt verschiedene Funk Wetterstationen",
+"Supports various weather stations"
+],
+"SD_WS07": [
+"Unterstützt Wettersensoren mit Protokol 7 vom SIGNALduino",
+"Supports weather sensors protocol 7 from SIGNALduino"
+],
+"SD_WS09": [
+"Unterstuetzt Wettersensoren (WH1080/3080/CTW-600) / Protokol 9 vom SIGNALduino",
+"Supports weather sensors (WH1080/3080/CTW-600) protocl 9 from SIGNALduino"
+],
+"SD_WS_Maverick": [
+"Unterstützt Maverick Temperatursensoren mit Protokol 47 vom SIGNALduino",
+"Supports maverick temperature sensors protocl 47 from SIGNALduino"
+],
+"search": [
+"Durchsucht die FHEM Instanz",
+"Search through this FHEM instance"
+],
+"sequence": [
+"generiert Event nach Empfang einer definierten Event-Sequenz",
+"generate an event upon reception of a defined sequence of events"
+],
+"serviced": [
+"lokale/entfernte Dienste Verwaltung",
+"local/remote services management"
+],
+"ShareMaster": [
+"Anzeige der Kursdaten von Wertpapieren in einem Depot",
+"Display of share values in a depot"
+],
+"Shares": [
+"Beschaffung und Listing der Kursdaten von Wertpapieren",
+"Acquisition and listing of share values"
+],
+"SHC": [
+"Unterstützung der Basisstation von smarthomatic (www.smarthomatic.org)",
+"support the basestation of smarthomatic (www.smarthomatic.org)"
+],
+"SHCdev": [
+"Unterstützung verschiedener smarthomatic-Geräte (www.smarthomatic.org)",
+"support of several smarthomatic devices (www.smarthomatic.org)"
+],
+"Shelly": [
+"Gerätemodul für Shelly-Geräte",
+"to communicate with a Shelly switch/roller actuator"
+],
+"ShellyMonitor": [
+"Wertet CoIoT-Pakete von Shelly-Geräten aus und aktualisiert die Readings",
+"Listens to CoIoT-Messages sent by Shellys and updates readings"
+],
+"Signalbot": [
+"Integration des Signal Messenger ueber signal_cli im dbus daemon modus",
+"Integration of Signal Messenger via signal_cli running as dbus daemon"
+],
+"SIGNALduino": [
+"Unterstuetzt den gleichnamigen Low-Cost Empfaenger fuer digitale Signale",
+"supports the same low-cost receiver for digital signals"
+],
+"SIGNALduino_un": [
+"Unterstützungsmodul für SIGNALduino",
+"Helper module for SIGNALduino"
+],
+"SingleFileLog": [
+"schreibt einzelne Events in separate Dateien via templates",
+"write single events to a separate file each, using templates"
+],
+"SIP": [
+"SIP Gerät",
+"SIP device"
+],
+"siri": [
+"Modul zur Konfiguration der FHEM/Siri Integration",
+"Module to control the FHEM/Siri integration"
+],
+"SIS_PMS": [
+"",
+""
+],
+"SISPM": [
+"Control the Silver Shield Power Manager over sispmctl",
+"Control the Silver Shield Power Manager over sispmctl"
+],
+"SMAEM": [
+"Integration von SMA Energy Meter",
+"Integration of SMA Energy Meters"
+],
+"SMAEVCharger": [
+"Integration von SMA Wallboxen über Speedwire (=Ethernet) Interface",
+"Integration of SMA EVChargers over it's Speedwire (=Ethernet) Interface"
+],
+"SMAInverter": [
+"Integration von SMA Wechselrichtern über Speedwire (=Ethernet) Interface",
+"Integration of SMA Inverters over it's Speedwire (=Ethernet) Interface"
+],
+"SmartMeterP1": [
+"Read data from your Electricity and Gas smart meter",
+"Read data from your Electricity and Gas smart meter"
+],
+"SMARTMON": [
+"liefert einige Statistiken ueber S.M.A.R.T. kompatible Geräte",
+"provides some statistics about the S.M.A.R.T. capable drive"
+],
+"SmartPi": [
+"Liest die Daten vom Smart Pi Aufsteckmodul aus",
+"Support read data from Smart Pi expansion module"
+],
+"SMASTP": [
+"",
+""
+],
+"SML": [
+"",
+""
+],
+"Snapcast": [
+"Steuert und überwacht Snapcast Server und Clients",
+"control and monitor Snapcast Servers and Clients"
+],
+"SoftliqCloud": [
+"Daten aus der Softliq Cloud (Grünbeck) auslesen",
+"Retrieve data from Softliq Cloud (Grünbeck)"
+],
+"SolarEdgeAPI": [
+"Retrieves data from a SolarEdge PV system via the SolarEdge Monitoring API",
+"Retrieves data from a SolarEdge PV system via the SolarEdge Monitoring API"
+],
+"SolarForecast": [
+"Visualisierung von solaren Vorhersagen für PV Anlagen und Verbrauchersteuerung",
+"Visualization of solar predictions for PV systems and Consumer control"
+],
+"SOMFY": [
+"für Geräte, die das SOMFY RTS protocol unterstützen - Rolläden",
+"supporting devices using the SOMFY RTS protocol - window shades"
+],
+"SONOS": [
+"Modul für die Kommunikation mit einem Sonos-System mittels UPnP",
+"Module to commmunicate with a Sonos-System via UPnP"
+],
+"SONOSPLAYER": [
+"Modul für die Steuerung von Sonos Zoneplayern",
+"Module to work with Sonos-Zoneplayers"
+],
+"speedtest": [
+"Internet Speedtest überwachung",
+"internet speedtest data"
+],
+"Spotify": [
+"Steuerung von Spotify (Connect)",
+"control your Spotify (Connect) playback"
+],
+"SSCal": [
+"Modul zur Integration von Synology Calendar",
+"Module to integrate Synology Calendar"
+],
+"SSCam": [
+"Kamera-Modul für die Steuerung der Synology Surveillance Station",
+"Camera module to control the Synology Surveillance Station"
+],
+"SSCamSTRM": [
+"Erstellung eines Streaming-Device durch das SSCam-Modul",
+"Definition of a streaming device by the SSCam module"
+],
+"SSChatBot": [
+"Modul zur Integration von Synology Chat in FHEM",
+"module to integrate Synology Chat into FHEM"
+],
+"SSFile": [
+"Modul zur Integration der Synology File Station",
+"Module to integrate Synology File Station"
+],
+"STACKABLE": [
+"Modul fuer gestapelte IO Geräte wie das Busware SCC",
+"Module for stacked IO devices like the Busware SCC"
+],
+"STACKABLE_CC": [
+"Busware Stackabble CC (SCC) basis Modul",
+"Busware Stackable CC (SCC) base module"
+],
+"statistics": [
+"Berechnet statistische Werte und fügt sie dem Gerät hinzu.",
+"Calculates statistical values and adds them to the devices."
+],
+"structure": [
+"mehrere Geräte zu einem zusammenfassen",
+"organize/structure multiple devices"
+],
+"STV": [
+"device to communicate with an Samsung Television",
+"device to communicate with an Samsung Television"
+],
+"SUNRISE_EL": [
+"perl Funktionen für die Sonnenstandsberechnung",
+"perl functions to compute the sun position"
+],
+"SVDRP": [
+"Steuerung von VDR mittels SVDRP über (W)Lan",
+"control VDR by SVDRP via (W)Lan"
+],
+"SVG": [
+"malt ein SVG-Plot aus FileLog oder DbLog Daten",
+"draw an SVG-Plot based on FileLog or DbLog data"
+],
+"SWAP": [
+"generisches Modul für SWAP Geräte",
+"generic module for SWAP devices"
+],
+"SWAP_0000002200000003": [
+"spezialisiertes Modul für SWAP basierte RGB(W) LED Driver",
+"specialized module for SWAP based rgb(w) led drivers"
+],
+"SWAP_0000002200000008": [
+"",
+""
+],
+"SYSMON": [
+"liefert einige Statistiken ueber das Host-System",
+"provides some statistics about the system"
+],
+"SYSSTAT": [
+"Systemstatistiken für lokale und entfernte Linux (und Windows) Rechner",
+"system statistics for local and remote linux (and windows) systems"
+],
+"systemd_watchdog": [
+"Sendet periodisch eine keep-alive-Nachricht an systemd.",
+"Sends periodically keep-alive message to the systemd."
+],
+"TA_CMI_JSON": [
+"Werte vom CMI der Firma Technische Alternative auslesen.",
+"Reads values from the Technische Alternative CMI device"
+],
+"tahoma": [
+"Kommunicationsmodul füer io-homecontrol® Gateway TaHoma®",
+"commumication modul for io-homecontrol® gateway TaHoma®"
+],
+"Talk2Fhem": [
+"Ein auf RegExp basierendes Sprachsteuerung Modul",
+"A RegExp based language control module"
+],
+"TBot_List": [
+"Dialoge über TelegramBot für PostMe-Listen",
+"Dialogs for PostMe lists in TelegramBot"
+],
+"TCM": [
+"EnOcean Serial Protocol Interface (ESP2/ESP3)",
+"EnOcean Serial Protocol Inferface (ESP2/ESP3)"
+],
+"TechemHKV": [
+"Anbindung von Techem Heizkostenverteilern.",
+"read techem data meter for heating device."
+],
+"TechemWZ": [
+"Das modul empfängt Daten von Techem Volumenzählern.",
+"This module reads the transmission of techem volume data meter."
+],
+"TEK603": [
+"devices communicating with TEK603",
+"devices communicating with TEK603"
+],
+"TelegramBot": [
+"senden und empfangen von Nachrichten durch telegram IM",
+"send and receive of messages through telegram instant messaging"
+],
+"TellStick": [
+"",
+""
+],
+"telnet": [
+"FHEM telnet Server",
+"telnet server for FHEM"
+],
+"template": [
+"verwendet ein Template für wiederkehrende Konfigurationen und Kommandos.",
+"use a template for repetitive configurations and commands."
+],
+"TeslaPowerwall2AC": [
+"Modul to retrieves data from a Tesla Powerwall 2AC",
+"Modul to retrieves data from a Tesla Powerwall 2AC"
+],
+"Text2Speech": [
+"Modul, das Text in Sprache umwandelt und das Ergebnis \\",
+"A module that converts text to speech and also plays \\"
+],
+"THINKINGCLEANER": [
+"Steuerung von Roomba Staubsauger Robotern mit ThinkingCleaner add-on",
+"control for Roomba cleaning robots using ThinkingCleaner add-on"
+],
+"THRESHOLD": [
+"Simulation eines Zweipunktreglers",
+"simulation of a thermostat or humidistat"
+],
+"THZ": [
+"Kommuniziert mittels RS232 oder ser2net mit einer Tecalor/SE Wärmepumpe",
+"Monitors and controls Tecalor/StiebelEltron heatpumps via RS232 or ser2net"
+],
+"Tide": [
+"Lädt die Gezeiten-Daten vom BSH",
+"Downloads the tide data from BSH"
+],
+"Timer": [
+"Programmierbare Zeitschaltuhr",
+"Programmable timer"
+],
+"todoist": [
+"Taskverwaltung einer todoist Taskliste über die todoist API",
+"uses todoist API to add, read, complete and delete tasks in a todoist tasklist"
+],
+"TPLinkHS110": [
+"Support für die TPLink HS100/110 WLAN Steckdosen",
+"Support for TPLink HS100/100 wifi controlled power outlet"
+],
+"tradfri": [
+"Modul zur Konfiguration der FHEM/tradfri Integration",
+"Module to control the FHEM/tradfri integration"
+],
+"TRAFFIC": [
+"stellt Verkehrsdaten mittels Google Distance API bereit",
+"provide traffic details with Google Distance API"
+],
+"TrashCal": [
+"holt auf einer Webseite bereitgestellte Abfalltermine ab",
+"fetches shared dates at an public webpage of waste disposal"
+],
+"TRX": [
+"Anbindung von RFXtrx433 USB Transceiver",
+"connection to RFXtrx433 USB RF transmitters"
+],
+"TRX_ELSE": [
+"unbekannte Nachrichten von TRX",
+"unhandled messages from TRX"
+],
+"TRX_LIGHT": [
+"Sendet und empfängt Nachrichten von Schaltaktoren via TRX (RFXCOM)",
+"Sends and receive messages of lighting devices via TRX (RFXCOM)"
+],
+"TRX_SECURITY": [
+"interpretiert Nachrichten von Sicherheitssensoren des TRX",
+"interprets messages of security sensors received by TRX"
+],
+"TRX_WEATHER": [
+"interpretiert Nachrichten von Wettersensoren des TRX",
+"interprets messages of weather sensors received by TRX"
+],
+"TUL": [
+"Verbindet FHEM mit dem KNX-Bus (Basisger¨at)",
+"Connects FHEM to KNX-Bus (Base-device)"
+],
+"Twilight": [
+"liefert Dämmerungs Sonnen basierte Events. Alternative: Astro",
+"generate twilight & sun related events; check alternative Astro."
+],
+"UbiquitiMP": [
+"steuert Ubiquiti mPower 1-6 Port WLAN Schaltsteckdosen",
+"controls Ubiquiti mPower 1 to 6 port WLAN switches"
+],
+"UbiquitiOut": [
+"",
+""
+],
+"UBUS_CALL": [
+"Sendet Anfragen mittels einer JSON-RPC Schnittstelle.",
+"Performs calls via the JSON-RPC interface."
+],
+"UBUS_CLIENT": [
+"Erlaubt den Zugriff auf die uBus JSON-RPC Schnittstelle.",
+"Provides access to the uBus JSON-RPC interface."
+],
+"Unifi": [
+"Auswertung / Steuerung eines Ubiquiti Networks UniFi-Controller",
+"Interpret / control of Ubiquiti Networks UniFi-controller"
+],
+"UnifiClient": [
+"Zeigt Infos zu einem UnifiClient an und steuert diesen.",
+"Show info and control a UnifiClient (Unifi-Device required)."
+],
+"UnifiProtect": [
+"Modul zur Integration von FHEM mit UnifiProtect",
+"Module to integrate FHEM with UnifiProtect"
+],
+"UnifiSwitch": [
+"Zeigt Infos zum UnifiSwitch (USW) an und steuert diesen.",
+"Show info and control UnifiSwitch (USW) (Unifi-Device required)"
+],
+"UnifiVideo": [
+"Modul zur Integration von FHEM mit UnifiVideo",
+"Module to integrate FHEM with UnifiVideo"
+],
+"UNIRoll": [
+"Steuert UNIRoll-Gurtwickler mit Fernbedienungs-Modul",
+"controls UNIRoll devices with wireless extension"
+],
+"update": [
+"FHEM Programmdateien aktualisieren",
+"update FHEM program files from the central repository"
+],
+"uptime": [
+"zeigt FHEM Laufzeit an",
+"show FHEM uptime"
+],
+"USBWX": [
+"",
+""
+],
+"USF1000": [
+"USF1000S Ultraschall-Füllstandsmesser angebunden über FHZ",
+"USF1000S ultrasonic level transmitter communicating over FHZ"
+],
+"Utils": [
+"FHEM Hilfsfunktionen",
+"FHEM utility functions"
+],
+"UWZ": [
+"extrahiert Unwetterwarnungen von unwetterzentrale.de",
+"extracts thunderstorm warnings from unwetterzentrale.de"
+],
+"Vallox": [
+"Liest und schreibt über RS485 aus und in einen Bus einer Vallox Belüftungsanlage",
+"Reads and writes parameters via RS485 from and to a Vallox ventilation bus."
+],
+"VBUSDEV": [
+"verbindet sich mit einem VBUSIF Dev und holt Daten von einem spez. Modell",
+"connects to the VBUSIF Dev and fetches data from specific model"
+],
+"VBUSIF": [
+"verbindet sich mit einem RESOL VBUS LAN oder Seriell Adapter",
+"connects to the RESOL VBUS LAN or Serial Port adapter"
+],
+"VCLIENT": [
+"kontrolliert Viessmann Heizungen ueber den Daemon vcontrold",
+"controls Viessmann devices via daemon vcontrold"
+],
+"VCONTROL": [
+"",
+""
+],
+"Verkehrsinfo": [
+"Verkehrsinformationen von verschiedenen Quellen auslesen.",
+"read trafficinformation from various sources"
+],
+"version": [
+"zeigt die Version von FHEM und allen geladenen Modulen an",
+"shows the version of FHEM and all loaded modules."
+],
+"VIERA": [
+"Steuerung von Panasonic TV über Netzwerk",
+"VIERA control Panasonic TV via network"
+],
+"vitoconnect": [
+"Unterstützung für die Viessmann API",
+"support for Viessmann API"
+],
+"VolumeLink": [
+"Verbindet die Lautstaerke eines physischen Geraets mit einem Fhem Geraet.",
+"Bind volume of a physical device to a fhem device."
+],
+"watchdog": [
+"führt Befehl aus, falls innerhalb des Timeouts kein Event empfangen wurde",
+"execute a command, if no event is received within timeout"
+],
+"Watches": [
+"Uhrenanzeige in verschiedenen Varianten",
+"Clock display in different variants"
+],
+"WaterCalculator": [
+"Berechnet den Wasserverbrauch und verbundene Kosten",
+"Calculates the water consumption and costs"
+],
+"Weather": [
+"stellt Wetterbericht und -vorhersage bereit",
+"provides current weather condition and forecast"
+],
+"WebAuth": [
+"authentifiziert FHEMWEB Anfragen anhand von HTTP Headern",
+"authenticate FHEMWEB requests based on HTTP headers"
+],
+"weblink": [
+"HTTP Link fuer das FHEMWEB Frontend",
+"define a HTTP link for the FHEMWEB frontend"
+],
+"WeekdayTimer": [
+"sendet Parameter an Devices zu einer Liste mit festen Zeiten",
+"sends parameter to devices at defined times"
+],
+"weekprofile": [
+"Verwaltung von Wochenprofilen",
+"administration of weekprofiles"
+],
+"WifiLight": [
+"steuert eine große Anzahl unterschiedlicher LED Typen",
+"controls a large number of different LED types"
+],
+"WINCONNECT": [
+"Steuerung von Windows basierte Systemen über das Netzwerk",
+"control for Windows based systems via network connection"
+],
+"withings": [
+"Withings health data for users and devices",
+"Withings health data for users and devices"
+],
+"WMBUS": [
+"Empfang von Wireless M-Bus Nachrichten z. B. von Stromzählern",
+"Reception of Wireless M-Bus messages from e.g. electicity meters"
+],
+"WOL": [
+"Einschalten oder Aufwecken eines Computers durch Netzwerknachricht",
+"turn on or wake up a computer by sending it a network message"
+],
+"WS2000": [
+"",
+""
+],
+"WS300": [
+"",
+""
+],
+"WS3600": [
+"Wetterstation, die mittels externem Programm ausgelesen wird",
+"weatherstation queried by external program"
+],
+"WS980": [
+"Modul zum Abfragen von Wetterdaten aus WS980WiFi-Wetterstationen",
+"Module to request weather data form WS980WiFi weather stations"
+],
+"Wunderground": [
+"Ruft Wetterdaten und Vorhersage von Weather Underground ab",
+"Get weather data and forecast from Weather Underground"
+],
+"WUup": [
+"sendet Wetterdaten zu Weather Underground",
+"sends weather data to Weather Underground"
+],
+"WWO": [
+"",
+""
+],
+"X10": [
+"Anbindung von X10-Geräten",
+"devices communicating via the X10 protocol"
+],
+"XiaomiBTLESens": [
+"Modul um Daten vom Xiaomi BTLE Sensoren aus zu lesen",
+"Modul to retrieves data from a Xiaomi BTLE Sensors"
+],
+"XiaomiDevice": [
+"Connect to Xiaomi Smart home devices with WiFi control",
+"Connect to Xiaomi Smart home devices with WiFi control"
+],
+"XmlList": [
+"zeigt Gerätedaten in XML Format an",
+"show device data in XML format"
+],
+"xs1Bridge": [
+"Anbindung des Gerätes xs1 der Firma EZControl",
+"Connection of the device xs1 from EZControl"
+],
+"xs1Dev": [
+"Steuerung des Geräte welche im xs1 definiert sind",
+"Control of the devices which defined in xs1"
+],
+"YAAHM": [
+"Verwaltung von Profilen für tägliche, wöchentliche und monatliche Abläufe",
+"admimistration of profiles for daily, weekly and monthly processes"
+],
+"YAF": [
+"YAF ist eine interaktive alternaitve zum floorplan Modul.",
+"YAF provides an interactive alternative to the floorplan module"
+],
+"YAFWebserver": [
+"",
+""
+],
+"YAMAHA_AVR": [
+"steuert Yamaha AV-Receiver über die LAN-Verbindung",
+"controls Yamaha AV receivers via LAN connection"
+],
+"YAMAHA_BD": [
+"steuert Yamaha BluRay-Player über die LAN-Verbindung",
+"controls Yamaha BluRay players via LAN connection"
+],
+"YAMAHA_MC": [
+"provides controling musiccast devices via LAN/WLAN connection",
+"provides controling musiccast devices via LAN/WLAN connection"
+],
+"YAMAHA_NP": [
+"steuert einen Yamaha Netzwerkplayer im lokalen Netzwerk",
+"controls a Yamaha Network Player in a local network"
+],
+"yowsup": [
+"Interface zur yowsup Bibliothek (für WhatsApp)",
+"interface to the yowsup librbary (for whatsapp)"
+],
+"ZM_Monitor": [
+"Logisches Modul zum Verändern der Kameraeinstellungen in ZoneMinder",
+"Logical device to change Monitor operation modes in ZoneMinder"
+],
+"ZoneMinder": [
+"ZoneMinder events und Monitor Konfiguration in FHEM warten",
+"Maintain ZoneMinder events and monitor operation modes in FHEM"
+],
+"ZWave": [
+"Anbindung von ZWave Geräten",
+"devices communicating via the ZWave protocol"
+],
+"ZWCUL": [
+"Anbindung eines culfw Gerätes in ZWave Modus (z.Bsp. CUL)",
+"connection to a culfw Device in ZWave mode (e.g. CUL)"
+],
+"ZWDongle": [
+"Anbindung von standard ZWave Controller",
+"connection to standard ZWave controller"
+]
+}

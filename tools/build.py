@@ -214,8 +214,13 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
 
     h = h.replace('id="statgeo">', 'id="statgeo">' + barrows(st.get("countries", []), n12))
     h = h.replace('id="statperl">', 'id="statperl">' + barrows(st.get("perl", []), n12))
+    # Short descriptions from tools/update-summaries.sh, [German, English].
+    def modsum(name):
+        text = cfg.get("summaries", {}).get(name, ["", ""])[lang == "en"]
+        return '<span class="modsum">%s</span>' % esc(text) if text else ""
+
     modrows = "".join(
-        '<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(n), fmt(i), fmt(df))
+        '<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>' % (esc(n), modsum(n), fmt(i), fmt(df))
         for n, i, df in st.get("modules", [])
     )
     h = h.replace('id="statmods">', 'id="statmods">' + modrows)
@@ -322,6 +327,7 @@ def cfg_for(kind, lang):
         "titlekey": titlekey, "desckey": desckey,
         "nav_home": True,
         "apps": load_apps() if kind == "apps" else [],
+        "summaries": load("data/summaries.json") if kind == "stats" else {},
         # Draft only: the imprint names the association, which does not run this
         # preview. Drop this line when the page moves to fhem.de.
         "noindex": kind == "imprint",

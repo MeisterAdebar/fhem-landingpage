@@ -167,7 +167,7 @@
   "stTtotal": "Total reports",
   "stOsH": "Operating systems",
   "stAgeH": "Last update",
-  "stModH": "Most widely used modules",
+  "stModH": "Find a module",
   "stGeoH": "Countries (top 8)",
   "stAge0": "Up to 1 day",
   "stAge7": "1 day to 1 week",
@@ -184,8 +184,8 @@
   "statPageTitle": "FHEM in numbers – statistics",
   "statMetaDescription": "Anonymous FHEM usage statistics: installations, operating systems, time since last update and the most widely used modules. A snapshot of the fheminfo data.",
   "stPerlH": "Perl versions (top 6)",
-  "stModNote": "Only includes modules found in more than one installation.",
-  "stModSearch": "Search modules",
+  "stModNote": "Search by name or keyword, for example “heating” or “Fritz”. Modules without a description are often not part of the official FHEM release.",
+  "stModSearch": "Search by module or keyword",
   "stModCount": " modules",
   "dlPageTitle": "Download and install FHEM",
   "dlMetaDescription": "How to install FHEM: the easy way with apt on Debian, Ubuntu and Raspberry Pi OS, plus macOS, Windows, containers, downloads and troubleshooting.",
@@ -295,5 +295,6 @@
   "appPageTitle": "Ready-made applications for FHEM",
   "appMetaDescription": "Set up ready-made FHEM applications with the AppInstaller: choose an application, answer a few questions, done. Includes a list of available applications.",
   "dJump": "Just need the files? <a href=\"download.html#dateien\"><u>Go straight to the downloads ↓</u></a>",
-  "navApps": "Applications"
+  "navApps": "Applications",
+  "sAll": "Can’t find it? <a href=\"statistik.html#module\"><u>Search all modules →</u></a>"
 }

@@ -33,6 +33,7 @@ and why some things are the way they are.
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/release.json` | current FHEM version, the only place for it |
 | `data/stats.json`, `statistics.json`, `modules.json` | snapshots for the module count and the statistics page |
+| `data/summaries.json` | short module descriptions, collected from the FHEM release by `tools/update-summaries.sh` |
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
 | `img/` | pictures of the user interfaces (WebP, 1050 × 600) |
 | `tools/build.py` | generates `dist/` with ten pages (five per language), `robots.txt`, `sitemap.xml` |
@@ -59,6 +60,9 @@ Every change to texts, version or figures needs a new build.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
   nearest ten.
+- **Module search:** the list on the statistics page is generated from `modules.json` and
+  `summaries.json`. Do not edit descriptions there, they come from the modules themselves.
+  The systems on the start page (`systems.json`) remain a selection maintained by hand.
 - **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
   category, summary, description and modules from its header. The files themselves are not
   published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
