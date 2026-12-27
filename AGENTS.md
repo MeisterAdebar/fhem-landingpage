@@ -84,6 +84,8 @@ Every change to texts, version or figures needs a new build.
   and shows the whole room, otherwise it is next to the text.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger.
+- **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
+  or merge with an existing one.
 - **Backgrounds:** sections alternate between neutral and green (`.tint`), never two of the
   same in a row.
 - **Keep it compact:** long lists as chips or a short line instead of many tiles. Extensive
@@ -139,8 +141,7 @@ Every change to texts, version or figures needs a new build.
 
 ## Still open
 
-- The AppInstaller module is not part of FHEM yet, so the applications page is only linked from
-  the start page (`appsNote`), not from the menu. Once the module is included and there are a few
-  more applications: add the menu item, remove the notice (`aWarn`), check commands and links.
+- The AppInstaller module is not part of FHEM yet. Once it is, remove the notice (`aWarn`) on the
+  applications page and check the commands and links there.
 - HomePulse temporarily links to the forum thread. Switch to wiki or repo once there is a page.
 - A new hero picture.
