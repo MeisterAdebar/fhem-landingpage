@@ -278,6 +278,7 @@
   "dWinP": "The <a href=\"https://wiki.fhem.de/wiki/FHEM_Installation_Windows/en\" target=\"_blank\" rel=\"noopener\"><u>wiki ↗</u></a> has step-by-step instructions for Windows.",
   "dFilesH": "Downloads",
   "dFilesP": "You only need these files if you are installing FHEM manually. The <a href=\"https://fhem.de/CHANGED\" target=\"_blank\" rel=\"noopener\"><u>changelog ↗</u></a> lists what is new.",
+  "dCulP": "Firmware for CUL, CUNO, COC, EUL and TUL is available at <a href=\"http://culfw.de/culfw.html\" target=\"_blank\" rel=\"noopener\"><u>culfw.de ↗</u></a>.",
   "dAfterH": "After installation",
   "dPostWeb": "Open the web interface in your browser. If FHEM is running on another computer, replace <code>localhost</code> with that computer’s address:",
   "cmpLabel": "Background:",
