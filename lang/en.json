@@ -294,5 +294,6 @@
   "aMods": "Modules used:",
   "appPageTitle": "Ready-made applications for FHEM",
   "appMetaDescription": "Set up ready-made FHEM applications with the AppInstaller: choose an application, answer a few questions, done. Includes a list of available applications.",
-  "appsNote": "New and still in development: <a href=\"anwendungen.html\"><u>Ready-made applications for FHEM →</u></a>"
+  "appsNote": "New and still in development: <a href=\"anwendungen.html\"><u>Ready-made applications for FHEM →</u></a>",
+  "dJump": "Just need the files? <a href=\"download.html#dateien\"><u>Go straight to the downloads ↓</u></a>"
 }
