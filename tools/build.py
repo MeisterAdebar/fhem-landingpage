@@ -25,6 +25,7 @@
 import glob
 import html as _html
 import json
+import hashlib
 import os
 import re
 import shutil
@@ -32,9 +33,6 @@ from datetime import date
 
 HOST = "https://fhem-design.tailcab18f.ts.net"
 
-# Trial only: switch at the bottom of every page to compare two light backgrounds.
-# Set to False to drop the <!--compare--> block from index.html.
-COMPARE = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -58,6 +56,15 @@ def load_apps():
     Only plain "key: value" pairs and "key: |" blocks are needed here, so this
     works without a YAML library. The dialog definitions are skipped.
     """
+    def items(head, key):
+        """Names in a list: [a, b], a block list or a mapping name: version."""
+        m = re.search(r"^([ \t]*)%s:[ \t]*(.*)\n((?:\1[ \t]+.*\n)*)" % key, head, re.M)
+        if not m:
+            return []
+        raw = m.group(2).strip().strip("[]").split(",") if m.group(2).strip() else m.group(3).splitlines()
+        names = [re.sub(r"^-\s+|:\s.*$|:$", "", x.strip()).strip("\"'") for x in raw]
+        return [n for n in names if n]
+
     apps = []
     for p in sorted(glob.glob(os.path.join(ROOT, "apps", "*.fhem"))):
         name = os.path.basename(p)
@@ -65,22 +72,16 @@ def load_apps():
             m = re.match(r"#% BEGIN[ \t]*\n(.*?)^#% END[ \t]*$", f.read(), re.S | re.M)
         if not m:
             raise SystemExit("build: Kopf fehlt in apps/%s" % name)
-        head = re.sub(r"^#% ?", "", m.group(1), flags=re.M)
+        head = re.sub(r"^#%? ?", "", m.group(1), flags=re.M)
         app = {}
         for key, val, block in re.findall(r"^(\w+):[ \t]*(.*)\n((?:[ \t]+.*\n)*)", head, re.M):
-            app[key] = " ".join(block.split()) if val.strip() in ("|", ">") else val.strip().strip('"')
-        mods = re.search(r"^[ \t]+modules:[ \t]*\[(.*)\]", head, re.M)
-        app["modules"] = [x.strip() for x in mods.group(1).split(",")] if mods else []
+            app[key] = " ".join(block.split()) if val.strip() in ("|", "|-", ">", ">-") else val.strip().strip("\"'")
+        app["tags"] = ", ".join(items(head, "tags"))
+        app["modules"] = items(head, "modules")
         for key in ("title", "summary", "description"):
             if not app.get(key):
                 raise SystemExit("build: %s fehlt in apps/%s" % (key, name))
         apps.append(app)
-    # Invented entries that show the page with many applications. They are marked
-    # as examples and have no command. Delete the file to get rid of them.
-    try:
-        apps += [dict(a, example=True, modules=[]) for a in load("data/app-examples.json")]
-    except FileNotFoundError:
-        pass
     return apps
 
 
@@ -115,8 +116,9 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         T.update(en)
     modules = (stats or {}).get("modules")
     h = pre + inner + post
-    if not COMPARE:
-        h = re.sub(r"\n?<!--compare-->.*?<!--/compare-->", "", h, flags=re.S)
+    # Version in the address, so that browsers fetch a changed picture right away.
+    with open(os.path.join(ROOT, "raum.svg"), "rb") as f:
+        h = h.replace("url(/raum.svg)", "url(/raum.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
 
     # 1) Alle data-i18n-Elemente fuellen (sie sind in der Vorlage leer).
     # The key may be followed by further attributes (target, rel, ...).
@@ -243,12 +245,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             return esc((a.get(key + "_DE") if lang == "de" else None) or a.get(key, ""))
 
         def row(a, flat):
-            if a.get("example"):
-                return (
-                    '<details class="app"><summary><span class="apphd"><b>%s</b><span class="appcat">%s</span></span>'
-                    '<span class="appsum">%s</span></summary><p>%s</p></details>'
-                    % (txt(a, "title"), esc(T["aExample"]), txt(a, "summary"), esc(T["aExampleP"])))
-            tags = _html.escape(a.get("tags", "").strip("[]"), quote=True)
+            tags = _html.escape(a.get("tags", ""), quote=True)
             return (
                 '<details class="app" data-tags="%s"><summary><span class="apphd"><b>%s</b>%s</span>'
                 '<span class="appsum">%s</span></summary><p>%s</p>%s<p>%s</p>'
@@ -259,9 +256,6 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                    "<p>%s %s</p>" % (esc(T["aMods"]), esc(", ".join(a["modules"]))) if a["modules"] else "",
                    esc(T["aCmd"]), txt(a, "title")))
         apps = sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold())
-        examples = sum(1 for a in apps if a.get("example"))
-        if examples:
-            h = h.replace('<div class="applist"', '<p class="dlwarn">%s</p><div class="applist"' % T["aExampleNote"])
         if len(apps) <= APPS_FLAT:
             out = "".join(row(a, True) for a in apps)
         else:
@@ -273,7 +267,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             label = _html.escape(T["aSearch"], quote=True)
             out = ('<input id="modsearch" type="search" placeholder="%s" aria-label="%s" hidden>'
                    '<p class="note" id="modcount" role="status">%s</p>' % (
-                       label, label, esc(T["aCountEx" if examples else "aCount"].replace("{n}", str(len(apps))).replace("{x}", str(examples)))))
+                       label, label, esc(T["aCount"].replace("{n}", str(len(apps))))))
             out += "".join(
                 '<details class="appgrp"><summary>%s <span class="appcat">(%d)</span></summary>%s</details>'
                 % (c or esc(T["aOther"]), len(groups[c]), "".join(row(a, False) for a in groups[c]))

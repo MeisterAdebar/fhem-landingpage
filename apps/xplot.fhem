@@ -1,0 +1,245 @@
+#% BEGIN
+# api_version: 1
+# id: xplot
+# title: Xplot
+# version: '1.0'
+# summary: Install Xplot and optionally create example plots.
+# summary_DE: Installiert Xplot und optional Beispielplots.
+# description: |
+#   Registers and installs Xplot. Select optional examples in the dialog.
+#   Example devices are placed in Xplot-Examples. Existing devices are not overwritten.
+#   The template needs an existing temperature/humidity device and its FileLog.
+#   Media examples may need local configuration. Save and restart FHEM as requested.
+#   Optional post-installation steps:
+#   Modification of 92_FileLog.pm for improved Xplot support and of
+#   01_FHEMWEB.pm for improved integration into the FHEM file editor is recommended.
+#   See the Xplot documentation in the FHEM Wiki. These modifications are not
+#   performed automatically and are not required to operate Xplot.
+# description_DE: |
+#   Registriert und installiert Xplot. Beispielplots sind im Dialog optional auswählbar.
+#   Die Beispiel-Devices liegen im Raum Xplot-Examples. Bestehende Devices werden nicht überschrieben.
+#   Die Vorlage benötigt ein vorhandenes Temperatur-/Feuchtedevice und dessen FileLog.
+#   Medienbeispiele können lokale Anpassungen benötigen. FHEM bei Bedarf speichern und neu starten.
+#   Optionale Nacharbeiten:
+#   Empfohlen werden Anpassungen von 92_FileLog.pm zur verbesserten Xplot-Unterstützung
+#   und von 01_FHEMWEB.pm zur verbesserten Integration in den FHEM-Dateieditor.
+#   Siehe Xplot-Dokumentation im FHEM-Wiki. Diese Anpassungen erfolgen nicht
+#   automatisch und sind keine Voraussetzung für den Betrieb von Xplot.
+# repositories:
+#   - url: https://raw.githubusercontent.com/pahenning/Xplot/main/controls_xplot.txt
+# requires:
+#   perl:
+#     - YAML::Tiny
+# dialog:
+#   - id: annotations
+#     type: boolean
+#     label: 'Annotations'
+#     label_DE: 'Annotationen'
+#     default: 'false'
+#     help: 'Create example annotations in Xplot-Examples.'
+#     help_DE: 'Beispiel annotations im Raum Xplot-Examples anlegen.'
+#   - id: envelope
+#     type: boolean
+#     label: 'Envelopes'
+#     label_DE: 'Hüllkurven'
+#     default: 'false'
+#     help: 'Create example envelope in Xplot-Examples.'
+#     help_DE: 'Beispiel envelope im Raum Xplot-Examples anlegen.'
+#   - id: envelope_gradients
+#     type: boolean
+#     label: 'Envelope gradients'
+#     label_DE: 'Hüllkurven mit Farbverläufen'
+#     default: 'false'
+#     help: 'Create example envelope_gradients in Xplot-Examples.'
+#     help_DE: 'Beispiel envelope_gradients im Raum Xplot-Examples anlegen.'
+#   - id: hatching
+#     type: boolean
+#     label: 'Hatching'
+#     label_DE: 'Schraffuren'
+#     default: 'false'
+#     help: 'Create example hatching in Xplot-Examples.'
+#     help_DE: 'Beispiel hatching im Raum Xplot-Examples anlegen.'
+#   - id: hysteresis
+#     type: boolean
+#     label: 'Hysteresis'
+#     label_DE: 'Hysterese'
+#     default: 'false'
+#     help: 'Create example hysteresis in Xplot-Examples.'
+#     help_DE: 'Beispiel hysteresis im Raum Xplot-Examples anlegen.'
+#   - id: interaction
+#     type: boolean
+#     label: 'Interaction'
+#     label_DE: 'Interaktion'
+#     default: 'false'
+#     help: 'Create example interaction in Xplot-Examples.'
+#     help_DE: 'Beispiel interaction im Raum Xplot-Examples anlegen.'
+#   - id: legend_colors
+#     type: boolean
+#     label: 'Legend and colors'
+#     label_DE: 'Legende und Farben'
+#     default: 'false'
+#     help: 'Create example legend_colors in Xplot-Examples.'
+#     help_DE: 'Beispiel legend_colors im Raum Xplot-Examples anlegen.'
+#   - id: lines
+#     type: boolean
+#     label: 'Lines'
+#     label_DE: 'Linien'
+#     default: 'false'
+#     help: 'Create example lines in Xplot-Examples.'
+#     help_DE: 'Beispiel lines im Raum Xplot-Examples anlegen.'
+#   - id: logarithmic
+#     type: boolean
+#     label: 'Logarithmic axes'
+#     label_DE: 'Logarithmische Achsen'
+#     default: 'false'
+#     help: 'Create example logarithmic in Xplot-Examples.'
+#     help_DE: 'Beispiel logarithmic im Raum Xplot-Examples anlegen.'
+#   - id: media
+#     type: boolean
+#     label: 'Media'
+#     label_DE: 'Medien'
+#     default: 'false'
+#     help: 'Create example media in Xplot-Examples.'
+#     help_DE: 'Beispiel media im Raum Xplot-Examples anlegen.'
+#   - id: months
+#     type: boolean
+#     label: 'Months'
+#     label_DE: 'Monate'
+#     default: 'false'
+#     help: 'Create example months in Xplot-Examples.'
+#     help_DE: 'Beispiel months im Raum Xplot-Examples anlegen.'
+#   - id: rings
+#     type: boolean
+#     label: 'Ring charts'
+#     label_DE: 'Ringdiagramme'
+#     default: 'false'
+#     help: 'Create example rings in Xplot-Examples.'
+#     help_DE: 'Beispiel rings im Raum Xplot-Examples anlegen.'
+#   - id: spiderweb
+#     type: boolean
+#     label: 'Spiderweb charts'
+#     label_DE: 'Netzdiagramme'
+#     default: 'false'
+#     help: 'Create example spiderweb in Xplot-Examples.'
+#     help_DE: 'Beispiel spiderweb im Raum Xplot-Examples anlegen.'
+#   - id: states
+#     type: boolean
+#     label: 'States'
+#     label_DE: 'Zustände'
+#     default: 'false'
+#     help: 'Create example states in Xplot-Examples.'
+#     help_DE: 'Beispiel states im Raum Xplot-Examples anlegen.'
+#   - id: sync
+#     type: boolean
+#     label: 'Synchronization (A–F)'
+#     label_DE: 'Synchronisation (A–F)'
+#     default: 'false'
+#     help: 'Create example sync in Xplot-Examples.'
+#     help_DE: 'Beispiel sync im Raum Xplot-Examples anlegen.'
+#   - id: template
+#     type: boolean
+#     label: 'Template'
+#     label_DE: 'Vorlage'
+#     default: 'false'
+#     help: 'Create example template in Xplot-Examples.'
+#     help_DE: 'Beispiel template im Raum Xplot-Examples anlegen.'
+#   - id: types
+#     type: boolean
+#     label: 'Plot types'
+#     label_DE: 'Plottypen'
+#     default: 'false'
+#     help: 'Create example types in Xplot-Examples.'
+#     help_DE: 'Beispiel types im Raum Xplot-Examples anlegen.'
+#   - id: template_device
+#     type: text
+#     label: 'Temperature/humidity device'
+#     label_DE: 'Temperatur-/Feuchtedevice'
+#     when:
+#       template: 'true'
+#   - id: template_log
+#     type: text
+#     label: 'FileLog device'
+#     label_DE: 'FileLog-Device'
+#     when:
+#       template: 'true'
+# restart_required: true
+#% END
+#% IF annotations
+define Xplot_example_annotations Xplot example_annotations
+attr Xplot_example_annotations room Xplot-Examples
+#% ENDIF
+#% IF envelope
+define Xplot_example_envelope Xplot example_envelope
+attr Xplot_example_envelope room Xplot-Examples
+#% ENDIF
+#% IF envelope_gradients
+define Xplot_example_envelope_gradients Xplot example_envelope_gradients
+attr Xplot_example_envelope_gradients room Xplot-Examples
+#% ENDIF
+#% IF hatching
+define Xplot_example_hatching Xplot example_hatching
+attr Xplot_example_hatching room Xplot-Examples
+#% ENDIF
+#% IF hysteresis
+define Xplot_example_hysteresis Xplot example_hysteresis
+attr Xplot_example_hysteresis room Xplot-Examples
+#% ENDIF
+#% IF interaction
+define Xplot_example_interaction Xplot example_interaction
+attr Xplot_example_interaction room Xplot-Examples
+#% ENDIF
+#% IF legend_colors
+define Xplot_example_legend_colors Xplot example_legend_colors
+attr Xplot_example_legend_colors room Xplot-Examples
+#% ENDIF
+#% IF lines
+define Xplot_example_lines Xplot example_lines
+attr Xplot_example_lines room Xplot-Examples
+#% ENDIF
+#% IF logarithmic
+define Xplot_example_logarithmic Xplot example_logarithmic
+attr Xplot_example_logarithmic room Xplot-Examples
+#% ENDIF
+#% IF media
+define Xplot_example_media Xplot example_media
+attr Xplot_example_media room Xplot-Examples
+#% ENDIF
+#% IF months
+define Xplot_example_months Xplot example_months
+attr Xplot_example_months room Xplot-Examples
+#% ENDIF
+#% IF rings
+define Xplot_example_rings Xplot example_rings
+attr Xplot_example_rings room Xplot-Examples
+#% ENDIF
+#% IF spiderweb
+define Xplot_example_spiderweb Xplot example_spiderweb
+attr Xplot_example_spiderweb room Xplot-Examples
+#% ENDIF
+#% IF states
+define Xplot_example_states Xplot example_states
+attr Xplot_example_states room Xplot-Examples
+#% ENDIF
+#% IF sync
+define Xplot_example_sync_A Xplot example_sync_A
+attr Xplot_example_sync_A room Xplot-Examples
+define Xplot_example_sync_B Xplot example_sync_B
+attr Xplot_example_sync_B room Xplot-Examples
+define Xplot_example_sync_C Xplot example_sync_C
+attr Xplot_example_sync_C room Xplot-Examples
+define Xplot_example_sync_D Xplot example_sync_D
+attr Xplot_example_sync_D room Xplot-Examples
+define Xplot_example_sync_E Xplot example_sync_E
+attr Xplot_example_sync_E room Xplot-Examples
+define Xplot_example_sync_F Xplot example_sync_F
+attr Xplot_example_sync_F room Xplot-Examples
+#% ENDIF
+#% IF template
+define Xplot_example_template Xplot example_template
+attr Xplot_example_template room Xplot-Examples
+attr Xplot_example_template plotReplace device="${template_device}" logdevice="${template_log}" room="Xplot-Examples"
+#% ENDIF
+#% IF types
+define Xplot_example_types Xplot example_types
+attr Xplot_example_types room Xplot-Examples
+#% ENDIF

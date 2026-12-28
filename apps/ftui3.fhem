@@ -1,0 +1,34 @@
+#% BEGIN
+# api_version: 1
+# id: ftui3
+# title: FHEM Tablet UI 3
+# title_DE: FHEM Tablet UI 3
+# version: '1.0'
+# summary: Install FHEM Tablet UI 3 and configure WebSocket long polling.
+# summary_DE: Installiert FHEM Tablet UI 3 und konfiguriert WebSocket-Longpoll.
+# description: |
+#   Installs FTUI3 and registers its update repository.
+#   Sets longpoll to websocket on the FHEMWEB device WEB.
+#   Copies www/ftui/index-example.html to www/ftui/index.html
+#   only if index.html does not already exist. Restart FHEM manually.
+#   If WebSocket causes problems, set longpoll to 1 instead.
+# description_DE: |
+#   Installiert FTUI3 und registriert das Update-Repository.
+#   Setzt longpoll beim FHEMWEB-Device WEB auf websocket.
+#   Kopiert www/ftui/index-example.html nach www/ftui/index.html,
+#   sofern index.html noch nicht existiert. FHEM manuell neu starten.
+#   Bei Problemen mit WebSocket longpoll stattdessen auf 1 setzen.
+# repositories:
+#   - url: https://raw.githubusercontent.com/knowthelist/ftui/master/controls_ftui.txt
+# attributes:
+#   - devspec: WEB
+#     attribute: longpoll
+#     operation: set
+#     value: websocket
+# files:
+#   - operation: copy
+#     source: www/ftui/index-example.html
+#     target: www/ftui/index.html
+#     overwrite: false
+# restart_required: true
+#% END

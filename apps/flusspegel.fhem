@@ -1,0 +1,107 @@
+#% BEGIN
+#% api_version: 1
+#% id: flusspegel
+#% title: River water level
+#% title_DE: Flusspegel
+#% version: "1.0"
+#% category: Environment
+#% category_DE: Umwelt
+#% tags:
+#%   - River
+#%   - Water
+#%   - PEGELONLINE
+#% summary: Current water level at a selectable river monitoring station
+#% summary_DE: Aktueller Wasserstand eines ausgewählten Flusses
+#% description: |
+#%   Retrieves the current water level from PEGELONLINE.
+#%   Select one of ten rivers and a monitoring station sorted by distance.
+#% description_DE: |
+#%   Ermittelt den aktuellen Wasserstand über PEGELONLINE.
+#%   Nach Auswahl eines von zehn Flüssen werden die Messstationen
+#%   nach Entfernung zum Standort sortiert. Der Wasserstand wird in
+#%   Zentimetern angezeigt.
+#% requires:
+#%   modules:
+#%     - HTTPMOD
+#% dialog:
+#%   - id: river
+#%     type: select
+#%     label: River
+#%     label_DE: Fluss
+#%     help: Select the river to monitor.
+#%     help_DE: Auswahl des zu überwachenden Flusses.
+#%     default: RHEIN
+#%     options:
+#%       - label: Rhine
+#%         label_DE: Rhein
+#%         value: RHEIN
+#%       - label: Elbe
+#%         value: ELBE
+#%       - label: Danube
+#%         label_DE: Donau
+#%         value: DONAU
+#%       - label: Weser
+#%         value: WESER
+#%       - label: Oder
+#%         value: ODER
+#%       - label: Main
+#%         value: MAIN
+#%       - label: Moselle
+#%         label_DE: Mosel
+#%         value: MOSEL
+#%       - label: Saale
+#%         value: SAALE
+#%       - label: Ems
+#%         value: EMS
+#%       - label: Neckar
+#%         value: NECKAR
+#%   - id: home
+#%     type: location
+#%     label: Location
+#%     label_DE: Standort
+#%     help: Reference location for sorting stations by distance.
+#%     help_DE: Bezugsstandort für die Entfernungssortierung der Messstationen.
+#%     default: global
+#%   - id: station
+#%     type: select
+#%     label: Monitoring station
+#%     label_DE: Messstation
+#%     help: Select a station on the selected river.
+#%     help_DE: Auswahl einer Messstation am gewählten Fluss.
+#%     source:
+#%       type: json
+#%       url: https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?hasTimeseries=W
+#%       filter:
+#%         water.shortname: "${river}"
+#%       label: "${item.longname} (${item.distance} km)"
+#%       value: uuid
+#%       sort:
+#%         type: distance
+#%         reference: ${home}
+#%         latitude: latitude
+#%         longitude: longitude
+#%         unit: km
+#%     default: first
+#%   - id: devicename
+#%     type: devicename
+#%     label: Device name
+#%     label_DE: Device-Name
+#%     default: Flusspegel
+#%   - id: interval
+#%     type: integer
+#%     label: Update interval in seconds
+#%     label_DE: Aktualisierungsintervall in Sekunden
+#%     default: 300
+#%     min: 60
+#%     max: 3600
+#%   - id: room
+#%     type: text
+#%     label: FHEM room
+#%     label_DE: FHEM-Raum
+#%     default: Umwelt
+#% END
+
+defmod ${devicename} HTTPMOD https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/${station}/W/currentmeasurement.json ${interval}
+attr ${devicename} extractAllJSON 1
+attr ${devicename} stateFormat value cm (timestamp)
+attr ${devicename} room ${room}

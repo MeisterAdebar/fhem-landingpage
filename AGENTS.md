@@ -64,12 +64,12 @@ Every change to texts, version or figures needs a new build.
 - **Module search:** the list on the statistics page is generated from `modules.json` and
   `summaries.json`. Do not edit descriptions there, they come from the modules themselves.
   The systems on the start page (`systems.json`) remain a selection maintained by hand.
-- **Add an application:** put the `.fhem` file into `apps/` unchanged. The build reads title,
+- **Add an application:** put the `.fhem` file into `apps/` unchanged. The format is
+  described in the FHEM wiki (AppInstaller_Installationsdateien). The build reads title,
   category, summary, description, tags and modules from its header. Up to 12 files (`APPS_FLAT`) the page
   is a plain list, beyond that it switches to search plus collapsed categories.
-  `data/app-examples.json` holds invented entries for the draft, marked as examples and without a
-  command. Delete the file as soon as there are enough real applications. The files themselves are not
-  published: the catalogue the module installs from belongs on fhem.de, not on the draft server.
+  The files themselves are not published: the catalogue the module installs from belongs on fhem.de,
+  not on the draft server.
 - **Contributors page:** generated from `contributors.json`, linked in the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
@@ -79,19 +79,18 @@ Every change to texts, version or figures needs a new build.
 
 - **Colours** only through the CSS variables in `:root`, always with a light and a dark
   value. Dark mode follows the system setting, there is no switch.
-- **Colour comparison (temporary):** at the bottom of every page, the light background can
-  be switched between neutral (default) and cream, pure CSS. Once decided, move the colours
-  to `:root` and remove the `<!--compare-->` block in `index.html`, the `cmp…` texts and
-  `COMPARE` in `tools/build.py`.
+- **Light background:** neutral (`--bg:#f7f8f7`). Cream was compared and dropped.
 - **Contrast:** at least 4.5:1 for normal text, 3:1 for large text, light and dark.
 - **Examples in „Im Alltag“:** one small inline SVG each, in the style of the living room
   picture, trigger on the left, reaction on the right, a short sentence below (`m1p` to
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
-  lamp, display, radiator and floor heating. Vary the sentences, do not start all three with „Wenn …“.
+  pendant lamp, orange globe lamp, display, radiator, floor heating and air conditioner. Vary the sentences, do not start all three with „Wenn …“.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. The small lines
   above the headings (`.tag`) deliberately stay on the left.
+- **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
+  alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
 - **Hero picture:** on phones and on tablets in portrait mode, the picture is below the text
   and shows the whole room, otherwise it is next to the text.
@@ -113,9 +112,9 @@ Every change to texts, version or figures needs a new build.
   stated in the strip below the hero picture (`band0`), in „Was FHEM besonders macht“
   (`f0`) and in the FAQ (`faq2p`). Stay honest: some services (e.g. Telegram, Alexa) and
   updates need the internet, so do not write „cloudlos“ or „100 % lokal“.
-- **No support by email:** FHEM support takes place in the forum, not by private mail. This was
-  stated on the old page and must stay visible in the FAQ (`faq6p`) and in the legal notice,
-  below the contact details (`impNoSup`).
+- **Forum first, not private mail:** the FAQ (`faq6p`) asks in a friendly way to use the forum. Do
+  not write there that there is no help by email, some authors do offer it. The legal notice keeps
+  the clear statement below the contact details (`impNoSup`), as on the old page.
 - Keep terms apart: MQTT is a protocol, Zigbee2MQTT and Tasmota are software or firmware,
   Shelly is a manufacturer. In the systems section, the four large cards only show standards
   (Zigbee, Z-Wave, KNX, MQTT). The chip list is grouped by type: standards, manufacturers,
