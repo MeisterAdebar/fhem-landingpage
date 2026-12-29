@@ -11,7 +11,7 @@ Der erste Entwurf stammt von **Daniel (Shadow3561)** aus dem FHEM-Forum. Darauf
 aufbauend wurden die fehlenden Inhalte von fhem.de ergänzt, eine Icon-Sprache,
 eine Sprachumschaltung und weitere Abschnitte hinzugefügt.
 
-Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
+Diskussion: [Forum-Thread „Neue Startseite für fhem.de: ist das überhaupt gewollt?“](https://forum.fhem.de/index.php?topic=146256.0)
 
 ## Was drin ist
 
