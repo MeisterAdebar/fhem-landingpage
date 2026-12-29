@@ -18,8 +18,12 @@ and why some things are the way they are.
   language selection (`<details>` with real links), all content.
 - JavaScript is only an extra. Currently: closing the menu after a click, copy buttons
   (download, applications), search and sorting of the module table (statistics), closing the cards in the
-  living room picture with Escape or a tap outside the picture. Controls that need
+  living room picture with Escape or a tap outside the picture, keeping the reading position when the
+  language is switched (both languages need the same page structure for this). Controls that need
   JavaScript stay hidden without it.
+- **Objections to existing JavaScript:** the scripts listed above are there on purpose. Whoever wants one
+  removed gives the reason and shows a working solution for the same problem without it. "No JavaScript"
+  alone is not a reason, since everything essential works without it anyway.
 - Icons come from the inline SVG sprite in `index.html` (`<use href="#i-…">`,
   `currentColor`), no Unicode symbols or icon fonts.
 - Charts are plain HTML/CSS: bars instead of pies, values always shown as text too.

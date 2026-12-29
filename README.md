@@ -24,7 +24,8 @@ Diskussion: [Forum-Thread „Neue Startseite für fhem.de: ist das überhaupt ge
   `lang/en.json`, Deutsch als Rückfall), die Systemliste in
   `data/systems.json`. Der Inhalt ist in die Seiten eingebacken.
 - **Ohne JavaScript nutzbar:** auch Smartphone-Menü und Sprachwahl. JavaScript ergänzt nur
-  Kopierknöpfe (Download, Anwendungen) sowie Suche und Sortierung der Modultabelle (Statistik).
+  Kopierknöpfe (Download, Anwendungen), Suche und Sortierung der Modultabelle (Statistik), das Schließen
+  von Menü und Infokarten sowie den Sprachwechsel an derselben Textstelle.
 - **Heller und dunkler Modus** nach Systemeinstellung.
 - **Zentrale Daten:** die aktuelle Version (Nummer, Datum, Download-Dateien, Install-Befehl)
   wird an einer Stelle in `data/release.json` gepflegt. Die Modulanzahl im Text kommt aus
