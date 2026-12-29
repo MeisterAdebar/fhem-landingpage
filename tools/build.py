@@ -224,7 +224,21 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     oscomp = '<div class="compbar" aria-hidden="true">%s</div><ul class="complegend">%s</ul>' % (segs, leg)
     h = h.replace('id="statoscomp">', 'id="statoscomp">' + oscomp)
 
-    h = h.replace('id="statgeo">', 'id="statgeo">' + barrows(st.get("countries", []), n12))
+    # Country and state names: the source is English without umlauts.
+    names = cfg.get("countryNames", {}) if lang == "de" else {}
+    countries = [(names.get(code, name), c) for code, name, c in st.get("countries", [])]
+    states = {"Baden-Wurttemberg": ("Baden-Württemberg", "Baden-Württemberg"),
+              "Thuringen": ("Thüringen", "Thuringia"), "Bayern": ("Bayern", "Bavaria"),
+              "Hessen": ("Hessen", "Hesse"), "Niedersachsen": ("Niedersachsen", "Lower Saxony"),
+              "Nordrhein-Westfalen": ("Nordrhein-Westfalen", "North Rhine-Westphalia"),
+              "Rheinland-Pfalz": ("Rheinland-Pfalz", "Rhineland-Palatinate"),
+              "Sachsen": ("Sachsen", "Saxony"), "Sachsen-Anhalt": ("Sachsen-Anhalt", "Saxony-Anhalt")}
+    regions = [(states.get(n, (n, n))[lang == "en"], c) for n, c in st.get("regions", [])]
+    regsum = sum(c for _, c in regions)
+    german = next((c for code, _, c in st.get("countries", []) if code == "DE"), 0)
+    h = h.replace("{statRegKnown}", fmt(regsum)).replace("{statRegAll}", fmt(german))
+    h = h.replace('id="statgeo">', 'id="statgeo">' + barrows(countries, n12))
+    h = h.replace('id="statreg">', 'id="statreg">' + barrows(regions, regsum or 1))
     h = h.replace('id="statperl">', 'id="statperl">' + barrows(st.get("perl", []), n12))
     # Short descriptions from tools/update-summaries.sh, [German, English].
     def modsum(name):
@@ -232,8 +246,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         return '<span class="modsum">%s</span>' % esc(text) if text else ""
 
     modrows = "".join(
-        '<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>' % (esc(n), modsum(n), fmt(i), fmt(df))
-        for n, i, df in st.get("modules", [])
+        '<tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(n), modsum(n), fmt(i), fmt(df), fmt(mo) if mo else "")
+        for n, i, df, mo in st.get("modules", [])
     )
     h = h.replace('id="statmods">', 'id="statmods">' + modrows)
 
@@ -389,6 +403,7 @@ def cfg_for(kind, lang):
         "nav_home": True,
         "apps": load_apps() if kind == "apps" else [],
         "summaries": load("data/summaries.json") if kind == "stats" else {},
+        "countryNames": load("data/countries-de.json") if kind == "stats" else {},
         "contributors": load("data/contributors.json") if kind == "contributors" else {},
         # Draft only: these pages name the association and people who have nothing
         # to do with this preview. Drop this line when the site moves to fhem.de.

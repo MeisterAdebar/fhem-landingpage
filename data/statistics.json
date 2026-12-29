@@ -1,47 +1,47 @@
 {
- "updated": "2026-12-23 18:14:50",
+ "updated": "2026-12-29 12:36:02",
  "started": "2012-12-02",
- "nodesToday": 99,
- "nodes12": 1692,
- "nodesTotal": 701256,
+ "nodesToday": 80,
+ "nodes12": 1770,
+ "nodesTotal": 702097,
  "os": [
   [
    "Linux",
-   1681
+   1759
   ],
   [
    "Windows",
    7
   ],
   [
-   "FreeBSD",
+   "macOS",
    2
   ],
   [
-   "macOS",
+   "FreeBSD",
    2
   ]
  ],
  "age": {
-  "180": 568,
-  "0": 87,
-  "365": 452,
-  "30": 363,
-  "7": 174,
-  "999": 48
+  "7": 176,
+  "30": 358,
+  "365": 450,
+  "0": 150,
+  "180": 587,
+  "999": 49
  },
  "perl": [
   [
    "5.40",
-   389
+   442
   ],
   [
    "5.36",
-   381
+   394
   ],
   [
    "5.32",
-   309
+   317
   ],
   [
    "5.28",
@@ -53,118 +53,343 @@
   ],
   [
    "5.24",
-   72
+   75
+  ],
+  [
+   "5.34",
+   42
+  ],
+  [
+   "5.20",
+   32
+  ],
+  [
+   "5.30",
+   23
+  ],
+  [
+   "5.42",
+   18
+  ],
+  [
+   "5.26",
+   18
+  ],
+  [
+   "5.44",
+   3
+  ],
+  [
+   "5.22",
+   3
+  ],
+  [
+   "5.18",
+   1
+  ],
+  [
+   "5.14",
+   1
   ]
  ],
  "modules": [
   [
    "FHEMWEB",
-   1692,
-   4467
+   1770,
+   4673,
+   0
   ],
   [
    "FileLog",
-   1659,
-   70408
+   1737,
+   73398,
+   1
   ],
   [
    "autocreate",
-   1633,
-   1641
+   1710,
+   1718,
+   0
   ],
   [
    "notify",
-   1617,
-   53150
+   1693,
+   55705,
+   0
   ],
   [
    "eventTypes",
-   1519,
-   1520
+   1593,
+   1594,
+   0
   ],
   [
    "dummy",
-   1494,
-   55521
-  ],
-  [
-   "SVG",
-   1393,
-   35759
+   1564,
+   62059,
+   0
   ],
   [
    "at",
-   1392,
-   23520
+   1459,
+   24753,
+   0
+  ],
+  [
+   "SVG",
+   1455,
+   37574,
+   0
   ],
   [
    "telnet",
-   1303,
-   1391
+   1379,
+   1471,
+   0
   ],
   [
    "DOIF",
-   1258,
-   41857
+   1316,
+   44137,
+   2
   ],
   [
    "allowed",
-   1188,
-   2949
+   1245,
+   3095,
+   0
   ],
   [
    "readingsGroup",
-   1173,
-   9681
-  ],
-  [
-   "weblink",
-   1020,
-   5940
+   1239,
+   10276,
+   0
   ],
   [
    "MQTT2_DEVICE",
-   1019,
-   29321
+   1076,
+   30933,
+   765
+  ],
+  [
+   "weblink",
+   1068,
+   6282,
+   0
   ],
   [
    "HTTPMOD",
-   814,
-   3827
+   862,
+   4071,
+   57
   ]
  ],
  "countries": [
   [
+   "DE",
    "Germany",
-   1474
+   1533
   ],
   [
+   "AT",
    "Austria",
-   87
+   90
   ],
   [
+   "CH",
    "Switzerland",
+   37
+  ],
+  [
+   "US",
+   "United States",
    28
   ],
   [
-   "United States",
-   27
-  ],
-  [
+   "NL",
    "Netherlands",
    20
   ],
   [
+   "IL",
    "Israel",
-   6
+   7
   ],
   [
+   "GB",
+   "United Kingdom",
+   7
+  ],
+  [
+   "BE",
+   "Belgium",
+   5
+  ],
+  [
+   "SE",
    "Sweden",
    5
   ],
   [
-   "United Kingdom",
+   "EE",
+   "Estonia",
    4
+  ],
+  [
+   "FR",
+   "France",
+   4
+  ],
+  [
+   "ES",
+   "Spain",
+   4
+  ],
+  [
+   "UA",
+   "Ukraine",
+   3
+  ],
+  [
+   "ZA",
+   "South Africa",
+   3
+  ],
+  [
+   "JP",
+   "Japan",
+   2
+  ],
+  [
+   "IT",
+   "Italy",
+   2
+  ],
+  [
+   "RU",
+   "Russian Federation",
+   2
+  ],
+  [
+   "LU",
+   "Luxembourg",
+   2
+  ],
+  [
+   "HU",
+   "Hungary",
+   2
+  ],
+  [
+   "IE",
+   "Ireland",
+   2
+  ],
+  [
+   "DK",
+   "Denmark",
+   1
+  ],
+  [
+   "HK",
+   "Hong Kong",
+   1
+  ],
+  [
+   "CZ",
+   "Czech Republic",
+   1
+  ],
+  [
+   "SK",
+   "Slovakia",
+   1
+  ],
+  [
+   "CN",
+   "China",
+   1
+  ],
+  [
+   "PL",
+   "Poland",
+   1
+  ],
+  [
+   "BG",
+   "Bulgaria",
+   1
+  ],
+  [
+   "TR",
+   "Turkey",
+   1
+  ]
+ ],
+ "regions": [
+  [
+   "Nordrhein-Westfalen",
+   251
+  ],
+  [
+   "Bayern",
+   199
+  ],
+  [
+   "Niedersachsen",
+   118
+  ],
+  [
+   "Baden-Wurttemberg",
+   106
+  ],
+  [
+   "Hessen",
+   100
+  ],
+  [
+   "Schleswig-Holstein",
+   81
+  ],
+  [
+   "Berlin",
+   70
+  ],
+  [
+   "Sachsen",
+   48
+  ],
+  [
+   "Rheinland-Pfalz",
+   46
+  ],
+  [
+   "Thuringen",
+   29
+  ],
+  [
+   "Hamburg",
+   28
+  ],
+  [
+   "Brandenburg",
+   25
+  ],
+  [
+   "Mecklenburg-Vorpommern",
+   17
+  ],
+  [
+   "Sachsen-Anhalt",
+   15
+  ],
+  [
+   "Bremen",
+   10
+  ],
+  [
+   "Saarland",
+   9
   ]
  ]
 }

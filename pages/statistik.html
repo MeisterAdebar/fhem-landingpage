@@ -16,14 +16,15 @@
 <div class="bar" title="{age365} ({age365pct})"><span class="barlbl" data-i18n="stAge365"></span><span class="bartrack"><i style="width:{age365p}%"></i></span><span class="barnum"><b class="barval">{age365}</b><span class="barpct">{age365pct}</span></span></div>
 <div class="bar" title="{age999} ({age999pct})"><span class="barlbl" data-i18n="stAge999"></span><span class="bartrack"><i style="width:{age999p}%"></i></span><span class="barnum"><b class="barval">{age999}</b><span class="barpct">{age999pct}</span></span></div>
 </div></div>
-<div class="statbox"><h3 data-i18n="stGeoH"></h3><div class="bars" id="statgeo"></div></div>
+<div class="statbox"><h3 data-i18n="stRegH"></h3><div class="bars" id="statreg"></div><p class="note regnote">{t:stRegNote}</p></div>
 <div class="statbox"><h3 data-i18n="stPerlH"></h3><div class="bars" id="statperl"></div></div>
 </div>
+<div class="statbox"><h3 data-i18n="stGeoH"></h3><div class="bars" id="statgeo"></div></div>
 <div class="statbox" id="module"><h3 data-i18n="stModH"></h3>
 <p class="note modnote" data-i18n="stModNote"></p>
 <input id="modsearch" type="search" placeholder="{t:stModSearch}" aria-label="{t:stModSearch}" hidden>
 <div id="modcount" class="note" aria-live="polite" data-suffix="{t:stModCount}"></div>
-<div class="modscroll"><table class="stattable" id="modtable"><thead><tr><th data-sort="name" data-i18n="stColMod"></th><th data-sort="inst" aria-sort="descending" data-i18n="stColInst"></th><th data-sort="def" data-i18n="stColDef"></th></tr></thead><tbody id="statmods"></tbody></table></div>
+<div class="modscroll"><table class="stattable" id="modtable" data-none="{t:stModelNone}" data-error="{t:stModelError}"><thead><tr><th data-sort="name" data-i18n="stColMod"></th><th data-sort="inst" aria-sort="descending" data-i18n="stColInst"></th><th data-sort="def" data-i18n="stColDef"></th><th data-sort="models" data-i18n="stColModels"></th></tr></thead><tbody id="statmods"></tbody></table></div>
 </div>
 <p class="note"><span data-i18n="stNoteA"></span> {statDate} UTC, <span data-i18n="stNoteB"></span> {statSince}. <span data-i18n="stNoteC"></span> <a href="https://fhem.de/stats/statistics.html" target="_blank" rel="noopener">fhem.de</a>.</p>
 </div>
@@ -33,14 +34,33 @@
 // searchable by name and short description.
 (() => {
   const body = document.querySelector('#statmods'), search = document.querySelector('#modsearch');
-  const count = document.querySelector('#modcount'), heads = document.querySelectorAll('#modtable th[data-sort]');
+  const table = document.querySelector('#modtable'), count = document.querySelector('#modcount'), heads = document.querySelectorAll('#modtable th[data-sort]');
   const loc = document.documentElement.lang === 'en' ? 'en-US' : 'de-DE';
-  const column = {name: 0, inst: 1, def: 2};
+  const column = {name: 0, inst: 1, def: 2, models: 3};
   const lang = document.documentElement.lang === 'en' ? 1 : 0;
-  let mods = [], texts = {}, sort = 'inst', dir = -1;
+  let mods = [], texts = {}, models, sort = 'inst', dir = -1;
+  const load = name => fetch('/data/' + name + '.json').then(r => r.ok ? r.json() : Promise.reject());
+  // Opens or closes the list of models below a module row. Loaded on first use only.
+  const toggle = (button, tr, m) => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', !open);
+    if (open) { tr.nextSibling.remove(); return; }
+    const row = document.createElement('tr'), cell = row.insertCell(), list = document.createElement('ul');
+    cell.colSpan = 4;
+    list.className = 'modellist';
+    cell.append(list);
+    tr.after(row);
+    models ??= load('models');
+    models.then(all => list.append(...all[m[0]].map(([name, inst]) => {
+      const li = document.createElement('li'), num = document.createElement('b');
+      num.textContent = inst.toLocaleString(loc);
+      li.append(name || table.dataset.none, num);
+      return li;
+    }))).catch(() => { models = undefined; list.textContent = table.dataset.error; });
+  };
   const render = () => {
     const q = search.value.toLowerCase().trim(), c = column[sort];
-    const words = q.split(/\s+/), rows = mods.filter(m => words.every(w => m[3].includes(w)))
+    const words = q.split(/\s+/), rows = mods.filter(m => words.every(w => m[4].includes(w)))
       .sort((a, b) => dir * (c ? a[c] - b[c] : a[0].localeCompare(b[0], loc)));
     body.replaceChildren(...rows.map(m => {
       const tr = document.createElement('tr');
@@ -55,18 +75,27 @@
       // Modules missing in the statistics have at most one known installation.
       tr.insertCell().textContent = m[1] ? m[1].toLocaleString(loc) : '< 2';
       tr.insertCell().textContent = m[1] ? m[2].toLocaleString(loc) : '';
+      const cell = tr.insertCell();
+      if (m[3]) {
+        const button = document.createElement('button');
+        button.className = 'modelbtn';
+        button.textContent = m[3].toLocaleString(loc);
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', m[0] + ': ' + button.textContent + ' ' + heads[3].textContent);
+        button.addEventListener('click', () => toggle(button, tr, m));
+        cell.append(button);
+      }
       return tr;
     }));
     count.textContent = rows.length.toLocaleString(loc) + count.dataset.suffix;
   };
   search.hidden = false;
-  const load = name => fetch('/data/' + name + '.json').then(r => r.ok ? r.json() : Promise.reject());
   Promise.all([load('modules'), load('summaries').catch(() => ({}))]).then(([d, t]) => {
     texts = t;
     const known = new Set(d.map(m => m[0]));
-    // Fourth value: search text (name plus both descriptions).
-    mods = d.concat(Object.keys(t).filter(n => !known.has(n)).map(n => [n, 0, 0]))
-      .map(m => [...m.slice(0, 3), [m[0], ...(t[m[0]] || [])].join(' ').toLowerCase()]);
+    // Fifth value: search text (name plus both descriptions).
+    mods = d.concat(Object.keys(t).filter(n => !known.has(n)).map(n => [n, 0, 0, 0]))
+      .map(m => [...m.slice(0, 4), [m[0], ...(t[m[0]] || [])].join(' ').toLowerCase()]);
     render();
     search.addEventListener('input', render);
     heads.forEach(th => th.addEventListener('click', () => {

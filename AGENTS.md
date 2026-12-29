@@ -32,7 +32,8 @@ and why some things are the way they are.
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/release.json` | current FHEM version, the only place for it |
-| `data/stats.json`, `statistics.json`, `modules.json` | snapshots for the module count and the statistics page |
+| `data/stats.json`, `statistics.json`, `modules.json`, `models.json` | snapshots for the module count and the statistics page |
+| `data/countries-de.json` | German country names by ISO code, for the statistics page |
 | `data/summaries.json` | short module descriptions, collected from the FHEM release by `tools/update-summaries.sh` |
 | `data/contributors.json` | maintainers and files, collected from MAINTAINER.txt on fhem.de by `tools/update-contributors.sh` |
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
@@ -61,6 +62,8 @@ Every change to texts, version or figures needs a new build.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
   nearest ten.
+- **Statistics:** `tools/update-statistics.sh` fetches everything the old statistics page shows, without
+  a top list. It drops model names that look like keys or vehicle identification numbers. Keep that filter.
 - **Module search:** the list on the statistics page is generated from `modules.json` and
   `summaries.json`. Do not edit descriptions there, they come from the modules themselves.
   The systems on the start page (`systems.json`) remain a selection maintained by hand.
@@ -119,6 +122,7 @@ Every change to texts, version or figures needs a new build.
   Shelly is a manufacturer. In the systems section, the four large cards only show standards
   (Zigbee, Z-Wave, KNX, MQTT). The chip list is grouped by type: standards, manufacturers,
   device types, software and services.
+- In German texts write „Smartphone“, not „Handy“. In English „phone“ is fine.
 - External links open in a new tab (`target="_blank" rel="noopener"`). Check that the
   address is reachable before adding it.
 - No private data in texts, examples or screenshots.
