@@ -63,8 +63,9 @@ Every change to texts, version or figures needs a new build.
 - **Clickable objects in the living room picture:** `data/room.json`, positions in units of `raum.svg`
   (1000 × 680, centre plus width and height), `systems` takes names from `systems.json`, `links` any other
   address. Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
-  `raum.svg`, move it here too. Plain `<details>`, works without JavaScript. No visible dots, objects only
-  light up on hover (mouse only, otherwise phones may need two taps).
+  `raum.svg`, move it here too. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  light up on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped.
+  Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
