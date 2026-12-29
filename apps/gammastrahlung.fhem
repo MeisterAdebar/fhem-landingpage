@@ -1,0 +1,74 @@
+#% BEGIN
+#% api_version: 1
+#% id: gammastrahlung
+#% title: Gamma radiation
+#% title_DE: Gammastrahlung
+#% version: "1.0"
+#% category: Environment
+#% category_DE: Umwelt
+#% summary: Gamma ambient dose rate at a nearby BfS monitoring station
+#% summary_DE: Gamma-Ortsdosisleistung einer nahegelegenen BfS-Messstation
+#% description: |
+#%   Retrieves hourly gamma ambient dose rate data from the BfS monitoring network.
+#%   Offers the four nearest operational monitoring stations.
+#% description_DE: |
+#%   Ruft Stundenmittelwerte der Gamma-Ortsdosisleistung aus dem ODL-Messnetz des BfS ab.
+#%   Bietet die vier nächstgelegenen in Betrieb befindlichen Messstationen zur Auswahl an.
+#% requires:
+#%   modules:
+#%     - HTTPMOD
+#% dialog:
+#%   - id: home
+#%     type: location
+#%     label: Location
+#%     label_DE: Standort
+#%     help: Reference location for sorting stations by distance.
+#%     help_DE: Bezugsstandort für die Entfernungssortierung der Messstationen.
+#%     default: global
+#%   - id: station
+#%     type: select
+#%     label: Monitoring station
+#%     label_DE: Messstation
+#%     help: Select one of the four nearest operational monitoring stations.
+#%     help_DE: Eine der vier nächstgelegenen aktiven Messstationen auswählen.
+#%     source:
+#%       type: json
+#%       url: 'https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&srsName=EPSG:4326'
+#%       path: features
+#%       filter:
+#%         properties.site_status: '1'
+#%       label: '${item.properties.name} (${item.distance} km, ${item.properties.kenn})'
+#%       value: properties.kenn
+#%       sort:
+#%         type: distance
+#%         reference: '${home}'
+#%         latitude: geometry.coordinates.1
+#%         longitude: geometry.coordinates.0
+#%       limit: 4
+#%     default: first
+#%   - id: devicename
+#%     type: devicename
+#%     label: Device name
+#%     label_DE: Device-Name
+#%     default: A.Gamma
+#%   - id: room
+#%     type: text
+#%     label: FHEM room
+#%     label_DE: FHEM-Raum
+#%     default: Aussenbereich
+#%   - id: group
+#%     type: text
+#%     label: FHEM group
+#%     label_DE: FHEM-Gruppe
+#%     default: Strahlung
+#% END
+
+# Requires AppInstaller extensions: source.path, array indices, source.limit.
+defmod ${devicename} HTTPMOD https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_timeseries_odl_1h&outputFormat=application/json&viewparams=kenn:${station}&sortBy=end_measure+D&maxFeatures=1 3600
+attr ${devicename} group ${group}
+attr ${devicename} reading01JSON features_01_properties_value
+attr ${devicename} reading01Name dose
+attr ${devicename} reading02JSON features_01_properties_end_measure
+attr ${devicename} reading02Name timestamp
+attr ${devicename} room ${room}
+attr ${devicename} stateFormat dose µSv/h

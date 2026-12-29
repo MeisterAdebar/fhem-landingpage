@@ -1,0 +1,52 @@
+#% BEGIN
+#% api_version: 1
+#% id: uvindex
+#% title: UV index forecast
+#% title_DE: UV-Index-Prognose
+#% version: '1.0'
+#% category: Umwelt
+#% summary: Regional UV index forecast
+#% summary_DE: Regionale UV-Index-Prognose
+#% description: Retrieves regional UV forecasts from BfS.
+#% description_DE: Ruft regionale UV-Prognosen des BfS ab.
+#% requires:
+#%   modules:
+#%     - HTTPMOD
+#% dialog:
+#%   - id: region
+#%     type: text
+#%     label: Forecast region
+#%     label_DE: Vorhersageregion
+#%     help: Exact German region name in the forecast table.
+#%     help_DE: Exakter deutscher Regionsname in der Prognosetabelle.
+#%     default: Süddeutschland West
+#%   - id: devicename
+#%     type: devicename
+#%     label: Device name
+#%     label_DE: Device-Name
+#%     default: A.UVI
+#%   - id: room
+#%     type: text
+#%     label: Room
+#%     label_DE: Raum
+#%     default: Aussenbereich
+#%   - id: group
+#%     type: text
+#%     label: Group
+#%     label_DE: Gruppe
+#%     default: Strahlung
+#% END
+
+defmod ${devicename} HTTPMOD https://www.bfs.de/DE/themen/opt/uv/uv-index/prognose/prognose_node.html 21600
+attr ${devicename} group ${group}
+attr ${devicename} reading01Name uv_index
+attr ${devicename} reading01XPath //tr[td/p/text()='${region}']/td[2]
+attr ${devicename} reading02Name sunstate
+attr ${devicename} reading02XPath //tr[td/p/text()='${region}']/td[3]
+attr ${devicename} reading03Name period
+attr ${devicename} reading03XPath //h4[contains(text(),'20')]
+attr ${devicename} room ${room}
+attr ${devicename} showError 1
+attr ${devicename} stateFormat Heute UV-Index uv_index-1
+attr ${devicename} timeout 5
+attr ${devicename} userReadings today {"UV-Index ".ReadingsVal("$name","uv_index-1","")}, tomorrow {"UV-Index ".ReadingsVal("$name","uv_index-2","")}, twodays {"UV-Index ".ReadingsVal("$name","uv_index-3","")}
