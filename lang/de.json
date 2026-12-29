@@ -17,6 +17,8 @@
   "rm_blinds_p": "Fahren nach Sonnenstand, Temperatur oder Uhrzeit.",
   "rm_aircon": "Klimaanlage",
   "rm_aircon_p": "Viele Geräte lassen sich über WLAN oder Infrarot steuern.",
+  "rm_book": "Buch: Smart Home mit FHEM",
+  "rm_book_p": "Von Peter A. Henning. Zum Nachlesen, wenn du tiefer einsteigen möchtest.",
   "rm_server": "Hier läuft FHEM",
   "rm_server_p": "Ein kleiner Rechner im Regal genügt. Der Router kann zum Beispiel melden, wer zu Hause ist.",
   "rm_climate": "Raumklima",

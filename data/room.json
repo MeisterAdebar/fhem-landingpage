@@ -2,6 +2,7 @@
   {"id": "light", "x": 619, "y": 194, "w": 116, "h": 54, "radius": "45% 45% 20% 20%", "skew": 0, "systems": ["Philips Hue", "Zigbee2MQTT", "Shelly", "Tasmota"]},
   {"id": "blinds", "x": 812, "y": 137, "w": 250, "h": 136, "radius": "6px", "skew": -5.5, "systems": ["Homematic / Homematic IP", "EnOcean", "Shelly", "RFXCOM / RFXtrx"]},
   {"id": "aircon", "x": 104, "y": 85, "w": 162, "h": 52, "radius": "8px", "skew": 12.2, "links": [["Daikin", "https://wiki.fhem.de/wiki/HTTPMOD_Beispielkonfiguration_zur_Anbindung_einer_Daikin_Klimaanlage_mit_WLAN-Modul"]], "systems": ["LIRC"]},
+  {"id": "book", "x": 43.5, "y": 199.5, "w": 22, "h": 62, "radius": "5px", "skew": 8, "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
   {"id": "server", "x": 69, "y": 292, "w": 106, "h": 50, "radius": "8px", "skew": 0, "systems": ["FRITZ!Box & DECT"]},
   {"id": "climate", "x": 397, "y": 290, "w": 48, "h": 38, "radius": "7px", "skew": -3, "systems": ["1-Wire", "Zigbee2MQTT", "MySensors", "Wetterdienste"]},
   {"id": "audio", "x": 352, "y": 343, "w": 42, "h": 46, "radius": "10px", "skew": 0, "systems": ["Alexa", "Sonos", "Apple Home (HomeKit)"]},

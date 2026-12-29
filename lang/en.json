@@ -17,6 +17,8 @@
   "rm_blinds_p": "They move with the position of the sun, the temperature or the time.",
   "rm_aircon": "Air conditioning",
   "rm_aircon_p": "Many units can be controlled by Wi-Fi or infrared.",
+  "rm_book": "Book: Smart Home mit FHEM",
+  "rm_book_p": "By Peter A. Henning, in German. A good read if you want to dig deeper.",
   "rm_server": "FHEM runs here",
   "rm_server_p": "A small computer on the shelf is enough. The router can tell who is at home, for example.",
   "rm_climate": "Room climate",
