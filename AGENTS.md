@@ -17,7 +17,8 @@ and why some things are the way they are.
 - **Everything essential works without JavaScript:** navigation, mobile menu (checkbox),
   language selection (`<details>` with real links), all content.
 - JavaScript is only an extra. Currently: closing the menu after a click, copy buttons
-  (download, applications), search and sorting of the module table (statistics). Controls that need
+  (download, applications), search and sorting of the module table (statistics), closing the cards in the
+  living room picture with Escape or a tap outside the picture. Controls that need
   JavaScript stay hidden without it.
 - Icons come from the inline SVG sprite in `index.html` (`<use href="#i-…">`,
   `currentColor`), no Unicode symbols or icon fonts.
@@ -31,6 +32,7 @@ and why some things are the way they are.
 | `pages/*.html` | `<main>` content of the subpages download, applications, statistics, contributors, legal notice; `copy.inc.html` is the shared copy button script |
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
+| `data/room.json` | clickable objects in the living room picture: position, size, links |
 | `data/release.json` | current FHEM version, the only place for it |
 | `data/stats.json`, `statistics.json`, `modules.json`, `models.json` | snapshots for the module count and the statistics page |
 | `data/countries-de.json` | German country names by ISO code, for the statistics page |
@@ -58,6 +60,11 @@ Every change to texts, version or figures needs a new build.
 - **Add a system:** entry in `data/systems.json` (`cat`: `standard`, `brand`, `kind` or
   `service`; for generic terms also `name_en`) and a description `sys_<Name>` in both
   language files. Sorting happens during the build.
+- **Clickable objects in the living room picture:** `data/room.json`, positions in units of `raum.svg`
+  (1000 × 680, centre plus width and height), `systems` takes names from `systems.json`, `links` any other
+  address. Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
+  `raum.svg`, move it here too. Plain `<details>`, works without JavaScript. No visible dots, objects only
+  light up on hover (mouse only, otherwise phones may need two taps).
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
