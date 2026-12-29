@@ -126,13 +126,18 @@ Every change to texts, version or figures needs a new build.
 - External links open in a new tab (`target="_blank" rel="noopener"`). Check that the
   address is reachable before adding it.
 - No private data in texts, examples or screenshots.
-- User interfaces: there are only pictures of the web front end (FHEMWEB) and FHEM Studio,
-  stored in `img/`. All other interfaces are listed below them as links only, which saves
-  maintenance. New pictures use the light theme with the menu hidden, and only come from
-  demos (`fhem.cfg.demo` or the linked live demos), never from a private installation.
-- Links in „Weitere Oberflächen“ lead to where people can get to know and obtain the
-  interface: wiki page or project page (e.g. GitHub). If neither exists, temporarily the
-  forum thread. Do not link to single pictures or only to a demo.
+- User interfaces: the web front end (FHEMWEB) ships with FHEM and stands alone at the top.
+  Below it, under „Weitere Oberflächen aus der Community“, an interface gets a tile with a picture only if
+  it has a public live demo (currently FHEM Studio and HomePulse), at most two tiles per row.
+  In every tile the live demo is the first link, then wiki or GitHub.
+  All others are listed below as links only, which saves maintenance.
+- `img/frontend-wide.webp` (1920 × 720) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
+  the one for phones. Change both together.
+- Pictures in `img/` (tiles 1050 × 600) use the light theme with the menu hidden, and only come
+  from demos (`fhem.cfg.demo` or the linked live demos), never from a private installation.
+- The links below lead to where people can get to know and obtain the interface: wiki page
+  or project page (e.g. GitHub). If neither exists, temporarily the forum thread. Do not
+  link to single pictures.
 
 ## Checks before publishing
 
@@ -162,5 +167,4 @@ Every change to texts, version or figures needs a new build.
 
 - The AppInstaller module is not part of FHEM yet. Once it is, remove the notice (`aWarn`) on the
   applications page and check the commands and links there.
-- HomePulse temporarily links to the forum thread. Switch to wiki or repo once there is a page.
 - A new hero picture.
