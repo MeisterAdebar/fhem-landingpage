@@ -89,7 +89,7 @@ Every change to texts, version or figures needs a new build.
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
-  pendant lamp, orange globe lamp, display, radiator, floor heating and air conditioner. Vary the sentences, do not start all three with „Wenn …“.
+  pendant lamp, orange globe lamp, display, radiator and air conditioner. Vary the sentences, do not start all three with „Wenn …“.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. The small lines
   above the headings (`.tag`) deliberately stay on the left.
 - **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
