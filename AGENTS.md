@@ -64,7 +64,8 @@ Every change to texts, version or figures needs a new build.
   (1000 × 680, centre plus width and height), `systems` takes names from `systems.json`, `links` any other
   address. Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `raum.svg`, move it here too. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
-  light up on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped.
+  light up on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
+  and the badge with the click hint (`hBadge`) is hidden.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
