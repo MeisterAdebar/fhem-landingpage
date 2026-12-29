@@ -23,7 +23,7 @@ Diskussion: [Forum-Thread „Die Zukunft von FHEM"](https://forum.fhem.de/)
   Englisch unter `/en/`, jeweils mit `hreflang`-Alternates. Die Texte liegen in Übersetzungsdateien (`lang/de.json`,
   `lang/en.json`, Deutsch als Rückfall), die Systemliste in
   `data/systems.json`. Der Inhalt ist in die Seiten eingebacken.
-- **Ohne JavaScript nutzbar:** auch Handy-Menü und Sprachwahl. JavaScript ergänzt nur
+- **Ohne JavaScript nutzbar:** auch Smartphone-Menü und Sprachwahl. JavaScript ergänzt nur
   Kopierknöpfe (Download, Anwendungen) sowie Suche und Sortierung der Modultabelle (Statistik).
 - **Heller und dunkler Modus** nach Systemeinstellung.
 - **Zentrale Daten:** die aktuelle Version (Nummer, Datum, Download-Dateien, Install-Befehl)
