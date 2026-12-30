@@ -30,6 +30,7 @@ import hashlib
 import os
 import re
 import shutil
+import sys
 from datetime import date
 
 HOST = "https://fhem-design.tailcab18f.ts.net"
@@ -492,6 +493,18 @@ def sitemap(pages):
     )
 
 
+def preview_hash(page):
+    """Fingerprint of what vorschau.png shows: header, hero without the clickable
+    cards, the strip below, their styles and the living room picture."""
+    css = re.sub(r"/\*compare\*/.*?/\*/compare\*/", "", page[page.index("<style"):page.index("</style>")], flags=re.S)
+    rules = re.findall(r"[^{}]*(?::root|header|nav|\.(?:hero|band|copy|art|btn|tag|logo|brand|actions)\b|h1)[^{}]*\{[^}]*\}", css)
+    start = page.index("<header")
+    seen = page[start:page.index("</div>", page.index('<div class="band">'))]
+    seen = re.sub(r'<details name="room".*?</details>|<div class="badge".*?</div>|\bhref="(?!#i-)[^"]*"', "", seen, flags=re.S)
+    with open(os.path.join(ROOT, "raum.svg"), "rb") as f:
+        return hashlib.sha256("\n".join(rules + [seen]).encode("utf-8") + f.read()).hexdigest()
+
+
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     # Shell an <main> aufteilen: pre endet mit dem oeffnenden <main>-Tag,
@@ -545,6 +558,13 @@ def main():
         (outfile, render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg_for(kind, lang)))
         for outfile, kind, lang, inner in jobs
     ]
+    # vorschau.png is a screenshot, so it does not follow changes by itself.
+    stamp = os.path.join(ROOT, "tools", "preview.sha256")
+    current = preview_hash(pages[0][1])
+    if "--stamp-preview" in sys.argv[1:]:
+        with open(stamp, "w", encoding="utf-8") as f:
+            f.write(current + "\n")
+    old = open(stamp, encoding="utf-8").read().strip() if os.path.exists(stamp) else ""
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "en"))
@@ -572,6 +592,9 @@ def main():
     ]))
 
     print("build: dist/ geschrieben (Start + Statistik + Download + Anwendungen + Mitwirkende + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+
+    if old != current:
+        print("build: ACHTUNG, vorschau.png ist veraltet, bitte tools/update-preview.sh ausfuehren")
 
 
 if __name__ == "__main__":

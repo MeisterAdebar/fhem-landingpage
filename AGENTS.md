@@ -49,7 +49,8 @@ and why some things are the way they are.
 | `tools/build.py` | generates `dist/` with twelve pages (six per language), `robots.txt`, `sitemap.xml` |
 | `tools/nightly.sh WEBROOT` | cron job after a handover: latest release from the repository, then `update-all.sh` |
 | `tools/update-all.sh [WEBROOT]` | runs all update scripts, builds, checks and installs. A failing source keeps its old data, a failing build changes nothing |
-| `tools/update-*.sh` | fetch one kind of figures each; a new one also needs a `step` and a size check in `update-all.sh` |
+| `tools/update-preview.sh` | takes a new screenshot for `vorschau.png`, run by hand, needs Chrome or Chromium |
+| `tools/update-*.sh` | the others fetch one kind of figures each; a new one also needs a `step` and a size check in `update-all.sh` |
 
 `dist/` is generated. Never edit it by hand and do not commit it.
 
@@ -95,6 +96,9 @@ Every change to texts, version or figures needs a new build.
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
   A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).
   The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files.
+- **Picture for shared links:** `vorschau.png` shows the top of the German start page. If the living room, the
+  menu, the headline or the strip below changes, the build prints a warning. Then run
+  `tools/update-preview.sh`, look at the picture and commit it together with `tools/preview.sha256`.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
