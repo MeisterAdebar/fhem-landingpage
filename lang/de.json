@@ -150,7 +150,7 @@
   "endBtn2": "FHEM herunterladen",
   "footSpan": "FHEM · Open Source Hausautomation (GPL v2) · © Rudolf Koenig &amp; <a href=\"mitwirkende.html\"><u>Mitwirkende</u></a>",
   "footImp": "Impressum / Datenschutz",
-  "pageTitle": "FHEM – Smart Home zum Mitgestalten",
+  "pageTitle": "FHEM: Offenes Smart Home, keine Cloud nötig",
   "metaDescription": "FHEM ist ein kostenloser, quelloffener Server für die Hausautomation. Er verbindet Geräte vieler Hersteller lokal bei dir zu Hause, ganz nach deinen Regeln.",
   "dWarn": "Diese Wege richten FHEM neu ein, nicht für ein Update. Ein laufendes FHEM aktualisierst du mit dem Befehl <a href=\"https://fhem.de/commandref_modular_DE.html#update\" target=\"_blank\" rel=\"noopener\"><u><code>update</code> ↗</u></a>.<br>Alle Schritte als root oder mit <code>sudo</code>.",
   "dRecBadge": "Empfohlen",
