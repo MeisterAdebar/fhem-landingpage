@@ -5,7 +5,7 @@
 Ein Community-Entwurf für eine modernere Startseite von [fhem.de](https://fhem.de).
 Kein offizielles Projekt des FHEM e.V., sondern ein Vorschlag zur Diskussion im Forum.
 
-![Vorschau der Startseite](vorschau.png)
+![Vorschau der Startseite](preview.png)
 
 ## Herkunft
 

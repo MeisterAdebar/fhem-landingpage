@@ -1,5 +1,5 @@
 #!/bin/sh
-# Takes a new screenshot of the start page for vorschau.png (1200 x 630), the picture
+# Takes a new screenshot of the start page for preview.png (1200 x 630), the picture
 # that messengers and social networks show when somebody shares the link.
 # Run it by hand when build.py reports that the picture is outdated, then look at it.
 # Needs Chrome or Chromium, so it belongs on the computer of whoever edits the site and
@@ -58,8 +58,8 @@ with open(shot, "rb") as f:
     size = struct.unpack(">II", f.read(24)[16:])
 if size != (1200, 630) or os.path.getsize(shot) < 100000:
     sys.exit("update-preview: screenshot looks wrong (%d x %d), keeping the old picture" % size)
-shutil.copyfile(shot, os.path.join(root, "vorschau.png"))
+shutil.copyfile(shot, os.path.join(root, "preview.png"))
 PY
 
 python3 "$DIR/tools/build.py" --stamp-preview >/dev/null
-echo "update-preview: vorschau.png renewed, please have a look at it"
+echo "update-preview: preview.png renewed, please have a look at it"

@@ -10,7 +10,7 @@
 # data/systems.json, version in data/release.json, module count in data/stats.json,
 # statistics snapshot in data/statistics.json (tools/update-statistics.sh).
 #
-# The legal notice (pages/impressum.html) is deliberately noindex and not in the
+# The legal notice (pages/imprint.html) is deliberately noindex and not in the
 # sitemap while this is a draft.
 #
 # The applications page lists the metadata of apps/*.fhem (AppInstaller format).
@@ -37,7 +37,7 @@ HOST = "https://fhem-design.tailcab18f.ts.net"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 CATS = ["standard", "brand", "kind", "service"]
-ASSETS = ["raum.svg", "vorschau.png"]
+ASSETS = ["room.svg", "preview.png"]
 DATADIRS = ["lang", "data", "img"]
 
 
@@ -117,8 +117,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     modules = (stats or {}).get("modules")
     h = pre + inner + post
     # Version in the address, so that browsers fetch a changed picture right away.
-    with open(os.path.join(ROOT, "raum.svg"), "rb") as f:
-        h = h.replace("url(/raum.svg)", "url(/raum.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
+    with open(os.path.join(ROOT, "room.svg"), "rb") as f:
+        h = h.replace("url(/room.svg)", "url(/room.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
 
     # 1) Fill all data-i18n elements (they are empty in the template).
     # The key may be followed by further attributes (target, rel, ...).
@@ -152,7 +152,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     h = h.replace('id="systems">', 'id="systems">' + groups)
 
     # 3b) Clickable objects in the living room picture (data/room.json, positions
-    # in units of raum.svg). Plain <details>, so this works without JavaScript.
+    # in units of room.svg). Plain <details>, so this works without JavaScript.
     if 'id="spots">' in h:
         byname = {o["name"]: o for o in systems}
         spots = ""
@@ -324,7 +324,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         con = cfg["contributors"]
         names = sorted({n for f in con["files"] for n in f[1]}, key=str.casefold)
         # Full page address: a bare "#..." would be redirected to the start page below.
-        here = ("/en/" if lang == "en" else "/") + "mitwirkende.html"
+        here = ("/en/" if lang == "en" else "/") + "contributors.html"
         h = h.replace('id="people">', 'id="people">' + "".join(
             '<a class="syschip" href="%s#by-%s">%s</a>' % (here, esc(n), esc(n)) for n in names))
         # Click on a name filters the table without JavaScript: the link targets a hidden line
@@ -446,11 +446,11 @@ def cfg_for(kind, lang):
     # Subpages with the same shell: navigation anchors lead to the start page, the
     # language selection stays on the respective subpage.
     subpages = {
-        "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
+        "stats": ("statistics.html", "statPageTitle", "statMetaDescription"),
         "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
-        "apps": ("anwendungen.html", "appPageTitle", "appMetaDescription"),
-        "contributors": ("mitwirkende.html", "coPageTitle", "coMetaDescription"),
-        "imprint": ("impressum.html", "impPageTitle", "impMetaDescription"),
+        "apps": ("applications.html", "appPageTitle", "appMetaDescription"),
+        "contributors": ("contributors.html", "coPageTitle", "coMetaDescription"),
+        "imprint": ("imprint.html", "impPageTitle", "impMetaDescription"),
     }
     file_de, titlekey, desckey = subpages[kind]
     file_en = "en/" + file_de
@@ -492,14 +492,14 @@ def sitemap(pages):
 
 
 def preview_hash(page):
-    """Fingerprint of what vorschau.png shows: header, hero without the clickable
+    """Fingerprint of what preview.png shows: header, hero without the clickable
     cards, the strip below, their styles and the living room picture."""
     css = re.sub(r"/\*compare\*/.*?/\*/compare\*/", "", page[page.index("<style"):page.index("</style>")], flags=re.S)
     rules = re.findall(r"[^{}]*(?::root|header|nav|\.(?:hero|band|copy|art|btn|tag|logo|brand|actions)\b|h1)[^{}]*\{[^}]*\}", css)
     start = page.index("<header")
     seen = page[start:page.index("</div>", page.index('<div class="band">'))]
     seen = re.sub(r'<details name="room".*?</details>|<div class="badge".*?</div>|\bhref="(?!#i-)[^"]*"', "", seen, flags=re.S)
-    with open(os.path.join(ROOT, "raum.svg"), "rb") as f:
+    with open(os.path.join(ROOT, "room.svg"), "rb") as f:
         return hashlib.sha256("\n".join(rules + [seen]).encode("utf-8") + f.read()).hexdigest()
 
 
@@ -513,13 +513,13 @@ def main():
     pre = tpl[:i + len(A)]
     home_inner = tpl[i + len(A):j]
     post = tpl[j:]
-    stats_inner = open(os.path.join(ROOT, "pages", "statistik.html"), encoding="utf-8").read()
+    stats_inner = open(os.path.join(ROOT, "pages", "statistics.html"), encoding="utf-8").read()
     dl_inner = open(os.path.join(ROOT, "pages", "download.html"), encoding="utf-8").read()
 
-    imp_inner = open(os.path.join(ROOT, "pages", "impressum.html"), encoding="utf-8").read()
+    imp_inner = open(os.path.join(ROOT, "pages", "imprint.html"), encoding="utf-8").read()
 
-    app_inner = open(os.path.join(ROOT, "pages", "anwendungen.html"), encoding="utf-8").read()
-    con_inner = open(os.path.join(ROOT, "pages", "mitwirkende.html"), encoding="utf-8").read()
+    app_inner = open(os.path.join(ROOT, "pages", "applications.html"), encoding="utf-8").read()
+    con_inner = open(os.path.join(ROOT, "pages", "contributors.html"), encoding="utf-8").read()
     # Copy buttons shared by all pages that show commands.
     copy = open(os.path.join(ROOT, "pages", "copy.inc.html"), encoding="utf-8").read().rstrip("\n")
     dl_inner = dl_inner.replace("<!--copy-->", copy)
@@ -540,23 +540,23 @@ def main():
     jobs = [
         ("index.html", "home", "de", home_inner),
         (os.path.join("en", "index.html"), "home", "en", home_inner),
-        ("statistik.html", "stats", "de", stats_inner),
-        (os.path.join("en", "statistik.html"), "stats", "en", stats_inner),
+        ("statistics.html", "stats", "de", stats_inner),
+        (os.path.join("en", "statistics.html"), "stats", "en", stats_inner),
         ("download.html", "download", "de", dl_inner),
         (os.path.join("en", "download.html"), "download", "en", dl_inner),
-        ("anwendungen.html", "apps", "de", app_inner),
-        (os.path.join("en", "anwendungen.html"), "apps", "en", app_inner),
-        ("mitwirkende.html", "contributors", "de", con_inner),
-        (os.path.join("en", "mitwirkende.html"), "contributors", "en", con_inner),
-        ("impressum.html", "imprint", "de", imp_inner),
-        (os.path.join("en", "impressum.html"), "imprint", "en", imp_inner),
+        ("applications.html", "apps", "de", app_inner),
+        (os.path.join("en", "applications.html"), "apps", "en", app_inner),
+        ("contributors.html", "contributors", "de", con_inner),
+        (os.path.join("en", "contributors.html"), "contributors", "en", con_inner),
+        ("imprint.html", "imprint", "de", imp_inner),
+        (os.path.join("en", "imprint.html"), "imprint", "en", imp_inner),
     ]
     # Render everything first, so a failing check leaves the old dist/ intact.
     pages = [
         (outfile, render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg_for(kind, lang)))
         for outfile, kind, lang, inner in jobs
     ]
-    # vorschau.png is a screenshot, so it does not follow changes by itself.
+    # preview.png is a screenshot, so it does not follow changes by itself.
     stamp = os.path.join(ROOT, "tools", "preview.sha256")
     current = preview_hash(pages[0][1])
     if "--stamp-preview" in sys.argv[1:]:
@@ -581,18 +581,18 @@ def main():
     open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(sitemap([
         (HOST + "/", HOST + "/", HOST + "/en/"),
         (HOST + "/en/", HOST + "/", HOST + "/en/"),
-        (HOST + "/statistik.html", HOST + "/statistik.html", HOST + "/en/statistik.html"),
-        (HOST + "/en/statistik.html", HOST + "/statistik.html", HOST + "/en/statistik.html"),
+        (HOST + "/statistics.html", HOST + "/statistics.html", HOST + "/en/statistics.html"),
+        (HOST + "/en/statistics.html", HOST + "/statistics.html", HOST + "/en/statistics.html"),
         (HOST + "/download.html", HOST + "/download.html", HOST + "/en/download.html"),
         (HOST + "/en/download.html", HOST + "/download.html", HOST + "/en/download.html"),
-        (HOST + "/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
-        (HOST + "/en/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
+        (HOST + "/applications.html", HOST + "/applications.html", HOST + "/en/applications.html"),
+        (HOST + "/en/applications.html", HOST + "/applications.html", HOST + "/en/applications.html"),
     ]))
 
     print("build: wrote dist/ (start, statistics, download, applications, contributors, legal notice, each de/en, assets, robots.txt, sitemap.xml) for HOST=%s" % HOST)
 
     if old != current:
-        print("build: WARNING, vorschau.png is outdated, please run tools/update-preview.sh")
+        print("build: WARNING, preview.png is outdated, please run tools/update-preview.sh")
 
 
 if __name__ == "__main__":

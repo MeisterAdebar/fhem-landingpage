@@ -15,7 +15,7 @@ WEB=${1:-}
 FAILED=0
 
 if [ -n "$WEB" ]; then
-  if ! grep -qs 'raum\.svg' "$WEB/index.html" || [ ! -f "$WEB/statistik.html" ]; then
+  if ! grep -qs 'id="spots"' "$WEB/index.html" || [ ! -f "$WEB/download.html" ]; then
     echo "update-all: $WEB does not contain this site yet, giving up" >&2
     exit 1
   fi
@@ -98,7 +98,7 @@ fi
 python3 "$TMP/site/tools/build.py" || { echo "update-all: build failed, nothing changed" >&2; exit 1; }
 
 # All pages complete? Every German page needs its English counterpart.
-for page in index statistik download anwendungen mitwirkende impressum; do
+for page in index statistics download applications contributors imprint; do
   for file in "$page.html" "en/$page.html"; do
     if ! tail -c 200 "$TMP/site/dist/$file" | grep -q '</html>' || [ "$(wc -c <"$TMP/site/dist/$file")" -lt 20000 ]; then
       echo "update-all: $file is incomplete, nothing changed" >&2

@@ -5,7 +5,7 @@
 A community draft for a more modern start page of [fhem.de](https://fhem.de).
 Not an official project of FHEM e.V., but a proposal for discussion in the forum.
 
-![Preview of the start page](vorschau.png)
+![Preview of the start page](preview.png)
 
 ## Origin
 
