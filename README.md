@@ -54,6 +54,17 @@ Die Zieladresse steht als `HOST`-Konstante oben in `tools/build.py`; für einen
 echten Einsatz dort auf die finale Domain ändern und neu bauen, dann stimmen
 `canonical`, Open Graph, `hreflang` und `sitemap.xml`.
 
+## Betrieb auf einem Server
+
+Für einen späteren Betrieb ist ein nächtlicher Ablauf vorbereitet, im Entwurf läuft er nicht:
+
+- `tools/nightly.sh WEBROOT` holt den jüngsten Commit mit einem Tag `release*` aus dem Repo und ruft
+  dann `tools/update-all.sh` auf. Commits ohne Tag gehen nicht online.
+- `tools/update-all.sh [WEBROOT]` holt Statistik, Modulzahl, Betreuer und FHEM-Version, baut und prüft
+  die Seite und kopiert geänderte Dateien. Klappt etwas nicht, bleibt der alte Stand stehen.
+
+Nötig sind git, Python 3, curl und ein Cronjob. Die Einrichtung steht oben in `tools/nightly.sh`.
+
 ## Mitarbeiten
 
 Regeln, Aufbau und Gestaltungsentscheidungen stehen in [AGENTS.md](AGENTS.md).

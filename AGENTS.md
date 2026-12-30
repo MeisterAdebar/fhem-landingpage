@@ -8,7 +8,9 @@ and why some things are the way they are.
 
 - Community draft of what fhem.de could look like. Not an official site of FHEM e.V.
 - Everything is prepared so that a later handover is easy. Until then there is no
-  production operation: no cron, no automatic updates.
+  production operation: no cron, no automatic updates. `tools/nightly.sh` is ready for the server that
+  hosts the site after a handover: it takes the youngest commit with a `release*` tag from the repository and
+  refreshes the figures. Neither may depend on somebody running scripts on the server by hand.
 - The site should be modern, fast and easy to understand for beginners.
 
 ## Technical guidelines
@@ -37,7 +39,7 @@ and why some things are the way they are.
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/room.json` | clickable objects in the living room picture: position, size, links |
-| `data/release.json` | current FHEM version, the only place for it |
+| `data/release.json` | current FHEM version, the only place for it; `tools/update-release.sh` finds a new release by its SVN tag |
 | `data/stats.json`, `statistics.json`, `modules.json`, `models.json` | snapshots for the module count and the statistics page |
 | `data/countries-de.json` | German country names by ISO code, for the statistics page |
 | `data/summaries.json` | short module descriptions, collected from the FHEM release by `tools/update-summaries.sh` |
@@ -45,7 +47,9 @@ and why some things are the way they are.
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
 | `img/` | pictures of the user interfaces (WebP, 1050 × 600) |
 | `tools/build.py` | generates `dist/` with twelve pages (six per language), `robots.txt`, `sitemap.xml` |
-| `tools/update-*.sh` | fetch new figures, run by hand only when needed |
+| `tools/nightly.sh WEBROOT` | cron job after a handover: latest release from the repository, then `update-all.sh` |
+| `tools/update-all.sh [WEBROOT]` | runs all update scripts, builds, checks and installs. A failing source keeps its old data, a failing build changes nothing |
+| `tools/update-*.sh` | fetch one kind of figures each; a new one also needs a `step` and a size check in `update-all.sh` |
 
 `dist/` is generated. Never edit it by hand and do not commit it.
 
