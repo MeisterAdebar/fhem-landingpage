@@ -158,7 +158,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         byname = {o["name"]: o for o in systems}
         spots = ""
         for s in load("data/room.json"):
-            links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] + s.get("links", [])
+            links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] \
+                + [(l[2] if lang == "en" and len(l) > 2 else l[0], l[1]) for l in s.get("links", [])]
             name = T["rm_" + s["id"]]
             tilt = "skewY(%sdeg)" % s.get("skew", 0)
             if "quad" in s:
@@ -323,7 +324,19 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     if 'id="people">' in h:
         con = cfg["contributors"]
         names = sorted({n for f in con["files"] for n in f[1]}, key=str.casefold)
-        h = h.replace('id="people">', 'id="people">' + "".join('<span class="syschip">%s</span>' % esc(n) for n in names))
+        # Full page address: a bare "#..." would be redirected to the start page below.
+        here = ("/en/" if lang == "en" else "/") + "mitwirkende.html"
+        h = h.replace('id="people">', 'id="people">' + "".join(
+            '<a class="syschip" href="%s#by-%s">%s</a>' % (here, esc(n), esc(n)) for n in names))
+        # Click on a name filters the table without JavaScript: the link targets a hidden line
+        # above the table, :target shows that line, hides all rows (index.html) and shows this person's.
+        idx = {n: i for i, n in enumerate(names)}
+        h = h.replace("<!--byline-->", "".join(
+            '<p class="by" id="by-%s">%s <b>%s</b> <a class="btn" href="%s#zustaendig">%s</a></p>'
+            % (esc(n), esc(T["coOnly"]), esc(n), here, esc(T["coAll"])) for n in names))
+        h = h.replace("</style>", "".join(
+            "#by-%s:target~.statwrap .w%d:not([hidden]){display:var(--row)}\n"
+            % (re.sub(r"([^\w-])", r"\\\1", n), i) for n, i in idx.items()) + "</style>", 1)
 
         def module(path):
             m = re.fullmatch(r"FHEM/\d\d_(.+)\.pm", path)
@@ -336,10 +349,25 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         # Modules by name first, all other files behind them in their original order.
         files = sorted(con["files"], key=lambda f: (not module(f[0]), module(f[0]).casefold()))
         h = h.replace('id="filerows">', 'id="filerows">' + "".join(
-            "<tr><td>%s</td><td>%s%s</td><td>%s</td></tr>"
-            % (esc(module(p) or p), esc(", ".join(who)),
+            '<tr class="%s"><td>%s</td><td>%s%s</td><td>%s</td></tr>'
+            % (" ".join("w%d" % idx[n] for n in who), esc(module(p) or p), esc(", ".join(who)),
                '<span class="wanted">%s</span>' % esc(T["coWanted"]) if orphan else "", link(board, area) + (" \u00b7 " + link(thread, "Thread") if thread else ""))
             for p, who, orphan, area, board, thread in files))
+        # Modules without a permanent maintainer ("orphan" in MAINTAINER.txt), with description and
+        # number of installations. Outdated modules, helper files and contrib/ are left out.
+        used = {m[0]: m[1] for m in cfg["modules"]}
+        wanted = []
+        for p, who, orphan, area, board, thread in files:
+            m = re.fullmatch(r"FHEM/\d\d_(.+?)(?:\.pm)?", p)
+            if orphan and m and "deprecated" not in area:
+                wanted.append((m.group(1), area, board, thread))
+        wanted.sort(key=lambda w: w[0].casefold())
+        h = h.replace('id="wantedrows">', 'id="wantedrows">' + "".join(
+            "<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"
+            % (esc(n), modsum(n), fmt(used[n]) if n in used else esc(T["coNoData"]),
+               link(board, area) + (" \u00b7 " + link(thread, "Thread") if thread else ""))
+            for n, area, board, thread in wanted))
+        h = h.replace("{coWanted}", str(len(wanted)))
         h = h.replace("{coNames}", str(len(names) // 10 * 10))
         h = h.replace("{coDate}", esc(fmt_date(con["updated"], lang)))
 
@@ -432,7 +460,8 @@ def cfg_for(kind, lang):
         "titlekey": titlekey, "desckey": desckey,
         "nav_home": True,
         "apps": load_apps() if kind == "apps" else [],
-        "summaries": load("data/summaries.json") if kind == "stats" else {},
+        "summaries": load("data/summaries.json") if kind in ("stats", "contributors") else {},
+        "modules": load("data/modules.json") if kind == "contributors" else [],
         "countryNames": load("data/countries-de.json") if kind == "stats" else {},
         "contributors": load("data/contributors.json") if kind == "contributors" else {},
         # Draft only: these pages name the association and people who have nothing

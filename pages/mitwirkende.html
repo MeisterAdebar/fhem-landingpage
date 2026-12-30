@@ -2,12 +2,19 @@
 <div class="syschips people" id="people"></div>
 <p class="note" data-i18n="coThanks"></p></section>
 <section id="zustaendig" class="tint"><h2 data-i18n="coListH"></h2><p class="lead" data-i18n="coListP"></p>
+<!--byline-->
 <div class="statwrap"><div class="statbox">
 <input id="modsearch" type="search" placeholder="{t:coSearch}" aria-label="{t:coSearch}" hidden>
 <div id="modcount" class="note" aria-live="polite" data-suffix="{t:coCount}"></div>
 <div class="modscroll"><table class="stattable" id="filetable"><thead><tr><th data-i18n="coColFile"></th><th data-i18n="coColWho"></th><th data-i18n="coColForum"></th></tr></thead><tbody id="filerows"></tbody></table></div>
 </div>
 <p class="note">{t:coNoteA} {coDate}. <span data-i18n="coNoteB"></span></p>
+</div></section>
+<section id="gesucht"><h2 data-i18n="coWantH"></h2><p class="lead" data-i18n="coWantP"></p>
+<div class="statwrap"><div class="statbox">
+<div class="modscroll"><table class="stattable" id="wantedtable"><thead><tr><th data-i18n="coColMod"></th><th data-i18n="coColInst"></th><th data-i18n="coColForum"></th></tr></thead><tbody id="wantedrows"></tbody></table></div>
+</div>
+<p class="note" data-i18n="coWantNote"></p>
 </div></section>
 <script>
 // Enhancement: filters the prerendered table, which is complete without JavaScript.
@@ -18,11 +25,15 @@
   const filter = () => {
     const words = search.value.toLowerCase().trim().split(/\s+/);
     let n = 0;
-    rows.forEach(([tr, text]) => { tr.hidden = !words.every(w => text.includes(w)); n += !tr.hidden; });
+    rows.forEach(([tr, text]) => { tr.hidden = !words.every(w => text.includes(w)); });
+    // Counted afterwards: a chosen name (:target, see build.py) hides rows too.
+    rows.forEach(([tr]) => { n += tr.getClientRects().length > 0; });
     count.textContent = n.toLocaleString(loc) + count.dataset.suffix;
   };
   search.hidden = false;
   search.addEventListener('input', filter);
+  addEventListener('hashchange', filter);
+  addEventListener('load', filter);
   filter();
 })();
 </script>

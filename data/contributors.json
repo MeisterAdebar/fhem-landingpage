@@ -1,4 +1,4 @@
-{"updated": "27.12.2026", "files": [
+{"updated": "30.12.2026", "files": [
 ["fhem.pl", ["rudolfkoenig"], false, "Sonstiges", "https://forum.fhem.de/index.php?board=46.0", ""],
 ["fhem.cfg", ["rudolfkoenig"], false, "Sonstiges", "https://forum.fhem.de/index.php?board=46.0", ""],
 ["Makefile", ["rudolfkoenig"], false, "Sonstiges", "https://forum.fhem.de/index.php?board=46.0", ""],
@@ -468,7 +468,7 @@
 ["FHEM/93_InfluxDBLogger.pm", ["timmib"], false, "Unterstützende Dienste", "https://forum.fhem.de/index.php?board=44.0", ""],
 ["FHEM/93_PWMR.pm", ["jamesgo"], false, "Heizungssteuerung/Raumklima", "https://forum.fhem.de/index.php?board=60.0", ""],
 ["FHEM/94_PWM.pm", ["jamesgo"], false, "Heizungssteuerung/Raumklima", "https://forum.fhem.de/index.php?board=60.0", ""],
-["FHEM/95_Alarm.pm", ["pahenning"], false, "Unterstützende Dienste", "https://forum.fhem.de/index.php?board=44.0", ""],
+["FHEM/95_Alarm.pm", ["Flachzange"], false, "Unterstützende Dienste", "https://forum.fhem.de/index.php?board=44.0", ""],
 ["FHEM/95_Astro.pm", ["pahenning", "CoolTux"], false, "Unterstützende Dienste", "https://forum.fhem.de/index.php?board=44.0", ""],
 ["FHEM/95_Babble.pm", ["pahenning"], false, "Unterstützende Dienste", "https://forum.fhem.de/index.php?board=44.0", ""],
 ["FHEM/95_Dashboard.pm", ["DS_Starter"], false, "Frontends", "https://forum.fhem.de/index.php?board=19.0", ""],
@@ -493,7 +493,7 @@
 ["FHEM/98_autocreate.pm", ["rudolfkoenig"], false, "Automatisierung", "https://forum.fhem.de/index.php?board=20.0", ""],
 ["FHEM/98_average.pm", ["rudolfkoenig"], false, "Automatisierung", "https://forum.fhem.de/index.php?board=20.0", ""],
 ["FHEM/98_backup.pm", ["CoolTux"], false, "Sonstiges", "https://forum.fhem.de/index.php?board=46.0", ""],
-["FHEM/98_BOSEST.pm", ["rudolfkoenig"], true, "Multimedia", "https://forum.fhem.de/index.php?board=53.0", ""],
+["FHEM/98_BOSEST.pm", ["pahenning"], false, "Multimedia", "https://forum.fhem.de/index.php?board=53.0", ""],
 ["FHEM/98_cloneDummy.pm", ["Joachim"], false, "Automatisierung", "https://forum.fhem.de/index.php?board=20.0", ""],
 ["FHEM/98_cmdalias.pm", ["rudolfkoenig"], false, "Automatisierung", "https://forum.fhem.de/index.php?board=20.0", ""],
 ["FHEM/98_ComfoAir.pm", ["StefanStrobel"], false, "Sonstiges", "https://forum.fhem.de/index.php?board=46.0", ""],

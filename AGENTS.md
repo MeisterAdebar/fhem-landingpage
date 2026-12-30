@@ -67,7 +67,7 @@ Every change to texts, version or figures needs a new build.
 - **Clickable objects in the living room picture:** `data/room.json`, positions in units of `raum.svg`
   (1000 × 680, centre plus width and height, or `quad` for objects drawn in perspective: left x, its top and
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
-  address. Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
+  address (name, address and, if it differs, the English name). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `raum.svg`, move it here too. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden.
@@ -87,8 +87,10 @@ Every change to texts, version or figures needs a new build.
   is a plain list, beyond that it switches to search plus collapsed categories.
   The files themselves are not published: the catalogue the module installs from belongs on fhem.de,
   not on the draft server.
-- **Contributors page:** generated from `contributors.json`, linked in the footer and, with the
+- **Contributors page:** generated from `contributors.json`, linked in the navigation („Community“), in the copyright line of the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
+  A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).
+  The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
