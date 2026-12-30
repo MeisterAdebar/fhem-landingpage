@@ -22,6 +22,7 @@
 #
 # HOST ist die Zieladresse. Bei einer echten Uebernahme nur diese eine Zeile auf
 # die finale Domain aendern, dann neu bauen.
+import math
 import glob
 import html as _html
 import json
@@ -159,9 +160,23 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         for s in load("data/room.json"):
             links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] + s.get("links", [])
             name = T["rm_" + s["id"]]
-            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s" style="border-radius:%s;transform:skewY(%sdeg);--k:%sdeg"></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
+            tilt = "skewY(%sdeg)" % s.get("skew", 0)
+            if "quad" in s:
+                # left x, its top and bottom y, right x, its top and bottom y: tilt the
+                # frame in perspective so all four edges run along the object
+                xl, tl, bl, xr, tr, br = s["quad"]
+                q = (bl - tl - br + tr) / (bl - tl + br - tr)
+                m = (tr + br - tl - bl) / 2 / (xr - xl)
+                a = math.radians(10)
+                x = (xl + xr) / 2 + (xr - xl) * q / 2
+                s.update(x=round(x, 2), y=round((tl + bl) / 2 + m * (x - xl), 2),
+                         w=round((xr - xl) * (1 - q * q) / math.cos(a), 2), h=round((bl - tl) * (1 - q), 2))
+                tilt = "skewY(%.2fdeg)" % math.degrees(math.atan(m))
+                if abs(q) > .001:
+                    tilt += " perspective(calc(var(--rw)*%.3f)) rotateY(%ddeg)" % (math.sin(a) / 2 / abs(q), 10 if q > 0 else -10)
+            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s"><i style="border-radius:%s;transform:%s"></i></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
                 ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
-                _html.escape(name, quote=True), s["radius"], s["skew"], -s["skew"],
+                _html.escape(name, quote=True), s["radius"], tilt,
                 esc(name), esc(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
         h = h.replace('id="spots">', 'id="spots">' + spots)

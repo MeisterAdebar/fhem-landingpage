@@ -1,13 +1,13 @@
 [
-  {"id": "light", "x": 619, "y": 194, "w": 116, "h": 54, "radius": "45% 45% 20% 20%", "skew": 0, "systems": ["Philips Hue", "Zigbee2MQTT", "Shelly", "Tasmota"]},
-  {"id": "blinds", "x": 812, "y": 137, "w": 250, "h": 136, "radius": "6px", "skew": -5.5, "systems": ["Homematic / Homematic IP", "EnOcean", "Shelly", "RFXCOM / RFXtrx"]},
-  {"id": "aircon", "x": 104, "y": 85, "w": 162, "h": 52, "radius": "8px", "skew": 12.2, "links": [["Daikin", "https://wiki.fhem.de/wiki/HTTPMOD_Beispielkonfiguration_zur_Anbindung_einer_Daikin_Klimaanlage_mit_WLAN-Modul"]], "systems": ["LIRC"]},
-  {"id": "book", "x": 43.5, "y": 199.5, "w": 22, "h": 62, "radius": "5px", "skew": 8, "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
-  {"id": "server", "x": 69, "y": 292, "w": 106, "h": 50, "radius": "8px", "skew": 0, "systems": ["FRITZ!Box & DECT"]},
+  {"id": "light", "x": 619, "y": 194, "w": 116, "h": 54, "radius": "45% 45% 20% 20%", "systems": ["Philips Hue", "Zigbee2MQTT", "Shelly", "Tasmota"]},
+  {"id": "blinds", "quad": [691, 69.6, 213.7, 934, 45.5, 197.6], "radius": "6px", "systems": ["Homematic / Homematic IP", "EnOcean", "Shelly", "RFXCOM / RFXtrx"]},
+  {"id": "aircon", "quad": [21, 41.6, 97.2, 185, 77.3, 130], "radius": "8px", "links": [["Daikin", "https://wiki.fhem.de/wiki/HTTPMOD_Beispielkonfiguration_zur_Anbindung_einer_Daikin_Klimaanlage_mit_WLAN-Modul"]], "systems": ["LIRC"]},
+  {"id": "book", "quad": [32.5, 169.3, 227.4, 54.5, 172.7, 229.5], "radius": "5px", "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
+  {"id": "server", "x": 69, "y": 292, "w": 106, "h": 50, "radius": "8px", "systems": ["FRITZ!Box & DECT"]},
   {"id": "climate", "x": 397, "y": 290, "w": 48, "h": 38, "radius": "7px", "skew": -3, "systems": ["1-Wire", "Zigbee2MQTT", "MySensors", "Wetterdienste"]},
-  {"id": "audio", "x": 352, "y": 343, "w": 42, "h": 46, "radius": "10px", "skew": 0, "systems": ["Alexa", "Sonos", "Apple Home (HomeKit)"]},
-  {"id": "heating", "x": 201, "y": 457, "w": 92, "h": 66, "radius": "6px", "skew": -12.5, "systems": ["Homematic / Homematic IP", "MAX!", "FS20 / FHT", "eBUS"]},
-  {"id": "vacuum", "x": 238, "y": 543, "w": 74, "h": 40, "radius": "50%", "skew": 0, "links": [["Valetudo (MQTT)", "https://forum.fhem.de/index.php?topic=121017.0"], ["XiaomiDevice", "https://wiki.fhem.de/wiki/XiaomiDevice"], ["Neato / Vorwerk", "https://wiki.fhem.de/wiki/BOTVAC"]]},
-  {"id": "car", "x": 569, "y": 365, "w": 204, "h": 78, "radius": "16px", "skew": 0, "systems": ["Wallboxen", "Wechselrichter", "Stromzähler"]},
-  {"id": "mower", "x": 798, "y": 396, "w": 52, "h": 40, "radius": "50%", "skew": 0, "links": [["Husqvarna Automower", "https://wiki.fhem.de/wiki/AutomowerConnect"], ["Worx Landroid", "https://wiki.fhem.de/wiki/M%C3%A4hroboter:_Worx_Landroid,_Kress,_Landxcape"]]}
+  {"id": "audio", "x": 352, "y": 343, "w": 42, "h": 46, "radius": "10px", "systems": ["Alexa", "Sonos", "Apple Home (HomeKit)"]},
+  {"id": "heating", "quad": [155, 433.4, 501.2, 248, 413, 473.9], "radius": "6px", "systems": ["Homematic / Homematic IP", "MAX!", "FS20 / FHT", "eBUS"]},
+  {"id": "vacuum", "x": 238, "y": 543, "w": 74, "h": 40, "radius": "50%", "links": [["Valetudo (MQTT)", "https://forum.fhem.de/index.php?topic=121017.0"], ["XiaomiDevice", "https://wiki.fhem.de/wiki/XiaomiDevice"], ["Neato / Vorwerk", "https://wiki.fhem.de/wiki/BOTVAC"]]},
+  {"id": "car", "x": 569, "y": 365, "w": 204, "h": 78, "radius": "16px", "systems": ["Wallboxen", "Wechselrichter", "Stromzähler"]},
+  {"id": "mower", "x": 798, "y": 396, "w": 52, "h": 40, "radius": "50%", "links": [["Husqvarna Automower", "https://wiki.fhem.de/wiki/AutomowerConnect"], ["Worx Landroid", "https://wiki.fhem.de/wiki/M%C3%A4hroboter:_Worx_Landroid,_Kress,_Landxcape"]]}
 ]
