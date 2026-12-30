@@ -159,9 +159,9 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         for s in load("data/room.json"):
             links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] + s.get("links", [])
             name = T["rm_" + s["id"]]
-            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s" style="border-radius:%s;transform:skewY(%sdeg)"></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
-                "up" if s["y"] > 300 else "down", s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
-                _html.escape(name, quote=True), s["radius"], s["skew"],
+            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s" style="border-radius:%s;transform:skewY(%sdeg);--k:%sdeg"></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
+                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
+                _html.escape(name, quote=True), s["radius"], s["skew"], -s["skew"],
                 esc(name), esc(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
         h = h.replace('id="spots">', 'id="spots">' + spots)
