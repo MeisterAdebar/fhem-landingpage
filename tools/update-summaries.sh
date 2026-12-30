@@ -47,9 +47,9 @@ with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tar:
 
 described = sum(1 for v in out.values() if v[0])
 if total < 100 or described < total / 2:
-    sys.exit("update-summaries: unplausibel (%d Module, %d Beschreibungen), breche ab" % (total, described))
+    sys.exit("update-summaries: implausible (%d modules, %d descriptions), aborting" % (total, described))
 with open(os.path.join(root, "data", "summaries.json"), "w", encoding="utf-8") as f:
     json.dump(dict(sorted(out.items(), key=lambda x: x[0].casefold())), f, ensure_ascii=False, indent=0)
     f.write("\n")
-print("update-summaries: data/summaries.json geschrieben (%d Module, %d mit Beschreibung)" % (total, described))
+print("update-summaries: data/summaries.json written (%d modules, %d with description)" % (total, described))
 PY

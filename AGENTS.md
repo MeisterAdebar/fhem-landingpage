@@ -1,8 +1,8 @@
 # AGENTS.md
 
 Rules and decisions for everyone who continues to work on this site, whether human or
-AI agent. `README.md` explains what the project is. This file explains how we work on it
-and why some things are the way they are.
+AI agent. `README.md` (English) and `README.de.md` (German) explain what the project is, always
+change both. This file explains how we work on it and why some things are the way they are.
 
 ## Goal and scope
 
@@ -177,7 +177,7 @@ Every change to texts, version or figures needs a new build.
 - Show larger redesigns as a proposal first, then implement them.
 - Publishing, pushing and pull requests only after explicit approval, every time anew.
 - Commit messages in German.
-- New code comments and this file in English.
+- Code comments, messages of the scripts and this file in English.
 
 ## When handing over to fhem.de
 

@@ -1,27 +1,25 @@
 #!/usr/bin/env python3
-# Baut aus der Vorlage index.html plus den Sprach- und Datendateien fertig
-# gerenderte, crawlbare Seiten: die Startseite (/ deutsch, /en/ englisch) und
-# die Statistikseite (/statistik.html, /en/statistik.html). Beide teilen sich
-# denselben Shell (Kopf, Navbar, Fuss, Styles, Script) aus index.html; nur der
-# <main>-Inhalt unterscheidet sich (Statistik aus pages/statistik.html). Der
-# Inhalt wird eingebacken (kein leerer Body fuer JS-lose Crawler/Scraper),
-# JavaScript ergaenzt nur: Menue schliessen (alle Seiten), Kopierknoepfe
-# (Download), Modultabelle (Statistik). Dazu robots.txt und sitemap.xml.
+# Builds finished, crawlable pages from the template index.html plus the language
+# and data files: the start page (/ German, /en/ English) and the subpages
+# download, applications, statistics, contributors and legal notice. All share the
+# same shell (head, navigation, footer, styles, script) from index.html, only the
+# <main> content differs (pages/*.html). The content is part of the page (no empty
+# body for crawlers without JavaScript). Also writes robots.txt and sitemap.xml.
 #
-# Quelle bleibt eine: Texte in lang/de.json + lang/en.json, Systemliste in
-# data/systems.json, Version in data/release.json, Modulzahl in data/stats.json,
-# Statistik-Momentaufnahme in data/statistics.json (tools/update-statistics.sh).
+# Every fact has one source: texts in lang/de.json + lang/en.json, systems in
+# data/systems.json, version in data/release.json, module count in data/stats.json,
+# statistics snapshot in data/statistics.json (tools/update-statistics.sh).
 #
-# Ebenso gebaut werden Download (pages/download.html) und Impressum
-# (pages/impressum.html, im Entwurf bewusst noindex und nicht in der Sitemap).
+# The legal notice (pages/impressum.html) is deliberately noindex and not in the
+# sitemap while this is a draft.
 #
 # The applications page lists the metadata of apps/*.fhem (AppInstaller format).
 # The files themselves are not published; the catalogue belongs on fhem.de.
 #
-# Aufruf aus beliebigem Verzeichnis:  python3 tools/build.py
+# Run from any directory:  python3 tools/build.py
 #
-# HOST ist die Zieladresse. Bei einer echten Uebernahme nur diese eine Zeile auf
-# die finale Domain aendern, dann neu bauen.
+# HOST is the public address. For a real handover change it to the final domain
+# (and the addresses in the head of index.html), then rebuild.
 import math
 import glob
 import html as _html
@@ -73,7 +71,7 @@ def load_apps():
         with open(p, encoding="utf-8-sig") as f:
             m = re.match(r"#% BEGIN[ \t]*\n(.*?)^#% END[ \t]*$", f.read(), re.S | re.M)
         if not m:
-            raise SystemExit("build: Kopf fehlt in apps/%s" % name)
+            raise SystemExit("build: header missing in apps/%s" % name)
         head = re.sub(r"^#%? ?", "", m.group(1), flags=re.M)
         app = {}
         for key, val, block in re.findall(r"^(\w+):[ \t]*(.*)\n((?:[ \t]+.*\n)*)", head, re.M):
@@ -82,7 +80,7 @@ def load_apps():
         app["modules"] = items(head, "modules")
         for key in ("title", "summary", "description"):
             if not app.get(key):
-                raise SystemExit("build: %s fehlt in apps/%s" % (key, name))
+                raise SystemExit("build: %s missing in apps/%s" % (key, name))
         apps.append(app)
     return apps
 
@@ -110,9 +108,9 @@ def fmt_date(d, lang):
 
 
 def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, cfg):
-    """Setzt eine vollstaendige Seite aus Shell (pre+post) und <main>-Inhalt
-    (inner) zusammen und wendet alle Transformationen an. cfg steuert die
-    seitenabhaengigen Teile (Titel, Pfad, Navigation)."""
+    """Assemble a complete page from the shell (pre + post) and the <main> content
+    (inner) and apply all transformations. cfg controls the parts that differ
+    between pages (title, path, navigation)."""
     T = dict(de)
     if lang == "en":
         T.update(en)
@@ -122,7 +120,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     with open(os.path.join(ROOT, "raum.svg"), "rb") as f:
         h = h.replace("url(/raum.svg)", "url(/raum.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
 
-    # 1) Alle data-i18n-Elemente fuellen (sie sind in der Vorlage leer).
+    # 1) Fill all data-i18n elements (they are empty in the template).
     # The key may be followed by further attributes (target, rel, ...).
     h = re.sub(
         r'(<[^<>]*\bdata-i18n="([^"]+)"[^<>]*>)',
@@ -132,7 +130,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     # 1b) {t:key} inserts a text into attributes and scripts of the fragments.
     h = re.sub(r"\{t:(\w+)\}", lambda m: _html.escape(T[m.group(1)], quote=True), h)
 
-    # 2) + 3) Systemliste nach Kategorie gruppiert vorrendern.
+    # 2) + 3) Render the list of systems, grouped by category.
     # "name_en" is optional (generic terms only), "first" pins an entry to the
     # front of its group; everything else is sorted by the displayed name.
     def sysname(o):
@@ -183,7 +181,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                 "".join('<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
         h = h.replace('id="spots">', 'id="spots">' + spots)
 
-    # 4) Download-Block aus release.json (nur falls vorhanden).
+    # 4) Download block from release.json (only if present).
     v = release["version"]
     base = release.get("base", "")
     ver = "Version %s%s" % (v, (" \u00b7 " + fmt_date(release["date"], lang)) if release.get("date") else "")
@@ -199,8 +197,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     h = h.replace("{relDate}", esc(fmt_date(release.get("date", ""), lang)))
     h = h.replace("{modFloor}", str(mod_floor(modules)))
 
-    # 4b) Statistik-Momentaufnahme aus data/statistics.json (sprachabhaengig
-    #     formatierte Zahlen; Balken/Tabellen sprachneutral eingebacken).
+    # 4b) Statistics snapshot from data/statistics.json (numbers formatted per
+    #     language, bars and tables are the same in both).
     st = statistics or {}
 
     def fmt(n):
@@ -240,8 +238,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             for name, c in pairs
         )
 
-    # Betriebssysteme als ein 100%-Kompositionsbalken + Legende (Kategorienfarben
-    # --c1..--c4, Zweitkodierung ueber die beschriftete Legende).
+    # Operating systems as one 100% bar plus legend (category colours --c1..--c4,
+    # the labelled legend repeats the information without colour).
     os_pairs = st.get("os", [])
     os_total = sum(int(c) for _, c in os_pairs) or 1
     segs, leg = "", ""
@@ -372,20 +370,20 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         h = h.replace("{coNames}", str(len(names) // 10 * 10))
         h = h.replace("{coDate}", esc(fmt_date(con["updated"], lang)))
 
-    # 5) Kopf: Sprache, Titel und Beschreibung.
+    # 5) Head: language, title and description.
     titlekey = cfg["titlekey"]
     h = h.replace('<html lang="de">', '<html lang="%s">' % lang)
     h = h.replace(de["pageTitle"], T[titlekey])
     h = h.replace(de["metaDescription"], T[cfg["desckey"]])
 
-    # canonical + og:url auf den jeweiligen Pfad (enden auf host/...").
+    # canonical + og:url for the respective path (they end in host/...").
     netpath = HOST.split("//", 1)[1] + "/"
     h = h.replace(netpath + '"', netpath + cfg["path"] + '"')
     if lang == "en":
         h = h.replace('property="og:locale" content="de_DE"', 'property="og:locale" content="en_US"')
         h = h.replace('property="og:locale:alternate" content="en_US"', 'property="og:locale:alternate" content="de_DE"')
 
-    # 6) hreflang-Alternates (seitenabhaengig) nach dem robots-Meta.
+    # 6) hreflang alternates (per page) after the robots meta tag.
     hreflang = (
         '\n<link rel="alternate" hreflang="de" href="%s">' % cfg["alt_de"]
         + '\n<link rel="alternate" hreflang="en" href="%s">' % cfg["alt_en"]
@@ -398,13 +396,13 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     if cfg.get("noindex"):
         h = h.replace('content="index, follow"', 'content="noindex, follow"')
 
-    # 7) Navigation: auf der Statistikseite zeigen die Seiten-Anker nach Hause,
-    #    und der Sprachumschalter bleibt auf der Statistikseite.
+    # 7) Navigation: on subpages the anchors lead to the start page, while the
+    #    language selection stays on the same subpage.
     if cfg["nav_home"]:
         prefix = "/" if lang == "de" else "/en/"
         h = re.sub(r'(<a\b[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
-    # Sprachlinks pro Seite auf die passende Zielseite setzen (echte Links,
-    # kein JS noetig) und die aktuelle Sprache im Summary anzeigen.
+    # Point the language links to the matching page (real links, no JavaScript
+    # needed) and show the current language in the summary.
     h = h.replace('<a data-lang="de" href="/"', '<a data-lang="de" href="%s"' % cfg["lang_de"])
     h = h.replace('<a data-lang="en" href="/en/"', '<a data-lang="en" href="%s"' % cfg["lang_en"])
     if lang == "en":
@@ -412,7 +410,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             '<summary class="langsum" aria-label="Sprache / Language">DE</summary>',
             '<summary class="langsum" aria-label="Sprache / Language">EN</summary>')
 
-    # 8) FAQPage-Strukturdaten statisch einbacken (nur falls FAQ vorhanden).
+    # 8) Add the FAQPage structured data (only if the page has an FAQ).
     faq = [
         {"@type": "Question", "name": T["faq%ds" % n],
          "acceptedAnswer": {"@type": "Answer", "text": T["faq%dp" % n]}}
@@ -433,7 +431,7 @@ def check_filled(h, page):
     """Abort the build if a translatable element ended up without text."""
     empty = re.findall(r'<([a-z][a-z0-9]*)\b[^<>]*\bdata-i18n="([^"]+)"[^<>]*>\s*</\1>', h)
     if empty:
-        raise SystemExit("build: leere Texte in %s: %s" % (page, ", ".join(k for _, k in empty)))
+        raise SystemExit("build: empty texts in %s: %s" % (page, ", ".join(k for _, k in empty)))
 
 
 def cfg_for(kind, lang):
@@ -445,8 +443,8 @@ def cfg_for(kind, lang):
             "alt_de": HOST + "/", "alt_en": HOST + "/en/",
             "lang_de": "/", "lang_en": "/en/",
         }
-    # Unterseiten mit demselben Shell: Navbar-Anker zeigen nach Hause, der
-    # Sprachumschalter bleibt auf der jeweiligen Unterseite.
+    # Subpages with the same shell: navigation anchors lead to the start page, the
+    # language selection stays on the respective subpage.
     subpages = {
         "stats": ("statistik.html", "statPageTitle", "statMetaDescription"),
         "download": ("download.html", "dlPageTitle", "dlMetaDescription"),
@@ -507,8 +505,8 @@ def preview_hash(page):
 
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    # Shell an <main> aufteilen: pre endet mit dem oeffnenden <main>-Tag,
-    # post beginnt mit </main>.
+    # Split the shell at <main>: pre ends with the opening <main> tag,
+    # post starts with </main>.
     A = "<main id=\"start\">"
     i = tpl.index(A)
     j = tpl.index("</main>")
@@ -591,10 +589,10 @@ def main():
         (HOST + "/en/anwendungen.html", HOST + "/anwendungen.html", HOST + "/en/anwendungen.html"),
     ]))
 
-    print("build: dist/ geschrieben (Start + Statistik + Download + Anwendungen + Mitwirkende + Impressum, je de/en, Assets, robots.txt, sitemap.xml) fuer HOST=%s" % HOST)
+    print("build: wrote dist/ (start, statistics, download, applications, contributors, legal notice, each de/en, assets, robots.txt, sitemap.xml) for HOST=%s" % HOST)
 
     if old != current:
-        print("build: ACHTUNG, vorschau.png ist veraltet, bitte tools/update-preview.sh ausfuehren")
+        print("build: WARNING, vorschau.png is outdated, please run tools/update-preview.sh")
 
 
 if __name__ == "__main__":

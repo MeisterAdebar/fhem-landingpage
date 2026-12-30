@@ -52,7 +52,7 @@ for line in re.split(r"^Files that every", body, maxsplit=1, flags=re.M)[0].spli
         continue
     parts = line.split(None, 2)
     if len(parts) < 3:
-        sys.exit("update-contributors: Zeile nicht lesbar: %r" % line)
+        sys.exit("update-contributors: cannot read line: %r" % line)
     path, who, forum = parts
     names = [n for n in re.split(r"[/,]", who) if n]
     orphan = any(n.lower() == "orphan" for n in names)
@@ -73,9 +73,9 @@ for row in rows:
 
 linked = sum(bool(r[4]) for r in rows)
 if len(rows) < 400 or len(best) < 80 or linked < len(rows) * 0.9:
-    sys.exit("update-contributors: unplausibel (%d Dateien, %d Namen, %d mit Bereich), breche ab" % (len(rows), len(best), linked))
+    sys.exit("update-contributors: implausible (%d files, %d names, %d with area), aborting" % (len(rows), len(best), linked))
 with open(os.path.join(root, "data", "contributors.json"), "w", encoding="utf-8") as f:
     f.write('{"updated": "%s", "files": [\n' % changed.strftime("%d.%m.%Y"))
     f.write(",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]}\n")
-print("update-contributors: data/contributors.json geschrieben (%d Dateien, %d Namen, %d mit Bereich)" % (len(rows), len(best), linked))
+print("update-contributors: data/contributors.json written (%d files, %d names, %d with area)" % (len(rows), len(best), linked))
 PY
