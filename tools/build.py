@@ -410,6 +410,10 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     if cfg["nav_home"]:
         prefix = "/" if lang == "de" else "/en/"
         h = re.sub(r'(<a\b[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
+        # Mark the open page in the menu, for the eye and for screen readers.
+        page = os.path.basename(cfg["path"])
+        h = re.sub(r"<nav>.*?</nav>", lambda m: m.group(0).replace(
+            '<a href="%s"' % page, '<a aria-current="page" href="%s"' % page), h, count=1, flags=re.S)
     # Point the language links to the matching page (real links, no JavaScript
     # needed) and show the current language in the summary.
     h = h.replace('<a data-lang="de" href="/"', '<a data-lang="de" href="%s"' % cfg["lang_de"])
