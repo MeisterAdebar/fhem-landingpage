@@ -166,8 +166,8 @@ Every change to texts, version or figures needs a new build.
 - No private data in texts, examples or screenshots.
 - User interfaces: the web front end (FHEMWEB) ships with FHEM and stands alone at the top.
   Below it, under „Weitere Oberflächen aus der Community“, every interface with a public demo gets
-  a small tile with a picture, in alphabetical order (word by word) so that none is favoured: four in a row,
-  two by two below 992 px.
+  a small tile with a picture, in alphabetical order (word by word) so that none is favoured: three in a row,
+  two below 768 px.
   In every tile the live demo is the first link, then wiki or GitHub.
   All others are listed below as links only, also in alphabetical order. If one gets a public demo, it
   moves up to a tile.
