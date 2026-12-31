@@ -18,7 +18,7 @@ change both. This file explains how we work on it and why some things are the wa
 - Static site. No framework, no CDN, no web fonts (system font), no trackers, no cookies.
 - **Everything essential works without JavaScript:** navigation, mobile menu (checkbox),
   language selection (`<details>` with real links), all content.
-- JavaScript is only an extra. Currently: closing the menu after a click, copy buttons
+- JavaScript is only an extra. Currently: closing the menu after a click, underlining the menu link of the section in view, copy buttons
   (download, applications), search and sorting of the module table (statistics), closing the cards in the
   living room picture with Escape or a tap outside the picture, keeping the reading position when the
   language is switched (both languages need the same page structure for this). Controls that need
@@ -132,10 +132,10 @@ Every change to texts, version or figures needs a new build.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
   or merge with an existing one. „Einstieg“ stays the first item. Hardware is not in the
   menu, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
-- **Open page in the menu:** the build marks its link with `aria-current="page"`, shown as a plain underline
-  (an orange line was tried and dropped).
-  Sections of the start page are not marked while scrolling: that needs JavaScript, and not every section
-  is in the menu.
+- **Position in the menu:** the build marks the link of the open page with `aria-current="page"`, shown as a
+  plain underline (an orange line was tried and dropped). On the start page a short script marks the section in
+  view the same way, sections without a menu item mark nothing. Keep the hover underline inside
+  `@media(hover:hover)`, otherwise touch devices keep it after a tap and two links look marked. On trial.
 - **Backgrounds:** sections alternate between neutral and green (`.tint`), never two of the
   same in a row.
 - **Keep it compact:** long lists as chips or a short line instead of many tiles. Extensive
