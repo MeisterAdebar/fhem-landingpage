@@ -99,6 +99,9 @@ Every change to texts, version or figures needs a new build.
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
   A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).
   The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files.
+  Below it, a box (`#mitschreiben`, `coDoc…`) asks for co-authors for the beginner's handbook (SVN branch
+  `epdf2020`). It is unfinished, so do not link it for beginners yet. Once finished, it belongs on the shelf
+  in the living room picture and in „Einstieg“.
 - **Picture for shared links:** `preview.png` shows the top of the German start page. If the living room, the
   menu, the headline or the strip below changes, the build prints a warning. Then run
   `tools/update-preview.sh`, look at the picture and commit it together with `tools/preview.sha256`.

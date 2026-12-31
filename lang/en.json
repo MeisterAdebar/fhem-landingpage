@@ -344,6 +344,9 @@
   "coColInst": "Installations",
   "coNoData": "no data",
   "coWantNote": "The number of installations comes from the anonymous, voluntary <a href=\"/en/statistics.html\"><u>FHEM statistics →</u></a>, so the real number is higher.",
+  "coDocH": "Help write the beginner’s handbook",
+  "coDocP": "The community is working on a new guide for beginners, written in German. Some chapters are well advanced, others are still almost empty. You do not need to know how to program.",
+  "coDocL": "<a href=\"https://forum.fhem.de/index.php?topic=109982.0\" target=\"_blank\" rel=\"noopener\">Forum topic ↗</a><a href=\"https://svn.fhem.de/trac/browser/branches/epdf2020\" target=\"_blank\" rel=\"noopener\">Files ↗</a>",
   "coNoteA": "List as of",
   "coNoteB": "The original file <a href=\"https://fhem.de/MAINTAINER.txt\" target=\"_blank\" rel=\"noopener\"><u>MAINTAINER.txt ↗</u></a> is authoritative."
 }
