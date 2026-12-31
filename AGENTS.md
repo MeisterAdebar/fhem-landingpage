@@ -132,7 +132,8 @@ Every change to texts, version or figures needs a new build.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
   or merge with an existing one. „Einstieg“ stays the first item. Hardware is not in the
   menu, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
-- **Open page in the menu:** the build marks its link with `aria-current="page"`, shown as an orange line.
+- **Open page in the menu:** the build marks its link with `aria-current="page"`, shown as a plain underline
+  (an orange line was tried and dropped).
   Sections of the start page are not marked while scrolling: that needs JavaScript, and not every section
   is in the menu.
 - **Backgrounds:** sections alternate between neutral and green (`.tint`), never two of the
