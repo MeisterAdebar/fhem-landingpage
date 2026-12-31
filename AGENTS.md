@@ -92,7 +92,7 @@ Every change to texts, version or figures needs a new build.
   is a plain list, beyond that it switches to search plus collapsed categories.
   The files themselves are not published: the catalogue the module installs from belongs on fhem.de,
   not on the draft server.
-- **Contributors page:** generated from `contributors.json`, linked in the navigation („Community“), in the copyright line of the footer and, with the
+- **Contributors page:** generated from `contributors.json`, linked in the navigation („Entwickler“; „Community“ was tried, but suggests forum and wiki), in the copyright line of the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
   A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).
   The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files.
@@ -108,14 +108,17 @@ Every change to texts, version or figures needs a new build.
   value. Dark mode follows the system setting, there is no switch.
 - **Light background:** neutral (`--bg:#f7f8f7`). Cream was compared and dropped.
 - **Contrast:** at least 4.5:1 for normal text, 3:1 for large text, light and dark.
-- **Examples in „Im Alltag“:** one small inline SVG each, in the style of the living room
+- **Examples below „Was kannst du automatisieren?“:** one small inline SVG each, in the style of the living room
   picture, trigger on the left, reaction on the right, a short sentence below (`m1p` to
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
   pendant lamp, orange globe lamp, display, radiator and air conditioner. Vary the sentences, do not start all three with „Wenn …“.
-- **Alignment:** headings, introductions and notes (`.note`) are centred. The small lines
-  above the headings (`.tag`) deliberately stay on the left.
+- **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
+  (`section>h2::before`) marks every section heading. No small text lines above headings, they only
+  repeated the heading or did not match the menu. The one in the hero (`hTag`) is the exception.
+- **Menu and headings:** the heading of a section repeats the word from the menu wherever possible, so
+  visitors see at once that they have arrived.
 - **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
   alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
@@ -124,7 +127,8 @@ Every change to texts, version or figures needs a new build.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
-  or merge with an existing one.
+  or merge with an existing one. „Einstieg“ stays the first item. Hardware is not in the
+  menu, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
 - **Backgrounds:** sections alternate between neutral and green (`.tint`), never two of the
   same in a row.
 - **Keep it compact:** long lists as chips or a short line instead of many tiles. Extensive

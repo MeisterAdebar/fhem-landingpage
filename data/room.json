@@ -3,7 +3,7 @@
   {"id": "blinds", "quad": [691, 69.6, 213.7, 934, 45.5, 197.6], "radius": "6px", "systems": ["Homematic / Homematic IP", "EnOcean", "Shelly", "RFXCOM / RFXtrx"]},
   {"id": "aircon", "quad": [21, 41.6, 97.2, 185, 77.3, 130], "radius": "8px", "links": [["Daikin", "https://wiki.fhem.de/wiki/HTTPMOD_Beispielkonfiguration_zur_Anbindung_einer_Daikin_Klimaanlage_mit_WLAN-Modul"]], "systems": ["LIRC"]},
   {"id": "book", "quad": [32.5, 169.3, 227.4, 54.5, 172.7, 229.5], "radius": "5px", "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
-  {"id": "server", "x": 42, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "links": [["FHEM betreiben", "#hardware", "Running FHEM"]]},
+  {"id": "server", "x": 42, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "links": [["Passende Hardware", "#hardware", "Suitable hardware"]]},
   {"id": "router", "x": 100, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "systems": ["FRITZ!Box & DECT"]},
   {"id": "climate", "x": 397, "y": 290, "w": 48, "h": 38, "radius": "7px", "skew": -3, "systems": ["1-Wire", "Zigbee2MQTT", "MySensors", "Wetterdienste"]},
   {"id": "audio", "x": 352, "y": 343, "w": 42, "h": 46, "radius": "10px", "systems": ["Alexa", "Amazon Echo", "Bose", "Sonos (Modul)", "Sonos (MQTT)"]},
