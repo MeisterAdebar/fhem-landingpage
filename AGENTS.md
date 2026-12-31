@@ -168,7 +168,7 @@ Every change to texts, version or figures needs a new build.
   Below it, under „Weitere Oberflächen aus der Community“, every interface with a public demo gets
   a small tile with a picture, in alphabetical order (word by word) so that none is favoured: three in a row,
   two below 768 px.
-  In every tile the live demo is the first link, then wiki or GitHub.
+  The picture of every tile opens the live demo, the introduction (`oLead`) says so. Below it only wiki, GitHub or forum.
   All others are listed below as links only, also in alphabetical order. If one gets a public demo, it
   moves up to a tile.
 - `img/frontend-wide.webp` (1920 × 720) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
