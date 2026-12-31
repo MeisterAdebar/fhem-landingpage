@@ -72,7 +72,7 @@ Every change to texts, version or figures needs a new build.
 - **Clickable objects in the living room picture:** `data/room.json`, positions in units of `room.svg`
   (1000 × 680, centre plus width and height, or `quad` for objects drawn in perspective: left x, its top and
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
-  address (name, address and, if it differs, the English name). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
+  address (name, address and, if it differs, the English name; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `room.svg`, move it here too. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden.

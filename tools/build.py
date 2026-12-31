@@ -178,7 +178,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                 ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
                 _html.escape(name, quote=True), s["radius"], tilt,
                 esc(name), esc(T["rm_" + s["id"] + "_p"]),
-                "".join('<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
+                "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else
+                        '<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
         h = h.replace('id="spots">', 'id="spots">' + spots)
 
     # 4) Download block from release.json (only if present).
