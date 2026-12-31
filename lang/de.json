@@ -89,6 +89,7 @@
   "o3l": "<a href=\"https://demo.sor.selfhost.eu/\" target=\"_blank\" rel=\"noopener\">Live-Demo ↗</a>",
   "o4": "<b>HomePulse</b><span>Steuerzentrale nach Räumen, läuft als eigener Container.</span>",
   "o4l": "<a href=\"https://demo-homepulse.cooltux.net/\" target=\"_blank\" rel=\"noopener\">Live-Demo ↗</a><a href=\"https://github.com/fhem/HomePulse\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+  "oDemo": "Live-Demo ↗",
   "oMore": "Weitere Oberflächen aus der Community",
   "oNote": "Noch mehr Auswahl und Beispiele gibt es im <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>Wiki ↗</u></a> und im <a href=\"https://forum.fhem.de/index.php?board=19.0\" target=\"_blank\" rel=\"noopener\"><u>Forum ↗</u></a>.",
   "ein2p": "Lampen, Sensoren und Schalter vieler Hersteller. Angebunden über einen Koordinator-Stick und Zigbee2MQTT.",

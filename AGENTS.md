@@ -162,10 +162,12 @@ Every change to texts, version or figures needs a new build.
   address is reachable before adding it.
 - No private data in texts, examples or screenshots.
 - User interfaces: the web front end (FHEMWEB) ships with FHEM and stands alone at the top.
-  Below it, under „Weitere Oberflächen aus der Community“, an interface gets a tile with a picture only if
-  it has a public live demo (currently FHEM Studio and HomePulse), at most two tiles per row.
+  Below it, under „Weitere Oberflächen aus der Community“, only FHEM Studio and HomePulse have a tile
+  with a picture. Open question: FhemNative and
+  smartVISU have a public demo too, so either all four get a (smaller) tile or none. Feedback pending.
   In every tile the live demo is the first link, then wiki or GitHub.
-  All others are listed below as links only, which saves maintenance.
+  All others are listed below as links only, which saves maintenance. If one has a public demo, it gets a
+  second link next to its name (`.duo`).
 - `img/frontend-wide.webp` (1920 × 720) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
   the one for phones. Change both together.
 - Pictures in `img/` (tiles 1050 × 600) use the light theme with the menu hidden, and only come
