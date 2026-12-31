@@ -69,6 +69,7 @@
   "m6h": "Sensor data & charts",
   "m7h": "Schedules & calendars",
   "m8h": "Weather & garden",
+  "mApps": "Ready-made applications, for example: {apps:uvindex,flusspegel,temperaturueberwachung,ftui3}<br> <a href=\"applications.html\"><b>All applications →</b></a>",
   "m9h": "Control by phone",
   "fH2": "What makes FHEM special",
   "fLead": "FHEM also has a number of technical strengths that make it very flexible.",

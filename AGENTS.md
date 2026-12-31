@@ -92,6 +92,9 @@ Every change to texts, version or figures needs a new build.
   is a plain list, beyond that it switches to search plus collapsed categories.
   The files themselves are not published: the catalogue the module installs from belongs on fhem.de,
   not on the draft server.
+- **Links to single applications:** `{apps:uvindex,flusspegel}` in a text becomes links with the titles from
+  these files in `apps/` (used in `mApps` on the start page). The link targets text inside the entry
+  (`#app-<file name>`), so the browser opens the entry without JavaScript. On trial, feedback pending.
 - **Contributors page:** generated from `contributors.json`, linked in the navigation („Entwickler“; „Community“ was tried, but suggests forum and wiki), in the copyright line of the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
   A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).

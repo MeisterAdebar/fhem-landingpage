@@ -69,6 +69,7 @@
   "m6h": "Messwerte & Diagramme",
   "m7h": "Zeit & Kalender",
   "m8h": "Wetter & Garten",
+  "mApps": "Fertige Anwendungen, zum Beispiel: {apps:uvindex,flusspegel,temperaturueberwachung,ftui3}<br> <a href=\"applications.html\"><b>Alle Anwendungen →</b></a>",
   "m9h": "Bedienung am Smartphone",
   "fH2": "Was FHEM besonders macht",
   "fLead": "Neben der Bedienung im Alltag bringt FHEM einige technische Stärken mit, die es flexibel machen.",

@@ -73,7 +73,7 @@ def load_apps():
         if not m:
             raise SystemExit("build: header missing in apps/%s" % name)
         head = re.sub(r"^#%? ?", "", m.group(1), flags=re.M)
-        app = {}
+        app = {"file": name[:-len(".fhem")]}
         for key, val, block in re.findall(r"^(\w+):[ \t]*(.*)\n((?:[ \t]+.*\n)*)", head, re.M):
             app[key] = " ".join(block.split()) if val.strip() in ("|", "|-", ">", ">-") else val.strip().strip("\"'")
         app["tags"] = ", ".join(items(head, "tags"))
@@ -129,6 +129,14 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
 
     # 1b) {t:key} inserts a text into attributes and scripts of the fragments.
     h = re.sub(r"\{t:(\w+)\}", lambda m: _html.escape(T[m.group(1)], quote=True), h)
+
+    # 1c) {apps:uvindex,...} becomes links to these entries of the applications page.
+    def applinks(m):
+        byfile = {a["file"]: a for a in cfg["apps"]}
+        return ", ".join('<a href="applications.html#app-%s">%s</a>' % (
+            n, esc((byfile[n].get("title_DE") if lang == "de" else None) or byfile[n]["title"]))
+            for n in m.group(1).split(","))
+    h = re.sub(r"\{apps:([\w,]+)\}", applinks, h)
 
     # 2) + 3) Render the list of systems, grouped by category.
     # "name_en" is optional (generic terms only), "first" pins an entry to the
@@ -293,11 +301,11 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             tags = _html.escape(a.get("tags", ""), quote=True)
             return (
                 '<details class="app" data-tags="%s"><summary><span class="apphd"><b>%s</b>%s</span>'
-                '<span class="appsum">%s</span></summary><p>%s</p>%s<p>%s</p>'
+                '<span class="appsum">%s</span></summary><p id="app-%s">%s</p>%s<p>%s</p>'
                 '<code class="cmd">set AppInstaller install %s</code></details>'
                 % (tags, txt(a, "title"),
                    '<span class="appcat">%s</span>' % txt(a, "category") if flat else "",
-                   txt(a, "summary"), txt(a, "description"),
+                   txt(a, "summary"), a["file"], txt(a, "description"),
                    "<p>%s %s</p>" % (esc(T["aMods"]), esc(", ".join(a["modules"]))) if a["modules"] else "",
                    esc(T["aCmd"]), txt(a, "title")))
         apps = sorted(cfg["apps"], key=lambda a: txt(a, "title").casefold())
@@ -438,6 +446,7 @@ def check_filled(h, page):
 def cfg_for(kind, lang):
     if kind == "home":
         return {
+            "apps": load_apps(),
             "path": "" if lang == "de" else "en/",
             "titlekey": "pageTitle", "desckey": "metaDescription",
             "nav_home": False,
