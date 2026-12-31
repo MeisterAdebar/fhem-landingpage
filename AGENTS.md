@@ -173,7 +173,7 @@ Every change to texts, version or figures needs a new build.
   moves up to a tile.
 - `img/frontend-wide.webp` (1920 × 720) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
   the one for phones. Change both together.
-- Pictures in `img/` (tiles 1050 × 600) use the light theme with the menu hidden (smartVISU: dark like its demo), and only come
+- Pictures in `img/` (tiles 1050 × 600) use the light theme with the menu hidden (smartVISU: its design „Ice“, the demo itself opens dark), and only come
   from demos (`fhem.cfg.demo` or the linked live demos), never from a private installation.
 - The links below lead to where people can get to know and obtain the interface: wiki page
   or project page (e.g. GitHub). If neither exists, temporarily the forum thread. Do not
