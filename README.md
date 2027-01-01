@@ -20,8 +20,8 @@ Discussion (in German): [forum thread „Neue Startseite für fhem.de: ist das �
 - **Static site** built from one template (`index.html`), inline CSS and a little vanilla
   JavaScript, no framework, no CDN, no web fonts, no trackers.
 - **Inline SVG icons** from a `<symbol>` sprite (`currentColor`), identical on every device.
-- **German and English:** a build step turns the template into twelve finished, crawlable
-  pages (start, download, applications, statistics, contributors, legal notice), German at `/` and
+- **German and English:** a build step turns the template into fourteen finished, crawlable
+  pages (start, download, applications, statistics, contributors, legal notice, 404), German at `/` and
   English at `/en/`, each with `hreflang` alternates. The texts are in translation files
   (`lang/de.json`, `lang/en.json`, German as fallback), the list of systems in
   `data/systems.json`. The content is part of the pages.
@@ -65,7 +65,14 @@ A nightly job is prepared for later operation. It does not run for the draft:
 - `tools/update-all.sh [WEBROOT]` fetches statistics, module count, maintainers and FHEM version, builds
   and checks the site and copies changed files. If something fails, the previous state stays in place.
 
-It needs git, Python 3, curl and a cron job. The setup is described at the top of `tools/nightly.sh`.
+The web server should send `404.html` for unknown addresses, and `en/404.html` below `/en/`. In nginx:
+
+```nginx
+error_page 404 /404.html;
+location /en/ { error_page 404 /en/404.html; }
+```
+
+The nightly job needs git, Python 3, curl and a cron job. The setup is described at the top of `tools/nightly.sh`.
 
 ## Contributing
 

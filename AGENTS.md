@@ -35,7 +35,7 @@ change both. This file explains how we work on it and why some things are the wa
 | Path | Content |
 |---|---|
 | `index.html` | start page and shared frame of all pages (header, navigation, footer, CSS, icons) |
-| `pages/*.html` | `<main>` content of the subpages download, applications, statistics, contributors, legal notice; `copy.inc.html` is the shared copy button script |
+| `pages/*.html` | `<main>` content of the subpages download, applications, statistics, contributors, legal notice and `404.html`; `copy.inc.html` is the shared copy button script |
 | `lang/de.json`, `lang/en.json` | all texts, same keys in both files |
 | `data/systems.json` | supported systems (name, category, wiki link) |
 | `data/room.json` | clickable objects in the living room picture: position, size, links |
@@ -46,7 +46,7 @@ change both. This file explains how we work on it and why some things are the wa
 | `data/contributors.json` | maintainers and files, collected from MAINTAINER.txt on fhem.de by `tools/update-contributors.sh` |
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
 | `img/` | pictures of the user interfaces (WebP, 2100 × 1200) |
-| `tools/build.py` | generates `dist/` with twelve pages (six per language), `robots.txt`, `sitemap.xml` |
+| `tools/build.py` | generates `dist/` with fourteen pages (seven per language), `robots.txt`, `sitemap.xml` |
 | `tools/nightly.sh WEBROOT` | cron job after a handover: latest release from the repository, then `update-all.sh` |
 | `tools/update-all.sh [WEBROOT]` | runs all update scripts, builds, checks and installs. A failing source keeps its old data, a failing build changes nothing |
 | `tools/update-preview.sh` | takes a new screenshot for `preview.png`, run by hand, needs Chrome or Chromium |
@@ -110,6 +110,8 @@ Every change to texts, version or figures needs a new build.
 - **Picture for shared links:** `preview.png` shows the top of the German start page. If the living room, the
   menu, the headline or the strip below changes, the build prints a warning. Then run
   `tools/update-preview.sh`, look at the picture and commit it together with `tools/preview.sha256`.
+- **Page not found:** the web server has to send `404.html` (below `/en/` `en/404.html`) for unknown addresses, in nginx with
+  `error_page 404`. It is sent for any address, so the build turns all its links into absolute ones.
 - **New subpage:** fragment in `pages/`, plus the entries in `cfg_for`, `jobs` and the
   sitemap in `tools/build.py`, plus title and description in both languages.
 
@@ -131,6 +133,8 @@ Every change to texts, version or figures needs a new build.
   In „Energie & Solar“ the fig tree stands in front, so it has smaller leaves and figs there. „Energie & Solar“ shows the
   beds from outside (`tilebeds`), the windows show what can be seen from inside (`sc-beds`): the left bed, the passage and
   in the living room only a short piece of the right one. Vary the sentences, do not start all three with „Wenn …“.
+- **Headings:** every page has exactly one `h1`. On subpages it has the class `h2`, so it looks like the section headings.
+- **Keyboard:** the first link of every page (`.skip`) jumps to the content, it only shows when it has the focus.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
   (`section>h2::before`) marks every section heading. No small text lines above headings, they only
   repeated the heading or did not match the menu. The one in the hero (`hTag`) is the exception.
@@ -199,7 +203,7 @@ Every change to texts, version or figures needs a new build.
 ## Checks before publishing
 
 1. The build runs without errors, both language files have the same keys.
-2. Look at all twelve pages on phone, tablet and desktop, light and dark: nothing overflows,
+2. Look at all fourteen pages on phone, tablet and desktop, light and dark: nothing overflows,
    no empty texts, no errors in the console.
 3. The same with JavaScript turned off, including the mobile menu by keyboard.
 4. Try out changed links and functions.
@@ -214,6 +218,7 @@ Every change to texts, version or figures needs a new build.
 
 ## When handing over to fhem.de
 
+- Set up `404.html` and `en/404.html` as error pages on the web server.
 - Change `HOST` in `tools/build.py` and the addresses in the head of `index.html` to the new
   domain, then rebuild.
 - Remove the draft notice (`impDraft`) in the legal notice and the `noindex` in `cfg_for` (legal notice and contributors).

@@ -210,7 +210,7 @@
   "stNoteA": "Snapshot from",
   "stNoteB": "reports since",
   "stNoteC": "Maps are available at",
-  "statPageTitle": "FHEM in numbers – statistics",
+  "statPageTitle": "FHEM in numbers: statistics",
   "statMetaDescription": "Anonymous FHEM usage statistics: installations, operating systems, time since last update and the most widely used modules. A snapshot of the fheminfo data.",
   "stPerlH": "Perl versions",
   "stRegH": "German states",
@@ -362,5 +362,13 @@
   "coDocP": "The community is working on a new guide for beginners, written in German. Some chapters are well advanced, others are still almost empty. You do not need to know how to program.",
   "coDocL": "<a href=\"https://forum.fhem.de/index.php?topic=109982.0\" target=\"_blank\" rel=\"noopener\">Forum topic ↗</a><a href=\"https://svn.fhem.de/trac/browser/branches/epdf2020\" target=\"_blank\" rel=\"noopener\">Files ↗</a>",
   "coNoteA": "List as of",
-  "coNoteB": "The original file <a href=\"https://fhem.de/MAINTAINER.txt\" target=\"_blank\" rel=\"noopener\"><u>MAINTAINER.txt ↗</u></a> is authoritative."
+  "coNoteB": "The original file <a href=\"https://fhem.de/MAINTAINER.txt\" target=\"_blank\" rel=\"noopener\"><u>MAINTAINER.txt ↗</u></a> is authoritative.",
+  "skip": "Skip to content",
+  "nfPageTitle": "FHEM: page not found",
+  "nfMetaDescription": "This page does not exist. Find your way back to the start page, the wiki and the forum of FHEM.",
+  "nfH2": "This page does not exist",
+  "nfLead": "It may have moved, or there is a typo in the address. Try one of these instead:",
+  "nfHome": "To the start page",
+  "nfWiki": "Wiki ↗",
+  "nfForum": "Forum ↗"
 }

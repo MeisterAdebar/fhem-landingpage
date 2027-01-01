@@ -98,7 +98,7 @@ fi
 python3 "$TMP/site/tools/build.py" || { echo "update-all: build failed, nothing changed" >&2; exit 1; }
 
 # All pages complete? Every German page needs its English counterpart.
-for page in index statistics download applications contributors imprint; do
+for page in index statistics download applications contributors imprint 404; do
   for file in "$page.html" "en/$page.html"; do
     if ! tail -c 200 "$TMP/site/dist/$file" | grep -q '</html>' || [ "$(wc -c <"$TMP/site/dist/$file")" -lt 20000 ]; then
       echo "update-all: $file is incomplete, nothing changed" >&2

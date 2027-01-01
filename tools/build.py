@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Builds finished, crawlable pages from the template index.html plus the language
 # and data files: the start page (/ German, /en/ English) and the subpages
-# download, applications, statistics, contributors and legal notice. All share the
+# download, applications, statistics, contributors, legal notice and 404. All share the
 # same shell (head, navigation, footer, styles, script) from index.html, only the
 # <main> content differs (pages/*.html). The content is part of the page (no empty
 # body for crawlers without JavaScript). Also writes robots.txt and sitemap.xml.
@@ -420,7 +420,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     #    language selection stays on the same subpage.
     if cfg["nav_home"]:
         prefix = "/" if lang == "de" else "/en/"
-        h = re.sub(r'(<a\b[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
+        h = re.sub(r'(<a\b(?! class="skip")[^>]*\bhref=")#(?!i-)', r"\1" + prefix + "#", h)
         # Mark the open page in the menu, for the eye and for screen readers.
         page = os.path.basename(cfg["path"])
         h = re.sub(r"<nav>.*?</nav>", lambda m: m.group(0).replace(
@@ -433,6 +433,14 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
         h = h.replace(
             '<summary class="langsum" aria-label="Sprache / Language">DE</summary>',
             '<summary class="langsum" aria-label="Sprache / Language">EN</summary>')
+
+    # The web server sends 404.html for any address, so all links in it start at the
+    # root, the language links lead to the start pages and it has no address of its own.
+    if cfg.get("notfound"):
+        h = re.sub(r'(<a\b[^>]*\bhref=")(?![a-z]+:|[/#])', r"\1" + ("/" if lang == "de" else "/en/"), h)
+        h = h.replace('data-lang="de" href="%s"' % cfg["lang_de"], 'data-lang="de" href="/"')
+        h = h.replace('data-lang="en" href="%s"' % cfg["lang_en"], 'data-lang="en" href="/en/"')
+        h = re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>\n?|<meta property="og:url"[^>]*>\n?', "", h)
 
     # 8) Add the FAQPage structured data (only if the page has an FAQ).
     faq = [
@@ -476,6 +484,7 @@ def cfg_for(kind, lang):
         "apps": ("applications.html", "appPageTitle", "appMetaDescription"),
         "contributors": ("contributors.html", "coPageTitle", "coMetaDescription"),
         "imprint": ("imprint.html", "impPageTitle", "impMetaDescription"),
+        "notfound": ("404.html", "nfPageTitle", "nfMetaDescription"),
     }
     file_de, titlekey, desckey = subpages[kind]
     file_en = "en/" + file_de
@@ -490,7 +499,8 @@ def cfg_for(kind, lang):
         "contributors": load("data/contributors.json") if kind == "contributors" else {},
         # Draft only: these pages name the association and people who have nothing
         # to do with this preview. Drop this line when the site moves to fhem.de.
-        "noindex": kind in ("imprint", "contributors"),
+        "noindex": kind in ("imprint", "contributors", "notfound"),
+        "notfound": kind == "notfound",
         "alt_de": HOST + "/" + file_de, "alt_en": HOST + "/" + file_en,
         "lang_de": "/" + file_de, "lang_en": "/" + file_en,
     }
@@ -545,6 +555,7 @@ def main():
 
     app_inner = open(os.path.join(ROOT, "pages", "applications.html"), encoding="utf-8").read()
     con_inner = open(os.path.join(ROOT, "pages", "contributors.html"), encoding="utf-8").read()
+    nf_inner = open(os.path.join(ROOT, "pages", "404.html"), encoding="utf-8").read()
     # Copy buttons shared by all pages that show commands.
     copy = open(os.path.join(ROOT, "pages", "copy.inc.html"), encoding="utf-8").read().rstrip("\n")
     dl_inner = dl_inner.replace("<!--copy-->", copy)
@@ -575,6 +586,8 @@ def main():
         (os.path.join("en", "contributors.html"), "contributors", "en", con_inner),
         ("imprint.html", "imprint", "de", imp_inner),
         (os.path.join("en", "imprint.html"), "imprint", "en", imp_inner),
+        ("404.html", "notfound", "de", nf_inner),
+        (os.path.join("en", "404.html"), "notfound", "en", nf_inner),
     ]
     # Render everything first, so a failing check leaves the old dist/ intact.
     pages = [
@@ -614,7 +627,7 @@ def main():
         (HOST + "/en/applications.html", HOST + "/applications.html", HOST + "/en/applications.html"),
     ]))
 
-    print("build: wrote dist/ (start, statistics, download, applications, contributors, legal notice, each de/en, assets, robots.txt, sitemap.xml) for HOST=%s" % HOST)
+    print("build: wrote dist/ (start, statistics, download, applications, contributors, legal notice, 404, each de/en, assets, robots.txt, sitemap.xml) for HOST=%s" % HOST)
 
     if old != current:
         print("build: WARNING, preview.png is outdated, please run tools/update-preview.sh")

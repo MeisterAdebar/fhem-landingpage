@@ -20,8 +20,8 @@ Diskussion: [Forum-Thread „Neue Startseite für fhem.de: ist das überhaupt ge
 - **Statische Seite** aus einer Vorlage (`index.html`), Inline-CSS und wenig Vanilla-JS,
   kein Framework, kein CDN, keine Web-Fonts, keine Tracker.
 - **Inline-SVG-Icons** über ein `<symbol>`-Sprite (`currentColor`), auf jedem Gerät gleich.
-- **DE/EN zweisprachig:** Ein Build-Schritt rendert aus der Vorlage zwölf fertige,
-  crawlbare Seiten (Start, Download, Anwendungen, Statistik, Mitwirkende, Impressum), Deutsch unter `/` und
+- **DE/EN zweisprachig:** Ein Build-Schritt rendert aus der Vorlage vierzehn fertige,
+  crawlbare Seiten (Start, Download, Anwendungen, Statistik, Mitwirkende, Impressum, 404), Deutsch unter `/` und
   Englisch unter `/en/`, jeweils mit `hreflang`-Alternates. Die Texte liegen in Übersetzungsdateien (`lang/de.json`,
   `lang/en.json`, Deutsch als Rückfall), die Systemliste in
   `data/systems.json`. Der Inhalt ist in die Seiten eingebacken.
@@ -65,7 +65,14 @@ Für einen späteren Betrieb ist ein nächtlicher Ablauf vorbereitet, im Entwurf
 - `tools/update-all.sh [WEBROOT]` holt Statistik, Modulzahl, Betreuer und FHEM-Version, baut und prüft
   die Seite und kopiert geänderte Dateien. Klappt etwas nicht, bleibt der alte Stand stehen.
 
-Nötig sind git, Python 3, curl und ein Cronjob. Die Einrichtung steht oben in `tools/nightly.sh`.
+Für unbekannte Adressen sollte der Webserver `404.html` ausliefern, unter `/en/` die `en/404.html`. In nginx:
+
+```nginx
+error_page 404 /404.html;
+location /en/ { error_page 404 /en/404.html; }
+```
+
+Für den nächtlichen Ablauf sind git, Python 3, curl und ein Cronjob nötig. Die Einrichtung steht oben in `tools/nightly.sh`.
 
 ## Mitarbeiten
 
