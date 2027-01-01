@@ -119,6 +119,10 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     # Version in the address, so that browsers fetch a changed picture right away.
     with open(os.path.join(ROOT, "room.svg"), "rb") as f:
         h = h.replace("url(/room.svg)", "url(/room.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
+    def versioned(m):
+        with open(os.path.join(ROOT, m.group(1)), "rb") as f:
+            return '"/%s?v=%s"' % (m.group(1), hashlib.sha256(f.read()).hexdigest()[:8])
+    h = re.sub(r'"/(img/[\w-]+\.webp)"', versioned, h)
 
     # 1) Fill all data-i18n elements (they are empty in the template).
     # The key may be followed by further attributes (target, rel, ...).

@@ -45,7 +45,7 @@ change both. This file explains how we work on it and why some things are the wa
 | `data/summaries.json` | short module descriptions, collected from the FHEM release by `tools/update-summaries.sh` |
 | `data/contributors.json` | maintainers and files, collected from MAINTAINER.txt on fhem.de by `tools/update-contributors.sh` |
 | `apps/*.fhem` | applications for the AppInstaller, in its original file format |
-| `img/` | pictures of the user interfaces (WebP, 1050 × 600) |
+| `img/` | pictures of the user interfaces (WebP, 2100 × 1200) |
 | `tools/build.py` | generates `dist/` with twelve pages (six per language), `robots.txt`, `sitemap.xml` |
 | `tools/nightly.sh WEBROOT` | cron job after a handover: latest release from the repository, then `update-all.sh` |
 | `tools/update-all.sh [WEBROOT]` | runs all update scripts, builds, checks and installs. A failing source keeps its old data, a failing build changes nothing |
@@ -182,9 +182,12 @@ Every change to texts, version or figures needs a new build.
   The picture of every tile opens the live demo, the introduction (`oLead`) says so. Below it only wiki, GitHub or forum.
   All others are listed below as links only, also in alphabetical order. If one gets a public demo, it
   moves up to a tile.
-- `img/frontend-wide.webp` (1920 × 720) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
+- Do not use CSS `filter` on pictures, Safari may show them blurry when zooming in. Dark mode darkens them with a
+  transparent layer (`--dim`, `--dimscene`). The build adds a version to the address of every picture, so that
+  browsers do not keep the old one.
+- `img/frontend-wide.webp` (2880 × 1080) is the FHEMWEB picture from 768 px up, `img/frontend.webp`
   the one for phones. Change both together.
-- Pictures in `img/` (tiles 1050 × 600) use the light theme with the menu hidden (smartVISU: its design „Ice“, the demo itself opens dark), and only come
+- Pictures in `img/` (tiles 2100 × 1200, captured at that size and not enlarged, so that they stay sharp when zooming in on a phone) use the light theme with the menu hidden (smartVISU: its design „Ice“, the demo itself opens dark), and only come
   from demos (`fhem.cfg.demo` or the linked live demos), never from a private installation.
 - The links below lead to where people can get to know and obtain the interface: wiki page
   or project page (e.g. GitHub). If neither exists, temporarily the forum thread. Do not
