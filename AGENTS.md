@@ -18,7 +18,7 @@ change both. This file explains how we work on it and why some things are the wa
 - Static site. No framework, no CDN, no web fonts (system font), no trackers, no cookies.
 - **Everything essential works without JavaScript:** navigation, mobile menu (checkbox),
   language selection (`<details>` with real links), all content.
-- JavaScript is only an extra. Currently: closing the menu after a click, underlining the menu link of the section in view, copy buttons
+- JavaScript is only an extra. Currently: closing the menu and the language selection after a click on a link, with a tap elsewhere or Escape, underlining the menu link of the section in view, copy buttons
   (download, applications), search and sorting of the module table (statistics), closing the cards in the
   living room picture with Escape or a tap outside the picture, keeping the reading position when the
   language is switched (both languages need the same page structure for this). Controls that need
@@ -134,7 +134,7 @@ Every change to texts, version or figures needs a new build.
 - **Hero picture:** on phones and on tablets in portrait mode, the picture is below the text
   and shows the whole room, otherwise it is next to the text.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
-  button below. The language selection is to the left of the burger.
+  button below. The language selection is to the left of the burger. While the menu is open, the burger is a cross.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
   or merge with an existing one. „Einstieg“ is not in the menu: it directly follows the hero, and
   the button „Jetzt starten“ leads there. Hardware is not in the menu either, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
