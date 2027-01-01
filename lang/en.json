@@ -41,6 +41,8 @@
   "rm_water_p": "Waters the bed early in the morning when the soil is dry. If it has rained, the water stays off.",
   "rm_plant": "Plants",
   "rm_plant_p": "A sensor measures the moisture of the soil. FHEM reminds you to water or starts the irrigation.",
+  "rm_nas": "Data & backup",
+  "rm_nas_p": "FHEM stores readings in files or a database. Keep the backup on another device, such as a NAS.",
   "band0": "No cloud required",
   "band1": "Free and open source",
   "band2": "Mix and match devices",

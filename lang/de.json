@@ -41,6 +41,8 @@
   "rm_water_p": "Gießt das Beet früh am Morgen, wenn die Erde trocken ist. Hat es geregnet, bleibt das Wasser aus.",
   "rm_plant": "Pflanzen",
   "rm_plant_p": "Ein Sensor misst die Feuchte der Erde. FHEM erinnert dich ans Gießen oder startet die Bewässerung.",
+  "rm_nas": "Daten & Sicherung",
+  "rm_nas_p": "Messwerte speichert FHEM in Dateien oder einer Datenbank. Die Sicherung gehört auf ein anderes Gerät, zum Beispiel ein NAS.",
   "band0": "Keine Cloud nötig",
   "band1": "Kostenlos und Open Source",
   "band2": "Viele Geräte kombinierbar",
