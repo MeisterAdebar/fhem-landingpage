@@ -125,7 +125,8 @@ Every change to texts, version or figures needs a new build.
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
   pendant lamp, orange globe lamp, display, radiator and air conditioner. The garden is the same everywhere: if the raised
-  beds, the lawn mower or the terrace change in `room.svg`, change them in all three tiles too. „Energie & Solar“ shows the
+  beds, the lawn mower, the terrace or the fig tree (`figtree`) change in `room.svg`, change them in all three tiles too.
+  In „Energie & Solar“ the fig tree stands in front, so it has smaller leaves and figs there. „Energie & Solar“ shows the
   beds from outside (`tilebeds`), the windows show what can be seen from inside (`sc-beds`): the left bed, the passage and
   in the living room only a short piece of the right one. Vary the sentences, do not start all three with „Wenn …“.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
