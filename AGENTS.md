@@ -74,7 +74,7 @@ Every change to texts, version or figures needs a new build.
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
   address (name, address and, if it differs, the English name; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `room.svg`, move it here too. `{by:name}` in a sentence links a maintainer (name as in MAINTAINER.txt) to
-  their modules on the contributors page, used for the DOIF folder on the shelf. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
@@ -126,8 +126,8 @@ Every change to texts, version or figures needs a new build.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
   (`section>h2::before`) marks every section heading. No small text lines above headings, they only
   repeated the heading or did not match the menu. The one in the hero (`hTag`) is the exception.
-- **Menu and headings:** the heading of a section repeats the word from the menu wherever possible, so
-  visitors see at once that they have arrived.
+- **Menu and headings:** headings do not put the word from the menu in front („Oberflächen: …“ was tried and
+  dropped), the underlined menu link already shows where visitors are.
 - **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
   alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.

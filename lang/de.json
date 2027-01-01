@@ -33,6 +33,8 @@
   "rm_car_p": "Laden, wenn die Sonne genug Strom liefert.",
   "rm_mower": "Mähroboter",
   "rm_mower_p": "Status sehen, starten und bei Regen in die Garage schicken.",
+  "rm_news": "Neues aus FHEM",
+  "rm_news_p": "Lies nach, was sich bei FHEM tut: Ankündigungen im Forum, alle Änderungen und neue Seiten im Wiki.",
   "rm_doif": "DOIF",
   "rm_doif_p": "Ein vielseitiges Modul von {by:damian-s}. Damit steuerst du Abläufe nach Zeiten, Ereignissen und Bedingungen, auf Wunsch mit Perl, und gestaltest eigene Ansichten.",
   "rm_plant": "Pflanzen",
