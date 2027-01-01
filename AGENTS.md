@@ -18,7 +18,7 @@ change both. This file explains how we work on it and why some things are the wa
 - Static site. No framework, no CDN, no web fonts (system font), no trackers, no cookies.
 - **Everything essential works without JavaScript:** navigation, mobile menu (checkbox),
   language selection (`<details>` with real links), all content.
-- JavaScript is only an extra. Currently: closing the menu and the language selection after a click on a link, with a tap elsewhere or Escape, underlining the menu link of the section in view, copy buttons
+- JavaScript is only an extra. Currently: closing the menu and the language selection after a click on a link, with a tap elsewhere or Escape, hiding the header on phones when scrolling down, underlining the menu link of the section in view, copy buttons
   (download, applications), search and sorting of the module table (statistics), closing the cards in the
   living room picture with Escape or a tap outside the picture, keeping the reading position when the
   language is switched (both languages need the same page structure for this). Controls that need
@@ -74,9 +74,11 @@ Every change to texts, version or figures needs a new build.
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
   address (name, address and, if they differ, the English name and the English address; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `room.svg`, move it here too. `{by:name}` in a sentence links a maintainer (name as in MAINTAINER.txt) to
-  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. The NAS (`nas`) next to the router stands for database and backup, not for hardware to run FHEM on: that is the small computer (`server`). Both are wired to the router, not to each other. The raised beds on the terrace (`water`) stand for irrigation: the controller sits on its own water pipe in the middle of the left bed, never in the passage, there is no tap. Only the controller is clickable and lights up, not the whole bed. Objects smaller than the smallest tap area (28 px) can get `"fit": true`, then the outline follows the object while the tap area stays large. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. The NAS (`nas`) next to the router stands for database and backup, not for hardware to run FHEM on: that is the small computer (`server`). Both are wired to the router, not to each other. The raised beds on the terrace (`water`) stand for irrigation: the controller sits on its own water pipe in the middle of the left bed, never in the passage, there is no tap. Only the controller is clickable and lights up, not the whole bed. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
-  and the badge with the click hint (`hBadge`) is hidden.
+  and the badge with the click hint (`hBadge`) is hidden. Tap areas are at least 28 px, the outline always keeps the size of the object.
+  While a card is open the other outlines are hidden, on phones all of them, otherwise they can show through the card.
+  Check this with touch emulation (`hover:none`) in portrait too, not just with a narrow window.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
@@ -138,6 +140,9 @@ Every change to texts, version or figures needs a new build.
   and shows the whole room, otherwise it is next to the text.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger. While the menu is open, the burger is a cross.
+- **Header on phones** (below 768 px or height up to 480 px): a short script hides it when scrolling down and brings it back when
+  scrolling up, but never while the menu or the language selection is open. In landscape it is also slimmer, otherwise it takes up
+  a quarter of the screen. Without JavaScript it stays in portrait and scrolls away in landscape.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
   or merge with an existing one. „Einstieg“ is not in the menu: it directly follows the hero, and
   the button „Jetzt starten“ leads there. Hardware is not in the menu either, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.

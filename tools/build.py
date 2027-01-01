@@ -188,10 +188,10 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                          w=round((xr - xl) * (1 - q * q) / math.cos(a), 2), h=round((bl - tl) * (1 - q), 2))
                 tilt = "skewY(%.2fdeg)" % math.degrees(math.atan(m))
                 if abs(q) > .001:
-                    tilt += " perspective(calc(var(--rw)*%.3f)) rotateY(%ddeg)" % (math.sin(a) / 2 / abs(q), 10 if q > 0 else -10)
+                    tilt += " perspective(calc(var(--fw)*%.3f)) rotateY(%ddeg)" % (math.sin(a) / 2 / abs(q), 10 if q > 0 else -10)
             spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s"><i style="border-radius:%s;transform:%s"></i></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
-                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else "") + (" fit" if s.get("fit") else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
-                _html.escape(name, quote=True), s["radius"], tilt,
+                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
+                _html.escape(name, quote=True), re.sub(r"^(\d+px)$", r"min(\1,28%)", s["radius"]), tilt,
                 esc(name), credit(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else
                         '<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
