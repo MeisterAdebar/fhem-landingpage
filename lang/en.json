@@ -43,6 +43,8 @@
   "rm_plant_p": "A sensor measures the moisture of the soil. FHEM reminds you to water or starts the irrigation.",
   "rm_nas": "Data & backup",
   "rm_nas_p": "FHEM stores readings in files or a database. Keep the backup on another device, such as a NAS.",
+  "rm_camera": "Camera",
+  "rm_camera_p": "Takes a picture when something moves outside. No cloud needed.",
   "band0": "No cloud required",
   "band1": "Free and open source",
   "band2": "Mix and match devices",
