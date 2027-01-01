@@ -2,7 +2,7 @@
   {"id": "light", "x": 619, "y": 194, "w": 116, "h": 54, "radius": "45% 45% 20% 20%", "systems": ["Philips Hue", "Zigbee2MQTT", "Shelly", "Tasmota"]},
   {"id": "blinds", "quad": [691, 69.6, 213.7, 934, 45.5, 197.6], "radius": "6px", "systems": ["Homematic / Homematic IP", "EnOcean", "Shelly", "RFXCOM / RFXtrx"]},
   {"id": "aircon", "quad": [21, 41.6, 97.2, 185, 77.3, 130], "radius": "8px", "links": [["Daikin", "https://wiki.fhem.de/wiki/HTTPMOD_Beispielkonfiguration_zur_Anbindung_einer_Daikin_Klimaanlage_mit_WLAN-Modul"]], "systems": ["LIRC"]},
-  {"id": "book", "quad": [32.5, 169.3, 227.4, 54.5, 172.7, 229.5], "radius": "5px", "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
+  {"id": "book", "quad": [140.8, 179.5, 237.6, 162.8, 182.9, 239.7], "radius": "5px", "links": [["Deutsche Nationalbibliothek", "https://d-nb.info/1184419779"]]},
   {"id": "server", "x": 42, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "links": [["Passende Hardware", "#hardware", "Suitable hardware"]]},
   {"id": "router", "x": 100, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "systems": ["FRITZ!Box & DECT"]},
   {"id": "climate", "x": 397, "y": 290, "w": 48, "h": 38, "radius": "7px", "skew": -3, "systems": ["1-Wire", "Zigbee2MQTT", "MySensors", "Wetterdienste"]},
@@ -11,5 +11,6 @@
   {"id": "vacuum", "x": 240, "y": 540, "w": 77, "h": 41, "radius": "50%", "links": [["Valetudo (MQTT)", "https://forum.fhem.de/index.php?topic=121017.0"], ["XiaomiDevice", "https://wiki.fhem.de/wiki/XiaomiDevice"], ["Neato / Vorwerk", "https://wiki.fhem.de/wiki/BOTVAC"]]},
   {"id": "car", "x": 569, "y": 365, "w": 204, "h": 78, "radius": "16px", "systems": ["Wallboxen", "Wechselrichter", "Stromzähler"]},
   {"id": "mower", "x": 781, "y": 382.5, "w": 44, "h": 34, "radius": "50%", "links": [["Husqvarna Automower", "https://wiki.fhem.de/wiki/AutomowerConnect"], ["Worx Landroid", "https://wiki.fhem.de/wiki/M%C3%A4hroboter:_Worx_Landroid,_Kress,_Landxcape"]]},
-  {"id": "plant", "x": 158, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "links": [["Bodenfeuchtesensoren", "https://wiki.fhem.de/wiki/Bodenfeuchtesensor", "Soil moisture sensors"], ["Zigbee2MQTT", "https://wiki.fhem.de/wiki/Zigbee2mqtt"], ["Xiaomi", "https://wiki.fhem.de/wiki/Xiaomi_Flower_Sensor"]]}
+  {"id": "plant", "x": 158, "y": 291.5, "w": 52, "h": 50, "radius": "8px", "links": [["Bodenfeuchtesensoren", "https://wiki.fhem.de/wiki/Bodenfeuchtesensor", "Soil moisture sensors"], ["Zigbee2MQTT", "https://wiki.fhem.de/wiki/Zigbee2mqtt"], ["Xiaomi", "https://wiki.fhem.de/wiki/Xiaomi_Flower_Sensor"]]},
+  {"id": "doif", "quad": [43, 176.6, 225.6, 61.5, 178.6, 227.6], "radius": "5px", "links": [["DOIF im Wiki", "https://wiki.fhem.de/wiki/DOIF", "DOIF in the wiki"], ["Einsteigerleitfaden", "https://wiki.fhem.de/wiki/DOIF/Einsteigerleitfaden,_Grundfunktionen_und_Erl%C3%A4uterungen", "Beginner’s guide"]]}
 ]

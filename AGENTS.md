@@ -73,7 +73,8 @@ Every change to texts, version or figures needs a new build.
   (1000 × 680, centre plus width and height, or `quad` for objects drawn in perspective: left x, its top and
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
   address (name, address and, if it differs, the English name; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
-  `room.svg`, move it here too. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  `room.svg`, move it here too. `{by:name}` in a sentence links a maintainer (name as in MAINTAINER.txt) to
+  their modules on the contributors page, used for the DOIF folder on the shelf. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
@@ -97,8 +98,10 @@ Every change to texts, version or figures needs a new build.
   (`#app-<file name>`), so the browser opens the entry without JavaScript. On trial, feedback pending.
 - **Contributors page:** generated from `contributors.json`, linked in the navigation („Entwickler“; „Community“ was tried, but suggests forum and wiki), in the copyright line of the footer and, with the
   table „Wer betreut was?“, in the FAQ on the start page (`faq6p`). Never edit names there, MAINTAINER.txt is authoritative.
+  The links at the top (`.jump`, also on the download page) lead to the sections of the page and reuse their headings; add one for every new section.
   A click on a name filters the table without JavaScript (`#by-<name>`, `:target` rules from the build).
-  The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files.
+  The section „Betreuer gesucht“ lists the modules marked `orphan` there, without outdated ones and helper files,
+  with the person named next to `orphan` highlighted as looking after it for now.
   Below it, a box (`#mitschreiben`, `coDoc…`) asks for co-authors for the beginner's handbook (SVN branch
   `epdf2020`). It is unfinished, so do not link it for beginners yet. Once finished, it belongs on the shelf
   in the living room picture and in „Einstieg“.
@@ -133,8 +136,8 @@ Every change to texts, version or figures needs a new build.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger.
 - **Menu limit:** seven links plus the forum button is the maximum. A new item needs to replace
-  or merge with an existing one. „Einstieg“ stays the first item. Hardware is not in the
-  menu, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
+  or merge with an existing one. „Einstieg“ is not in the menu: it directly follows the hero, and
+  the button „Jetzt starten“ leads there. Hardware is not in the menu either, it is linked from the first step in „Was ist FHEM?“ and from the computer in the living room picture.
 - **Position in the menu:** the build marks the link of the open page with `aria-current="page"`, shown as a
   plain underline (an orange line was tried and dropped). On the start page a short script marks the section in
   view the same way, sections without a menu item mark nothing. Keep the hover underline inside
@@ -165,7 +168,7 @@ Every change to texts, version or figures needs a new build.
   address is reachable before adding it.
 - No private data in texts, examples or screenshots.
 - User interfaces: the web front end (FHEMWEB) ships with FHEM and stands alone at the top.
-  Below it, under „Weitere Oberflächen aus der Community“, every interface with a public demo gets
+  Below it, under „Aus der Community“, every interface with a public demo gets
   a small tile with a picture, in alphabetical order (word by word) so that none is favoured: three in a row,
   two below 768 px.
   The picture of every tile opens the live demo, the introduction (`oLead`) says so. Below it only wiki, GitHub or forum.

@@ -164,6 +164,12 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     if 'id="spots">' in h:
         byname = {o["name"]: o for o in systems}
         spots = ""
+        people = {n for f in load("data/contributors.json")["files"] for n in f[1]}
+
+        def credit(text):
+            # {by:name} links a maintainer to their modules on the contributors page
+            return re.sub(r"\{by:([^}]+)\}", lambda m: '<a style="white-space:nowrap" href="contributors.html#by-%s"><u>%s\u00a0\u2192</u></a>' % (m[1], m[1])
+                          if m[1] in people else m[1], esc(text))
         for s in load("data/room.json"):
             links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] \
                 + [(l[2] if lang == "en" and len(l) > 2 else l[0], l[1]) for l in s.get("links", [])]
@@ -185,7 +191,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s"><i style="border-radius:%s;transform:%s"></i></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
                 ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
                 _html.escape(name, quote=True), s["radius"], tilt,
-                esc(name), esc(T["rm_" + s["id"] + "_p"]),
+                esc(name), credit(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else
                         '<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))
         h = h.replace('id="spots">', 'id="spots">' + spots)
@@ -362,19 +368,19 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                '<span class="wanted">%s</span>' % esc(T["coWanted"]) if orphan else "", link(board, area) + (" \u00b7 " + link(thread, "Thread") if thread else ""))
             for p, who, orphan, area, board, thread in files))
         # Modules without a permanent maintainer ("orphan" in MAINTAINER.txt), with description and
-        # number of installations. Outdated modules, helper files and contrib/ are left out.
+        # number of installations, plus whoever looks after them for now. Outdated modules, helper files and contrib/ are left out.
         used = {m[0]: m[1] for m in cfg["modules"]}
         wanted = []
         for p, who, orphan, area, board, thread in files:
             m = re.fullmatch(r"FHEM/\d\d_(.+?)(?:\.pm)?", p)
             if orphan and m and "deprecated" not in area:
-                wanted.append((m.group(1), area, board, thread))
+                wanted.append((m.group(1), who, area, board, thread))
         wanted.sort(key=lambda w: w[0].casefold())
         h = h.replace('id="wantedrows">', 'id="wantedrows">' + "".join(
-            "<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"
-            % (esc(n), modsum(n), fmt(used[n]) if n in used else esc(T["coNoData"]),
+            "<tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+            % (esc(n), modsum(n), "".join('<a class="syschip" href="%s#by-%s">%s</a>' % (here, esc(w), esc(w)) for w in who), fmt(used[n]) if n in used else esc(T["coNoData"]),
                link(board, area) + (" \u00b7 " + link(thread, "Thread") if thread else ""))
-            for n, area, board, thread in wanted))
+            for n, who, area, board, thread in wanted))
         h = h.replace("{coWanted}", str(len(wanted)))
         h = h.replace("{coNames}", str(len(names) // 10 * 10))
         h = h.replace("{coDate}", esc(fmt_date(con["updated"], lang)))

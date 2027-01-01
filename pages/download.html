@@ -1,8 +1,8 @@
-<section id="download"><h2 data-i18n="dH2"></h2><p class="lead" data-i18n="dLead"></p>
-<p class="note" data-i18n="dJump"></p>
+<section id="download"><p class="shotlinks jump"><a href="download.html#debian">{t:dEasyH} ↓</a><a href="download.html#andere">{t:dOtherH} ↓</a><a href="download.html#dateien">{t:dFilesH} ↓</a><a href="download.html#danach">{t:dAfterH} ↓</a></p>
+<h2 data-i18n="dH2"></h2><p class="lead" data-i18n="dLead"></p>
 <div class="dlwrap">
 <p class="dlwarn" data-i18n="dWarn"></p>
-<div class="dlrec"><span class="dlrecbadge" data-i18n="dRecBadge"></span><h3 data-i18n="dEasyH"></h3><p data-i18n="dEasyP"></p>
+<div class="dlrec" id="debian"><span class="dlrecbadge" data-i18n="dRecBadge"></span><h3 data-i18n="dEasyH"></h3><p data-i18n="dEasyP"></p>
 <ol class="dlsteps">
 <li><span data-i18n="dEasy1"></span><code class="cmd">wget -O- https://debian.fhem.de/archive.key | sudo gpg --dearmor | sudo tee /usr/share/keyrings/debianfhemde-archive-keyring.gpg >/dev/null</code></li>
 <li><span data-i18n="dEasy2"></span><code class="cmd">Types: deb
@@ -13,7 +13,7 @@ Signed-By: /usr/share/keyrings/debianfhemde-archive-keyring.gpg</code><span clas
 <li><span data-i18n="dEasy3"></span><code class="cmd">sudo apt update
 sudo apt install fhem</code></li>
 </ol></div>
-<h3 class="sysmore" data-i18n="dOtherH"></h3>
+<h3 class="sysmore" id="andere" data-i18n="dOtherH"></h3>
 <details><summary data-i18n="dManSum"></summary>
 <p data-i18n="dManP"></p>
 <p data-i18n="dManReq"></p><code class="cmd">sudo apt -y install perl-base libdevice-serialport-perl libwww-perl libio-socket-ssl-perl libcgi-pm-perl libjson-perl sqlite3 libdbd-sqlite3-perl libtext-diff-perl libtimedate-perl libmail-imapclient-perl libgd-graph-perl libtext-csv-perl libxml-simple-perl liblist-moreutils-perl fonts-liberation libimage-librsvg-perl libgd-text-perl libsocket6-perl libio-socket-inet6-perl libmime-base64-perl libimage-info-perl libusb-1.0-0-dev libnet-server-perl libreadonly-perl</code>
@@ -37,7 +37,7 @@ perl fhem.pl fhem.cfg</code>
 <div class="dlrelease"><span class="ver" id="dlver"></span><span class="pkg" id="dlpkg"></span></div>
 <p class="note" data-i18n="dFilesP"></p>
 <p class="note" data-i18n="dCulP"></p>
-<h3 class="sysmore" data-i18n="dAfterH"></h3>
+<h3 class="sysmore" id="danach" data-i18n="dAfterH"></h3>
 <details><summary data-i18n="dPostSum"></summary>
 <p data-i18n="dPostWeb"></p><code class="cmd">http://localhost:8083/fhem</code>
 <p data-i18n="dP3"></p><code class="cmd">update
