@@ -172,7 +172,8 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                           if m[1] in people else m[1], esc(text))
         for s in load("data/room.json"):
             links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] \
-                + [(l[2] if lang == "en" and len(l) > 2 else l[0], l[1]) for l in s.get("links", [])]
+                + [(l[2] if lang == "en" and len(l) > 2 else l[0], l[3] if lang == "en" and len(l) > 3 else l[1])
+                   for l in s.get("links", [])]
             name = T["rm_" + s["id"]]
             tilt = "skewY(%sdeg)" % s.get("skew", 0)
             if "quad" in s:
@@ -189,7 +190,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                 if abs(q) > .001:
                     tilt += " perspective(calc(var(--rw)*%.3f)) rotateY(%ddeg)" % (math.sin(a) / 2 / abs(q), 10 if q > 0 else -10)
             spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s"><i style="border-radius:%s;transform:%s"></i></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
-                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
+                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else "") + (" fit" if s.get("fit") else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
                 _html.escape(name, quote=True), s["radius"], tilt,
                 esc(name), credit(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else

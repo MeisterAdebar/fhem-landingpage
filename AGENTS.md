@@ -72,9 +72,9 @@ Every change to texts, version or figures needs a new build.
 - **Clickable objects in the living room picture:** `data/room.json`, positions in units of `room.svg`
   (1000 × 680, centre plus width and height, or `quad` for objects drawn in perspective: left x, its top and
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
-  address (name, address and, if it differs, the English name; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
+  address (name, address and, if they differ, the English name and the English address; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `room.svg`, move it here too. `{by:name}` in a sentence links a maintainer (name as in MAINTAINER.txt) to
-  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. The raised beds on the terrace (`water`) stand for irrigation: the controller sits on its own water pipe in the middle of the left bed, never in the passage, there is no tap. Only the controller is clickable and lights up, not the whole bed. Objects smaller than the smallest tap area (28 px) can get `"fit": true`, then the outline follows the object while the tap area stays large. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
@@ -122,7 +122,10 @@ Every change to texts, version or figures needs a new build.
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
-  pendant lamp, orange globe lamp, display, radiator and air conditioner. Vary the sentences, do not start all three with „Wenn …“.
+  pendant lamp, orange globe lamp, display, radiator and air conditioner. The garden is the same everywhere: if the raised
+  beds, the lawn mower or the terrace change in `room.svg`, change them in all three tiles too. „Energie & Solar“ shows the
+  beds from outside (`tilebeds`), the windows show what can be seen from inside (`sc-beds`): the left bed, the passage and
+  in the living room only a short piece of the right one. Vary the sentences, do not start all three with „Wenn …“.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
   (`section>h2::before`) marks every section heading. No small text lines above headings, they only
   repeated the heading or did not match the menu. The one in the hero (`hTag`) is the exception.
