@@ -87,7 +87,6 @@ Every change to texts, version or figures needs a new build.
   The manifold sits low in the left wall: two circuits, supply orange, return blue and turning warm towards the room, its pipes fan out on the floor.
   The corner on the left is the technical one and deliberately symbolic, not realistic: manifold in the left wall, tall open electrical cabinet (`solar`) next to the door with sun and battery module, meter, main switch, breakers, relays and terminals, below it a battery tower of three stacked modules with a control unit on top (`battery`), on castors, without any brand, connected to it.
   Nobody has this equipment in the living room. To show that, the wall behind it turns into a light technical drawing (fine grid, dimension lines, dashed hidden pipes) that runs to the left edge of the picture and fades out towards ceiling, floor and door. Keep it light and without a hard edge, a dark blueprint and a hologram look were tried and dropped.
-  The left wall is only just wide enough for the manifold, so `--px` of `.art` stays close to 0 from 1200 px up. Below that, in landscape, the manifold is cut off.
   The robot vacuum (`vacuum`) has no station, it stands half under the rear end of the sideboard. Do not move it closer to the viewer, very wide windows crop the picture at the bottom.
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
@@ -135,14 +134,14 @@ Every change to texts, version or figures needs a new build.
   and hedge stand parallel to the house, only the mountains stay level. Measures: switch 105 cm and socket 30 cm above the floor,
   paving slabs 110 cm, the driveway is six of them deep, the terrace three. The car is drawn to scale: 1.55 m high, its wheels stand at the joint between the first and the second row of slabs in front of the door, so its roof is about level with the horizon and only the front is visible. The post of the wallbox ends behind the chair. Ten small lights along the hedge, no lantern,
   no lights in the driveway. The fig tree and the garage of the lawn mower stand at the far right in front of the hedge. The left blind is half
-  down, the right one up. There is no radiator and no air conditioner in the room. Leave enough space between the objects, so that the
+  down, the right one up. There is no radiator in the room. The air conditioner (`aircon`) hangs on the right wall above the television. Leave enough space between the objects, so that the
   outlines on phones do not overlap. The ceiling has three flat warm white LED panels centred above the table, only their rear ends are in the picture, no pendant lamp. In `room.svg` they are switched off. With the card for light they go on and the room gets brighter: `room-light.svg` lies above the picture (`.art::before`, `mix-blend-mode`, same view box as `room.svg`) and leaves out the view through the door and the television. If door, table, chairs or television move, change it too. There is no sofa, it would hide the manifold and the pipes. The table is rectangular, its long side parallel to the patio door, two chairs on each long side, glass in a wooden frame like the sideboard, the chairs have straight lines. Round shapes were tried and do not match the room. Daylight comes in through the patio door, a little from the left: bright panes on the floor, shadows fall towards the viewer, sides facing the viewer are darker; keep the chairs clear of the front wheel, the box of the wallbox and the socket. Table, chairs, vase, tablet, remote control and sideboard are decoration.
 - **Examples below „Was kannst du automatisieren?“:** one small inline SVG each, in the style of the living room
   picture, trigger on the left, reaction on the right, a short sentence below (`m1p` to
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
-  pendant lamp, orange globe lamp, display, radiator and air conditioner. Pendant lamp, wall display, radiator and air conditioner only exist in the tiles, no longer in the living room picture. The garden is the same everywhere: if the raised
+  pendant lamp, orange globe lamp, display, radiator and air conditioner. Pendant lamp, wall display and radiator only exist in the tiles, no longer in the living room picture. The garden is the same everywhere: if the raised
   beds, the lawn mower, the terrace, the driveway, the lights along the hedge or the fig tree (`figtree`) change in `room.svg`, change them in all three tiles too.
   The garden camera (`camhead`, in the room `camera`) hangs half hidden behind the left stem of the fig tree and looks towards the driveway. From outside, in
   „Energie & Solar“, it cannot be seen, there a second one (`gatecam`) sits just below the top of the hedge in the corner at the far right, without a post of its own.
@@ -159,9 +158,9 @@ Every change to texts, version or figures needs a new build.
 - **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
   alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
-- **Hero picture:** on phones and on tablets in portrait mode, the picture is below the text
-  and shows the whole room, otherwise it is next to the text. There it may be cropped at the sides, `--px` and `--py` of `.art` set
-  which part stays visible. Below 1200 px the television may be cut off, the other objects should stay visible on tablets in landscape.
+- **Hero picture:** always shows the whole room. On phones and on tablets in portrait mode it is below the text
+  over the full width, otherwise next to the text with a margin and round corners. It used to fill its half up to the edge of the
+  window, there visitors thought it was cut off and tried to scroll. Only phones in landscape below 768 px crop it, `--px` sets the visible part there.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger. While the menu is open, the burger is a cross.
 - **Header on phones** (below 768 px or height up to 480 px): a short script hides it when scrolling down and brings it back when

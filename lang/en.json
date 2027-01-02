@@ -19,6 +19,8 @@
   "rm_server_p": "A small computer on the shelf is enough.",
   "rm_router": "Router",
   "rm_router_p": "Can tell who is at home, for example.",
+  "rm_aircon": "Air conditioning",
+  "rm_aircon_p": "Many units can be controlled by Wi-Fi or infrared.",
   "rm_climate": "Room climate",
   "rm_climate_p": "Measure temperature and humidity, display them and react to them.",
   "rm_audio": "Music and voice",

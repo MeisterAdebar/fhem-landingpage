@@ -19,6 +19,8 @@
   "rm_server_p": "Ein kleiner Rechner im Regal genügt.",
   "rm_router": "Router",
   "rm_router_p": "Kann zum Beispiel melden, wer zu Hause ist.",
+  "rm_aircon": "Klimaanlage",
+  "rm_aircon_p": "Viele Geräte lassen sich über WLAN oder Infrarot steuern.",
   "rm_climate": "Raumklima",
   "rm_climate_p": "Temperatur und Luftfeuchte messen, anzeigen und darauf reagieren.",
   "rm_audio": "Musik & Sprache",
