@@ -158,9 +158,11 @@ Every change to texts, version or figures needs a new build.
 - **Subpage backgrounds:** every subpage opens with a light section (no `tint`), further sections
   alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
-- **Hero picture:** always shows the whole room. On phones and on tablets in portrait mode it is below the text
-  over the full width, otherwise next to the text with a margin and round corners. It used to fill its half up to the edge of the
-  window, there visitors thought it was cut off and tried to scroll. Only phones in landscape below 768 px crop it, `--px` sets the visible part there.
+- **Hero picture:** shows the whole room. On phones and on tablets in portrait mode it is below the text over the full width,
+  otherwise next to the text and up to the edge of the window. There the text must not get higher than the picture, or the picture is
+  cropped and only a strip of the television is left, which looks cut off. That is why the text is smaller below 1280 px when it stands next to the picture.
+  Only very wide windows crop a little at the top and bottom, and phones in landscape at the sides (`--px`).
+  A margin with round corners was tried and dropped.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger. While the menu is open, the burger is a cross.
 - **Header on phones** (below 768 px or height up to 480 px): a short script hides it when scrolling down and brings it back when
