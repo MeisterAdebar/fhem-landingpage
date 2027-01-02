@@ -30,7 +30,7 @@ with open(path, encoding="utf-8") as f:
 # As with a mouse: no outlines around the clickable objects. Without the click hint.
 page = page.replace("(hover:none),(pointer:coarse)", "(min-width:99999px)")
 page = page.replace("navigator.sendBeacon", "void ")
-page = page.replace("</head>", "<style>.badge,.cmp{display:none!important}</style></head>")
+page = page.replace("</head>", "<style>.badge{display:none!important}</style></head>")
 # Stretch the hero so that the strip below it ends exactly at the lower edge. The height
 # is fixed, because innerHeight is smaller than the screenshot while the page loads.
 page = page.replace("</body>", """<script>addEventListener("load",()=>{

@@ -37,7 +37,7 @@ HOST = "https://fhem-design.tailcab18f.ts.net"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
 CATS = ["standard", "brand", "kind", "service"]
-ASSETS = ["room.svg", "preview.png"]
+ASSETS = ["room.svg", "room-light.svg", "preview.png"]
 DATADIRS = ["lang", "data", "img"]
 
 
@@ -117,8 +117,9 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     modules = (stats or {}).get("modules")
     h = pre + inner + post
     # Version in the address, so that browsers fetch a changed picture right away.
-    with open(os.path.join(ROOT, "room.svg"), "rb") as f:
-        h = h.replace("url(/room.svg)", "url(/room.svg?v=%s)" % hashlib.sha256(f.read()).hexdigest()[:8])
+    for a in ("room.svg", "room-light.svg"):
+        with open(os.path.join(ROOT, a), "rb") as f:
+            h = h.replace("url(/%s)" % a, "url(/%s?v=%s)" % (a, hashlib.sha256(f.read()).hexdigest()[:8]))
     def versioned(m):
         with open(os.path.join(ROOT, m.group(1)), "rb") as f:
             return '"/%s?v=%s"' % (m.group(1), hashlib.sha256(f.read()).hexdigest()[:8])
@@ -148,13 +149,17 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     def sysname(o):
         return o.get("name_en", o["name"]) if lang == "en" else o["name"]
 
+    # "wiki_en" is optional, for targets that also exist in English.
+    def syslink(o):
+        return o.get("wiki_en", o["wiki"]) if lang == "en" else o["wiki"]
+
     ordered = sorted(systems, key=lambda o: (not o.get("first"), sysname(o).casefold()))
 
     def syschip(o):
         title = _html.escape(T.get("sys_" + o["name"], ""), quote=True)
         if o.get("wiki"):
             return '<a class="syschip" href="%s" target="_blank" rel="noopener" title="%s">%s</a>' % (
-                esc(o["wiki"]), title, esc(sysname(o)))
+                esc(syslink(o)), title, esc(sysname(o)))
         return '<span class="syschip" title="%s">%s</span>' % (title, esc(sysname(o)))
     groups = "".join(
         '<div class="sysgroup"><h3 data-i18n="cat_%s">%s</h3><div class="syschips">%s</div></div>'
@@ -175,7 +180,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             return re.sub(r"\{by:([^}]+)\}", lambda m: '<a style="white-space:nowrap" href="contributors.html#by-%s"><u>%s\u00a0\u2192</u></a>' % (m[1], m[1])
                           if m[1] in people else m[1], esc(text))
         for s in load("data/room.json"):
-            links = [(sysname(byname[n]), byname[n]["wiki"]) for n in s.get("systems", [])] \
+            links = [(sysname(byname[n]), syslink(byname[n])) for n in s.get("systems", [])] \
                 + [(l[2] if lang == "en" and len(l) > 2 else l[0], l[3] if lang == "en" and len(l) > 3 else l[1])
                    for l in s.get("links", [])]
             name = T["rm_" + s["id"]]
@@ -197,13 +202,18 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
             if "glow" in s:
                 # no frame: the lines of the object light up, fading out along a slanted line
                 x0, y0 = s["x"] - s["w"] / 2, s["y"] - s["h"] / 2
-                lines = "".join('<path stroke-width="%s" opacity="%s" d="%s"/>' % tuple(l) for l in s["glow"]["lines"])
+                lines = "".join('<path stroke-width="%s" opacity="%s" d="%s"%s/>' % (*l[:3], ' stroke="%s"' % l[3] if len(l) > 3 else "") for l in s["glow"]["lines"])
+                lit = ""
+                if "panels" in s["glow"]:
+                    # the ceiling panels go on, .art::before brightens the room
+                    lit = '<g class="lit">%s<path fill="#fffffb" d="%s"/></g>' % ("".join(
+                        '<path stroke="#ffe09a" stroke-width="%d" opacity=".15" d="%s"/>' % (w, s["glow"]["panels"]) for w in (5, 11, 18, 26)), s["glow"]["panels"])
                 mark = ('<svg class="glow" viewBox="%.1f %.1f %.1f %.1f" aria-hidden="true"><linearGradient id="gl-%s" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">'
-                        '<stop stop-color="#ffd48a" stop-opacity="0"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient><clipPath id="gc-%s"><path d="%s"/></clipPath>'
-                        '<g clip-path="url(#gc-%s)" stroke="url(#gl-%s)">%s</g></svg>') % (
-                    x0, y0, s["w"], s["h"], s["id"], *s["glow"]["fade"], s["id"], s["glow"]["clip"], s["id"], s["id"], lines)
+                        '<stop stop-color="#ffd48a" stop-opacity="0"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient><clipPath id="gc-%s"><path clip-rule="evenodd" d="%s"/></clipPath>'
+                        '%s<g clip-path="url(#gc-%s)" stroke="url(#gl-%s)">%s</g></svg>') % (
+                    x0, y0, s["w"], s["h"], s["id"], *s["glow"]["fade"], s["id"], s["glow"]["clip"], lit, s["id"], s["id"], lines)
             spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s">%s</summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
-                ("side" if s["x"] > 780 and (s["y"] + s["h"] / 2 > 330 and s["h"] > 120 or 280 < s["y"] < 330) else "up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
+                ("side" if s["x"] > 780 and (s["y"] + s["h"] / 2 > 330 and s["h"] > 120 or 280 < s["y"] < 330) else "up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else "") + (" wide" if s.get("wide") else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
                 _html.escape(name, quote=True), mark,
                 esc(name), credit(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else
@@ -455,7 +465,7 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
     faq = [
         {"@type": "Question", "name": T["faq%ds" % n],
          "acceptedAnswer": {"@type": "Answer", "text": T["faq%dp" % n]}}
-        for n in range(1, 7)
+        for n in range(1, 8)
         if T.get("faq%ds" % n) and T.get("faq%dp" % n)
     ]
     if ('id="faqlist"' in h) or ('data-i18n="faqH3"' in h):
@@ -538,7 +548,7 @@ def sitemap(pages):
 def preview_hash(page):
     """Fingerprint of what preview.png shows: header, hero without the clickable
     cards, the strip below, their styles and the living room picture."""
-    css = re.sub(r"/\*compare\*/.*?/\*/compare\*/", "", page[page.index("<style"):page.index("</style>")], flags=re.S)
+    css = page[page.index("<style"):page.index("</style>")]
     rules = re.findall(r"[^{}]*(?::root|header|nav|\.(?:hero|band|copy|art|btn|tag|logo|brand|actions)\b|h1)[^{}]*\{[^}]*\}", css)
     start = page.index("<header")
     seen = page[start:page.index("</div>", page.index('<div class="band">'))]
