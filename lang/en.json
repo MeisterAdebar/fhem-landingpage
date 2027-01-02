@@ -116,6 +116,7 @@
   "o8": "<b>FHEMapp</b><span>Set up rooms and devices with a few clicks, no programming.</span>",
   "o8l": "<a href=\"https://github.com/jemu75/fhemApp\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
   "oMore": "From the community",
+  "oApp": "Prefer an app on your phone? <a href=\"https://app.fhemnative.de/\" target=\"_blank\" rel=\"noopener\"><u>FhemNative ↗</u></a> can be installed straight from the browser.",
   "oNote": "You will find more options and examples in the <a href=\"https://wiki.fhem.de/wiki/Kategorie:FHEM_Frontends\" target=\"_blank\" rel=\"noopener\"><u>wiki ↗</u></a> and the <a href=\"https://forum.fhem.de/index.php?board=19.0\" target=\"_blank\" rel=\"noopener\"><u>forum ↗</u></a>.",
   "ein2p": "Lamps, sensors and switches from many manufacturers, connected through a USB coordinator and Zigbee2MQTT.",
   "ein7p": "A wireless standard used by many brands. Sensors and actuators connect through a Z-Wave controller attached to your computer.",

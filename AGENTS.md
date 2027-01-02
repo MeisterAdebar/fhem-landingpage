@@ -213,6 +213,7 @@ Every change to texts, version or figures needs a new build.
   the one for phones. Change both together.
 - Pictures in `img/` (tiles 2100 × 1200, captured at that size and not enlarged, so that they stay sharp when zooming in on a phone) use the light theme with the menu hidden (smartVISU: its design „Ice“, the demo itself opens dark), and only come
   from demos (`fhem.cfg.demo` or the linked live demos), never from a private installation.
+- Apps for phones are one line below the tiles (`oApp`), only maintained ones. andFHEM was discontinued by its author in 2022, so do not link it. FhemNative is moving from the store apps to a web app that is installed from the browser, so do not link its old store entry.
 - The links below lead to where people can get to know and obtain the interface: wiki page
   or project page (e.g. GitHub). If neither exists, temporarily the forum thread. Do not
   link to single pictures.
