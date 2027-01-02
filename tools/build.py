@@ -193,9 +193,18 @@ def render(lang, pre, inner, post, de, en, systems, release, stats, statistics, 
                 tilt = "skewY(%.2fdeg)" % math.degrees(math.atan(m))
                 if abs(q) > .001:
                     tilt += " perspective(calc(var(--fw)*%.3f)) rotateY(%ddeg)" % (math.sin(a) / 2 / abs(q), 10 if q > 0 else -10)
-            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s"><i style="border-radius:%s;transform:%s"></i></summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
-                ("up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
-                _html.escape(name, quote=True), re.sub(r"^(\d+px)$", r"min(\1,28%)", s["radius"]), tilt,
+            mark = '<i style="border-radius:%s;transform:%s"></i>' % (re.sub(r"^(\d+px)$", r"min(\1,28%)", s["radius"]), tilt)
+            if "glow" in s:
+                # no frame: the lines of the object light up, fading out along a slanted line
+                x0, y0 = s["x"] - s["w"] / 2, s["y"] - s["h"] / 2
+                lines = "".join('<path stroke-width="%s" opacity="%s" d="%s"/>' % tuple(l) for l in s["glow"]["lines"])
+                mark = ('<svg class="glow" viewBox="%.1f %.1f %.1f %.1f" aria-hidden="true"><linearGradient id="gl-%s" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">'
+                        '<stop stop-color="#ffd48a" stop-opacity="0"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient><clipPath id="gc-%s"><path d="%s"/></clipPath>'
+                        '<g clip-path="url(#gc-%s)" stroke="url(#gl-%s)">%s</g></svg>') % (
+                    x0, y0, s["w"], s["h"], s["id"], *s["glow"]["fade"], s["id"], s["glow"]["clip"], s["id"], s["id"], lines)
+            spots += '<details name="room" class="%s" style="--x:%s;--y:%s;--ow:%s;--oh:%s"><summary aria-label="%s">%s</summary><div class="pop"><b>%s</b><p>%s</p><div class="syschips">%s</div></div></details>' % (
+                ("side" if s["x"] > 780 and (s["y"] + s["h"] / 2 > 330 and s["h"] > 120 or 280 < s["y"] < 330) else "up" if s["y"] > 300 else "down") + (" lft" if s["x"] < 200 else " rgt" if s["x"] > 780 else ""), s["x"] / 1000, s["y"] / 680, s["w"] / 1000, s["h"] / 680,
+                _html.escape(name, quote=True), mark,
                 esc(name), credit(T["rm_" + s["id"] + "_p"]),
                 "".join('<a class="syschip" href="%s">%s \u2193</a>' % (esc(u), esc(n)) if u.startswith("#") else
                         '<a class="syschip" href="%s" target="_blank" rel="noopener">%s \u2197</a>' % (esc(u), esc(n)) for n, u in links))

@@ -74,12 +74,15 @@ Every change to texts, version or figures needs a new build.
   bottom y, right x, its top and bottom y), `systems` takes names from `systems.json`, `links` any other
   address (name, address and, if they differ, the English name and the English address; `#id` for a section of the start page). Title and sentence are `rm_<id>` and `rm_<id>_p` in both language files. If an object moves in
   `room.svg`, move it here too. `{by:name}` in a sentence links a maintainer (name as in MAINTAINER.txt) to
-  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. The NAS (`nas`) next to the router stands for database and backup, not for hardware to run FHEM on: that is the small computer (`server`). Both are wired to the router, not to each other. The raised beds on the terrace (`water`) stand for irrigation: the controller sits on its own water pipe in the middle of the left bed, never in the passage, there is no tap. Only the controller is clickable and lights up, not the whole bed. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
+  their modules on the contributors page, used for the DOIF folder on the shelf. The magazine „NEWS“ (`news`) in the middle links to announcements, CHANGED and new wiki pages; it only holds fixed links, so it needs no update script. The NAS (`nas`) next to the router stands for database and backup, not for hardware to run FHEM on: that is the small computer (`server`). Both are wired to the router, not to each other. The raised beds on the terrace (`water`) stand for irrigation: the controller sits on its own water pipe in the middle of the left bed, never in the passage, there is no tap. Only the controller is clickable and lights up, not the whole bed. Display (`climate`), switch and socket hang on the walls, the television (`tv`) at the right edge, the speaker (`audio`) stands on the lowest shelf. Plain `<details>`, works without JavaScript. No dots. With a mouse, objects
   light up and show their name on hover only. Touch devices have no hover, there a thin outline always shows what can be tapped
   and the badge with the click hint (`hBadge`) is hidden. Tap areas are at least 28 px, the outline always keeps the size of the object.
   While a card is open the other outlines are hidden, on phones all of them, otherwise they can show through the card.
   Check this with touch emulation (`hover:none`) in portrait too, not just with a narrow window.
   Keep the hover rule inside `@media(hover:hover)`, otherwise phones may need two taps.
+  Cards must fit into the picture from 320 px up, in both languages: below 375 px they use smaller type and never get
+  higher than the picture. Large objects on the right open their card next to them (class `side`, set by the build).
+  The underfloor heating (`heating`) has no outline, its loops light up (`glow` in `room.json`).
 - **New FHEM version:** only `data/release.json`.
 - **Row of figures below „Was ist FHEM?“:** comes from `release.json`, `stats.json` and
   `statistics.json` during the build. In texts, the module count is rounded down to the
@@ -121,18 +124,25 @@ Every change to texts, version or figures needs a new build.
   value. Dark mode follows the system setting, there is no switch.
 - **Light background:** neutral (`--bg:#f7f8f7`). Cream was compared and dropped.
 - **Contrast:** at least 4.5:1 for normal text, 3:1 for large text, light and dark.
+- **Living room picture (`room.svg`):** one perspective for everything, the viewer stands slightly left of the middle and looks a little to the
+  right. All lines along the window wall run to the same vanishing point, outside too: terrace, driveway, car, lawn
+  and hedge stand parallel to the house, only the mountains stay level. Measures: switch 105 cm and socket 30 cm above the floor,
+  paving slabs 110 cm, the driveway is six of them deep, the terrace three. Ten small lights along the hedge, no lantern,
+  no lights in the driveway. The fig tree and the garage of the lawn mower stand at the far right in front of the hedge. The left blind is half
+  down, the right one up. There is no radiator and no air conditioner in the room. Leave enough space between the objects, so that the
+  outlines on phones do not overlap. Sofa, table, vase, tablet, remote control and sideboard are decoration.
 - **Examples below „Was kannst du automatisieren?“:** one small inline SVG each, in the style of the living room
   picture, trigger on the left, reaction on the right, a short sentence below (`m1p` to
   `m3p`). Each tile is an
   example of its own, not a step in a story: no times of day as labels, no text that builds on another
   tile. The pictures reuse parts of the living room: two-part patio door (right half slides), blinds,
   pendant lamp, orange globe lamp, display, radiator and air conditioner. The garden is the same everywhere: if the raised
-  beds, the lawn mower, the terrace or the fig tree (`figtree`) change in `room.svg`, change them in all three tiles too.
+  beds, the lawn mower, the terrace, the driveway, the lights along the hedge or the fig tree (`figtree`) change in `room.svg`, change them in all three tiles too.
   The garden camera (`camhead`, in the room `camera`) hangs half hidden behind the left stem of the fig tree and looks towards the driveway. From outside, in
   „Energie & Solar“, it cannot be seen, there a second one (`gatecam`) sits just below the top of the hedge in the corner at the far right, without a post of its own.
   In „Energie & Solar“ the fig tree stands in front, so it has smaller leaves and figs there. „Energie & Solar“ shows the
   beds from outside (`tilebeds`), the windows show what can be seen from inside (`sc-beds`): the left bed, the passage and
-  in the living room only a short piece of the right one. Vary the sentences, do not start all three with „Wenn …“.
+  only a short piece of the right one. In the two tiles with a window we look straight at the wall, so the lines outside are level there. Vary the sentences, do not start all three with „Wenn …“.
 - **Headings:** every page has exactly one `h1`. On subpages it has the class `h2`, so it looks like the section headings.
 - **Keyboard:** the first link of every page (`.skip`) jumps to the content, it only shows when it has the focus.
 - **Alignment:** headings, introductions and notes (`.note`) are centred. A short orange line
@@ -144,7 +154,8 @@ Every change to texts, version or figures needs a new build.
   alternate between `tint` and light.
 - **Breakpoints:** 767.98 / 991.98 / 1199.98 px, like Bootstrap 5.
 - **Hero picture:** on phones and on tablets in portrait mode, the picture is below the text
-  and shows the whole room, otherwise it is next to the text.
+  and shows the whole room, otherwise it is next to the text. There it may be cropped at the sides, `--px` and `--py` of `.art` set
+  which part stays visible. Below 1200 px the television may be cut off, the other objects should stay visible on tablets in landscape.
 - **Mobile menu** (below 992 px): links centred in two columns, three from 560 px, forum
   button below. The language selection is to the left of the burger. While the menu is open, the burger is a cross.
 - **Header on phones** (below 768 px or height up to 480 px): a short script hides it when scrolling down and brings it back when
