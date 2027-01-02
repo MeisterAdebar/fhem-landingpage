@@ -8,7 +8,7 @@
   "hP": "FHEM brings your lights, heating, sensors and many other devices together. Start small and build it up your way.",
   "hBtn1": "Get started ↓",
   "hLink2": "<b>See examples →</b>",
-  "hBadge": "<b>Living room</b>Click the lamp, radiator or car",
+  "hBadge": "<b>FHEM showroom</b>Click the lamp, heating or car",
   "rm_light": "Lights",
   "rm_light_p": "Switch and dim lamps or change their colour, for example at sunset. An LED strip can also show the status of your devices.",
   "rm_blinds": "Blinds and shutters",

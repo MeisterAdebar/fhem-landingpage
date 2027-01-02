@@ -130,7 +130,7 @@ Every change to texts, version or figures needs a new build.
   value. Dark mode follows the system setting, there is no switch.
 - **Light background:** neutral (`--bg:#f7f8f7`). Cream was compared and dropped.
 - **Contrast:** at least 4.5:1 for normal text, 3:1 for large text, light and dark.
-- **Living room picture (`room.svg`):** one perspective for everything, the viewer stands slightly left of the middle and looks a little to the
+- **Living room picture (`room.svg`):** visitors see it as „FHEM-Showroom“ (`hBadge`), since nobody has all of this in the living room. one perspective for everything, the viewer stands slightly left of the middle and looks a little to the
   right. All lines along the window wall run to the same vanishing point, outside too: terrace, driveway, car, lawn
   and hedge stand parallel to the house, only the mountains stay level. Measures: switch 105 cm and socket 30 cm above the floor,
   paving slabs 110 cm, the driveway is six of them deep, the terrace three. The car is drawn to scale: 1.55 m high, its wheels stand at the joint between the first and the second row of slabs in front of the door, so its roof is about level with the horizon and only the front is visible. The post of the wallbox ends behind the chair. Ten small lights along the hedge, no lantern,
@@ -225,6 +225,9 @@ Every change to texts, version or figures needs a new build.
    no empty texts, no errors in the console.
 3. The same with JavaScript turned off, including the mobile menu by keyboard.
 4. Try out changed links and functions.
+5. Before every release tag, look at `preview.png`: it has to show the current start page (living room, menu,
+   headline), and the build must not print a warning about it. If it is outdated, run `tools/update-preview.sh`.
+   After publishing, open the picture on the live site once as well.
 
 ## Working together
 
